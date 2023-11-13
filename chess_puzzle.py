@@ -125,12 +125,13 @@ def validate_file(filename: str) -> bool:
     
     for i in range(len(secondLine)):
         item = secondLine[i].strip()
-        if item[0] != "K" or item[0] != "Q":
+        print(item[0])
+        if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the second line do not start with either a K or Q.")
 
     for i in range(len(thirdLine)):
         item = thirdLine[i].strip()
-        if item[0] != "K" or item[0] != "Q":
+        if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
 
     file.close()

@@ -103,7 +103,7 @@ def test_validate_file_fails():
 
 def test_validate_file_passes():
     try:
-        validate_file("board_examp.txt")
+        validate_file("board_examp_valid.txt")
     except PlainConfigurationError as e:
         pytest.fail(f"validate_file raised exception {e.msg}")
 
