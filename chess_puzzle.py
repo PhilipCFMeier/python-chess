@@ -97,7 +97,10 @@ class PlainConfigurationError(Exception):
     ''''
     Raised when plain configuration file is not valid
     '''
-    pass
+
+    def __init__(self, msg):
+        self.msg = msg
+
 
 def validate_file(filename: str) -> bool:
     '''validates plain configuration file and returns either True or False

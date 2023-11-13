@@ -93,5 +93,18 @@ def test_read_board1():
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
-def test_validate_file():
-    assert validate_file("board_examp.txt") == True
+def test_validate_file_fails():
+    try:
+        validate_file("board_examp.txt")
+    except PlainConfigurationError as e:
+        return
+
+    pytest.fail("validate_file should have raised an exception")
+
+def test_validate_file_passes():
+    try:
+        validate_file("board_examp.txt")
+    except PlainConfigurationError as e:
+        pytest.fail(f"validate_file raised exception {e.msg}")
+
+    
