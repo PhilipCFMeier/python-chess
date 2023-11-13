@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
@@ -286,18 +287,11 @@ def main() -> None:
     fileName = str(input("File name for initial configuration: "))
 
     B = None
-    while True:
-
-        if fileName.strip == "QUIT":
-            quit()
-
+    while fileName.strip() != "QUIT" and B == None:
         try:
             B = read_board(fileName)
         except IOError:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
-        
-        if B != None:
-            break
         
 
 if __name__ == '__main__': #keep this in
