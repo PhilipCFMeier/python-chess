@@ -101,6 +101,17 @@ class PlainConfigurationError(Exception):
     def __init__(self, msg):
         self.msg = msg
 
+def is_valid_position(size:int, position:str) -> bool:
+    column = position[0]
+    row = position[1:]
+    print(column, row)
+    if column.isalpha() == False or row.isdigit() == False:
+        return False
+
+    if ord(column) - 64 > size or int(row) > size:
+        return False
+    
+    return True
 
 def validate_file(filename: str) -> bool:
     '''validates plain configuration file and returns either True or False
@@ -116,7 +127,7 @@ def validate_file(filename: str) -> bool:
     lines = file.readlines()
     if len(lines) != 3:
         raise PlainConfigurationError("The file does not have exactly 3 lines.")
-
+    
     if lines[0].strip().isdigit() == False:
         raise PlainConfigurationError("The first line is not a number.")
 
@@ -126,13 +137,26 @@ def validate_file(filename: str) -> bool:
     for i in range(len(secondLine)):
         item = secondLine[i].strip()
         print(item[0])
+
+        #check if second line items start with Q or K
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the second line do not start with either a K or Q.")
+        else:
+            position = item[1:]
+            #check if second line items contain a valid position for each item
+            if is_valid_position(int(lines[0].strip()), position) == False:
+                raise PlainConfigurationError("One of the items in the second line does not have a valid position.")
 
+    #check if third line items start with Q or K
     for i in range(len(thirdLine)):
         item = thirdLine[i].strip()
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
+        else:
+            position = item[1:]
+            #check if third line items contain a valid position for each item
+            if is_valid_position(int(lines[0].strip()), position) == False:
+                raise PlainConfigurationError("One of the items in the third line does not have a valid position.")
 
     file.close()
 
@@ -151,16 +175,14 @@ def read_board(filename: str) -> Board:
         if fileName.strip == "QUIT":
             quit()
 
-        path = Path(fileName)
-    
-        if path.exists() == False:
-            fileName = str("This is not a valid file. File name for initial configuration:")
-        else:
+        if validate_file(fileName) == True:
             break
+        else:
+            fileName = str(input("This is not a valid file. File name for initial configuration: "))
 
     try:
+        path = Path(fileName)
         file = open(path, 'r')
-
 
         file.close()
     except Exception as e:
