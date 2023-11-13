@@ -101,14 +101,25 @@ class PlainConfigurationError(Exception):
     def __init__(self, msg):
         self.msg = msg
 
-def is_valid_position(size:int, position:str) -> bool:
-    column = position[0]
-    row = position[1:]
-    print(column, row)
-    if column.isalpha() == False or row.isdigit() == False:
-        return False
+def parse_position(fileentry:str) -> tuple[str, int]:
+    '''
+    Parses file entry into column and row
+    Requirements:
+    - The first character must be a alphabetical and lowercase
+    - The second character(s) must be a digit
+    '''
+    cleaned = fileentry.strip().replace(",", "").replace(" ", "")
+    column = cleaned[0]
+    row = cleaned[1:]
 
-    if ord(column) - 64 > size or int(row) > size:
+    if column.isalpha() == False or column.islower == False or row.isdigit() == False:
+        raise PlainConfigurationError("Position could not be parsed.")
+
+    return (column, int(row))
+
+def is_valid_position(size:int, position:tuple[str, int]) -> bool:
+    
+    if ord(position[0]) - 96 > size or int(position[1]) > size:
         return False
     
     return True
@@ -136,13 +147,12 @@ def validate_file(filename: str) -> bool:
     
     for i in range(len(secondLine)):
         item = secondLine[i].strip()
-        print(item[0])
 
         #check if second line items start with Q or K
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the second line do not start with either a K or Q.")
         else:
-            position = item[1:]
+            position = parse_position(item[1:])
             #check if second line items contain a valid position for each item
             if is_valid_position(int(lines[0].strip()), position) == False:
                 raise PlainConfigurationError("One of the items in the second line does not have a valid position.")
@@ -153,7 +163,7 @@ def validate_file(filename: str) -> bool:
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
         else:
-            position = item[1:]
+            position = parse_position(item[1:])
             #check if third line items contain a valid position for each item
             if is_valid_position(int(lines[0].strip()), position) == False:
                 raise PlainConfigurationError("One of the items in the third line does not have a valid position.")
