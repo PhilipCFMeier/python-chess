@@ -219,8 +219,18 @@ def read_board(fileName: str) -> Board:
     raises IOError exception if file is not valid (see section Plain board configurations)
     '''
     path = Path(fileName)
+    
+    while True:
+        if fileName.strip == "QUIT":
+            quit()
+
+        if validate_file(fileName) == True:
+            break
+        else:
+            fileName = str(input("This is not a valid file. File name for initial configuration: "))
+
     file = open(path, 'r')
-        
+
     lines = file.readlines()
 
     size = int(lines[0].strip())
