@@ -162,6 +162,9 @@ def validate_file(fileName: str) -> bool:
     
     if lines[0].strip().isdigit() == False:
         raise PlainConfigurationError("The first line is not a number.")
+    
+    if int(lines[0].strip()) < 1 or int(lines[0].strip()) > 26:
+        raise PlainConfigurationError("The first line is not a number between 1 and 26.")
 
     #check if there is more than one position for a King or Queen in the second line
     if lines[1].count("K") > 1 or lines[1].count("Q") > 1:
@@ -215,13 +218,38 @@ def read_board(fileName: str) -> Board:
     reads board configuration from file in current directory in plain format
     raises IOError exception if file is not valid (see section Plain board configurations)
     '''
-    try:
-        path = Path(fileName)
-        file = open(path, 'r')
+    path = Path(fileName)
+    file = open(path, 'r')
+        
+    lines = file.readlines()
 
-        file.close()
-    except Exception as e:
-        raise e
+    size = int(lines[0].strip())
+    
+    secondLine = lines[1].split()
+    thirdLine = lines[2].split()
+
+    pieces = []
+
+    for i in range(len(secondLine)):
+        item = secondLine[i].strip()
+        position = parse_position(item[1:])
+        if item[0] == "K":
+            pieces.append(King(position[0], position[1], True))
+        elif item[0] == "Q":
+            pieces.append(Queen(position[0], position[1], True))
+    
+    for i in range(len(thirdLine)):
+        item = thirdLine[i].strip()
+        position = parse_position(item[1:])
+        if item[0] == "K":
+            pieces.append(King(position[0], position[1], False))
+        elif item[0] == "Q":
+            pieces.append(Queen(position[0], position[1], False))
+
+    file.close()
+
+    return (size, pieces)
+   
 
 def save_board(fileName: str, B: Board) -> None:
     '''saves board configuration into file in current directory in plain format'''
@@ -251,16 +279,8 @@ def main() -> None:
     '''
     fileName = str(input("File name for initial configuration: "))
 
-    while True:
-        if fileName.strip == "QUIT":
-            quit()
-
-        if validate_file(fileName) == True:
-            break
-        else:
-            fileName = str(input("This is not a valid file. File name for initial configuration: "))
-
-    B = read_board(fileName)    
+    B = read_board(fileName)
+        
 
 if __name__ == '__main__': #keep this in
    main()
