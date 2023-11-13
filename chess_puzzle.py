@@ -93,6 +93,12 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use can_move_to 
     '''
 
+class PlainConfigurationError(Exception):
+    ''''
+    Raised when plain configuration file is not valid
+    '''
+    pass
+
 def validate_file(filename: str) -> bool:
     '''validates plain configuration file and returns either True or False
     '''
@@ -100,16 +106,16 @@ def validate_file(filename: str) -> bool:
     path = Path(filename)
     
     if path.exists() == False:
-        return False
+        raise PlainConfigurationError("The path does not exist.")
     
     file = open(path, 'r')
     
     lines = file.readlines()
     if len(lines) != 3:
-        return False
+        raise PlainConfigurationError("The file does not have exactly 3 lines.")
 
     if lines[0].strip().isdigit() == False:
-        return False
+        raise PlainConfigurationError("The first line is not a number.")
 
     secondLine = lines[1].split()
     thirdLine = lines[2].split()
@@ -117,12 +123,12 @@ def validate_file(filename: str) -> bool:
     for i in range(len(secondLine)):
         item = secondLine[i].strip()
         if item[0] != "K" or item[0] != "Q":
-            return False
+            raise PlainConfigurationError("The items in the second line do not start with either a K or Q.")
 
     for i in range(len(thirdLine)):
         item = thirdLine[i].strip()
         if item[0] != "K" or item[0] != "Q":
-            return False
+            raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
 
     file.close()
 
