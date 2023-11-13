@@ -5,9 +5,9 @@ def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
     return (ord(loc[0]) - 96, int(loc[1]))
     
-	
+
 def index2location(x: int, y: int) -> str:
-    '''converts  pair of coordinates to corresponding location'''
+    '''converts pair of coordinates to corresponding location'''
     return chr(x + 96) + str(y)
 
 class Piece:
@@ -19,6 +19,21 @@ class Piece:
         self.pos_x = pos_X
         self.pos_y = pos_Y
         self.side = side_
+    
+    def unicode_representation(self) -> str:
+        '''returns unicode representation of piece'''
+
+        if isinstance(self, Queen):
+            if self.side:
+                return "\u2655"
+            else:
+                return "\u265B"
+        else:
+            if self.side:
+                return "\u2654"
+            else:
+                return "\u265A"
+    
 
 
 Board = tuple[int, list[Piece]]
@@ -34,6 +49,9 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     returns the piece at coordinates pox_X, pos_Y of board B 
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
+    for i in range(len(B[1])):
+        if B[1][i].pos_x == pos_X and B[1][i].pos_y == pos_Y:
+            return B[1][i]
 
 class Queen(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
@@ -65,6 +83,8 @@ class Queen(Piece):
         returns new board resulting from move of this queen to coordinates pos_X, pos_Y on board B 
         assumes this move is valid according to chess rules
         '''
+
+    
 
 
 class King(Piece):
@@ -203,9 +223,11 @@ def validate_file(fileName: str) -> bool:
             
             positions.append(position)
 
-    #check if third line items start with Q or K
+    
     for i in range(len(thirdLine)):
         item = thirdLine[i].strip()
+
+        #check if third line items start with Q or K
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
         else:
@@ -284,6 +306,7 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
 
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
+    for i in range()
 
 
 def main() -> None:
