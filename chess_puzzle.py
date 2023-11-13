@@ -215,18 +215,6 @@ def read_board(filename: str) -> Board:
     reads board configuration from file in current directory in plain format
     raises IOError exception if file is not valid (see section Plain board configurations)
     '''
-
-    fileName = str(input("File name for initial configuration: "))
-
-    while True:
-        if fileName.strip == "QUIT":
-            quit()
-
-        if validate_file(fileName) == True:
-            break
-        else:
-            fileName = str(input("This is not a valid file. File name for initial configuration: "))
-
     try:
         path = Path(fileName)
         file = open(path, 'r')
@@ -260,7 +248,19 @@ def main() -> None:
     Hint: implementation of this could start as follows:
     filename = input("File name for initial configuration: ")
     ...
-    '''    
+    '''
+    fileName = str(input("File name for initial configuration: "))
+
+    while True:
+        if fileName.strip == "QUIT":
+            quit()
+
+        if validate_file(fileName) == True:
+            break
+        else:
+            fileName = str(input("This is not a valid file. File name for initial configuration: "))
+
+    B = read_board(fileName)    
 
 if __name__ == '__main__': #keep this in
    main()
