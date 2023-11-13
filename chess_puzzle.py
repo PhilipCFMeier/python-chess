@@ -2,6 +2,7 @@ from pathlib import Path
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
+    return (ord(loc[0]) - 96, int(loc[1]))
     
 	
 def index2location(x: int, y: int) -> str:
@@ -17,9 +18,11 @@ class Piece:
 
 Board = tuple[int, list[Piece]]
 
-
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
-    '''checks if there is piece at coordinates pox_X, pos_Y of board B''' 
+    '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
+    for piece in B[1]:
+        if piece.pos_x == pos_X and piece.pos_y == pos_Y:
+            return True
 	
 def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     '''
@@ -127,6 +130,19 @@ def is_valid_position(size:int, position:tuple[str, int]) -> bool:
     
     return True
 
+def is_configuration_position_unique(positions: list[tuple[str, int]]) -> bool:
+    '''
+    validates if the provided positions are unique
+    '''
+
+    for i in range(len(positions)):
+        for j in range(len(positions)):
+            if i != j:
+                if positions[i][0] == positions[j][0] and positions[i][1] == positions[j][1]:
+                    return False
+    
+    return True
+
 def validate_file(filename: str) -> bool:
     '''
     validates plain configuration file and returns either True or False
@@ -157,6 +173,7 @@ def validate_file(filename: str) -> bool:
     secondLine = lines[1].split()
     thirdLine = lines[2].split()
     
+    positions = []
     for i in range(len(secondLine)):
         item = secondLine[i].strip()
 
@@ -168,6 +185,8 @@ def validate_file(filename: str) -> bool:
             #check if second line items contain a valid position for each item
             if is_valid_position(int(lines[0].strip()), position) == False:
                 raise PlainConfigurationError("One of the items in the second line does not have a valid position.")
+            
+            positions.append(position)
 
     #check if third line items start with Q or K
     for i in range(len(thirdLine)):
@@ -179,6 +198,11 @@ def validate_file(filename: str) -> bool:
             #check if third line items contain a valid position for each item
             if is_valid_position(int(lines[0].strip()), position) == False:
                 raise PlainConfigurationError("One of the items in the third line does not have a valid position.")
+            
+            positions.append(position)
+
+    if is_configuration_position_unique(positions) == False:
+        raise PlainConfigurationError("One or more of the positions in the configuration file are occupied more than once.")
 
     file.close()
 
