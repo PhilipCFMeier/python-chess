@@ -118,14 +118,18 @@ def parse_position(fileentry:str) -> tuple[str, int]:
     return (column, int(row))
 
 def is_valid_position(size:int, position:tuple[str, int]) -> bool:
-    
+    '''
+    validates if the provided position is valid
+    '''
+
     if ord(position[0]) - 96 > size or int(position[1]) > size:
         return False
     
     return True
 
 def validate_file(filename: str) -> bool:
-    '''validates plain configuration file and returns either True or False
+    '''
+    validates plain configuration file and returns either True or False
     '''
 
     path = Path(filename)
@@ -141,6 +145,14 @@ def validate_file(filename: str) -> bool:
     
     if lines[0].strip().isdigit() == False:
         raise PlainConfigurationError("The first line is not a number.")
+
+    #check if there is more than one position for a King or Queen in the second line
+    if lines[1].count("K") > 1 or lines[1].count("Q") > 1:
+        raise PlainConfigurationError("There is more than one position for a King or Queen in the second line.") 
+    
+     #check if there is more than one position for a King or Queen in the third line
+    if lines[2].count("K") > 1 or lines[1].count("Q") > 1:
+        raise PlainConfigurationError("There is more than one position for a King or Queen in the third line.") 
 
     secondLine = lines[1].split()
     thirdLine = lines[2].split()
