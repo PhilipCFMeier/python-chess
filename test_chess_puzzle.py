@@ -92,3 +92,6 @@ def test_read_board1():
 
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
+
+def test_validate_file():
+    assert validate_file("board_examp.txt") == True

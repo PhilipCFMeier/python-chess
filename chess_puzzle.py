@@ -108,15 +108,25 @@ def validate_file(filename: str) -> bool:
     if len(lines) != 3:
         return False
 
-    if lines[0].isdigit() == False:
+    if lines[0].strip().isdigit() == False:
         return False
 
     secondLine = lines[1].split()
     thirdLine = lines[2].split()
     
-    
+    for i in range(len(secondLine)):
+        item = secondLine[i].strip()
+        if item[0] != "K" or item[0] != "Q":
+            return False
+
+    for i in range(len(thirdLine)):
+        item = thirdLine[i].strip()
+        if item[0] != "K" or item[0] != "Q":
+            return False
 
     file.close()
+
+    return True
 
 
 def read_board(filename: str) -> Board:
