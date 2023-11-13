@@ -144,12 +144,12 @@ def is_configuration_position_unique(positions: list[tuple[str, int]]) -> bool:
     
     return True
 
-def validate_file(filename: str) -> bool:
+def validate_file(fileName: str) -> bool:
     '''
     validates plain configuration file and returns either True or False
     '''
 
-    path = Path(filename)
+    path = Path(fileName)
     
     if path.exists() == False:
         raise PlainConfigurationError("The path does not exist.")
@@ -210,7 +210,7 @@ def validate_file(filename: str) -> bool:
     return True
 
 
-def read_board(filename: str) -> Board:
+def read_board(fileName: str) -> Board:
     '''
     reads board configuration from file in current directory in plain format
     raises IOError exception if file is not valid (see section Plain board configurations)
@@ -223,7 +223,7 @@ def read_board(filename: str) -> Board:
     except Exception as e:
         raise e
 
-def save_board(filename: str, B: Board) -> None:
+def save_board(fileName: str, B: Board) -> None:
     '''saves board configuration into file in current directory in plain format'''
     
 
