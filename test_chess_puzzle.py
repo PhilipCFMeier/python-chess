@@ -107,4 +107,9 @@ def test_validate_file_passes():
     except PlainConfigurationError as e:
         pytest.fail(f"validate_file raised exception {e.msg}")
 
-    
+def test_unicode_representation():
+    assert wq1.unicode_representation() == "♕"
+    assert wk1.unicode_representation() == "♔"
+    assert wq2.unicode_representation() == "♕"
+    assert bq1.unicode_representation() == "♛"
+    assert bk1.unicode_representation() == "♚"
