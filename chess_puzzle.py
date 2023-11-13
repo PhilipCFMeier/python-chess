@@ -7,6 +7,7 @@ def location2index(loc: str) -> tuple[int, int]:
 	
 def index2location(x: int, y: int) -> str:
     '''converts  pair of coordinates to corresponding location'''
+    return chr(x + 96) + str(y)
 
 class Piece:
     pos_x : int	
