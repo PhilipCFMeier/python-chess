@@ -292,6 +292,8 @@ def main() -> None:
             B = read_board(fileName)
         except IOError:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
+    
+    print(B)
         
 
 if __name__ == '__main__': #keep this in
