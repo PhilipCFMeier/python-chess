@@ -1,3 +1,5 @@
+from pathlib import Path
+
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
     
@@ -97,8 +99,29 @@ def read_board(filename: str) -> Board:
     raises IOError exception if file is not valid (see section Plain board configurations)
     '''
 
+    fileName = str(input("File name for initial configuration: "))
+
+    while True:
+        if fileName.strip == "QUIT":
+            quit()
+
+        path = Path(fileName)
+    
+        if path.exists() == False:
+            fileName = str("This is not a valid file. File name for initial configuration:")
+        else:
+            break
+
+    try:
+        file = open(path, 'r')
+
+        file.close()
+    except Exception as e:
+        raise e
+
 def save_board(filename: str, B: Board) -> None:
     '''saves board configuration into file in current directory in plain format'''
+    
 
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
