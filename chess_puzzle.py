@@ -93,6 +93,32 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use can_move_to 
     '''
 
+def validate_file(filename: str) -> bool:
+    '''validates plain configuration file and returns either True or False
+    '''
+
+    path = Path(filename)
+    
+    if path.exists() == False:
+        return False
+    
+    file = open(path, 'r')
+    
+    lines = file.readlines()
+    if len(lines) != 3:
+        return False
+
+    if lines[0].isdigit() == False:
+        return False
+
+    secondLine = lines[1].split()
+    thirdLine = lines[2].split()
+    
+    
+
+    file.close()
+
+
 def read_board(filename: str) -> Board:
     '''
     reads board configuration from file in current directory in plain format
@@ -115,6 +141,7 @@ def read_board(filename: str) -> Board:
     try:
         file = open(path, 'r')
 
+
         file.close()
     except Exception as e:
         raise e
@@ -122,7 +149,6 @@ def read_board(filename: str) -> Board:
 def save_board(filename: str, B: Board) -> None:
     '''saves board configuration into file in current directory in plain format'''
     
-
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
