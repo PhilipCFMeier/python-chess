@@ -306,8 +306,19 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
 
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
-    
-
+    print(B)
+    unicodeBoard = ""
+    size = B[0]
+    for i in range(size):
+        for j in range(size):
+            if is_piece_at(i, j, B):
+                piece = piece_at(i, j, B)
+                unicodeBoard += piece.unicode_representation()
+            else:
+                unicodeBoard += "\u2001"
+        unicodeBoard += "\n"
+    print(unicodeBoard)
+    return unicodeBoard
 
 def main() -> None:
     '''
@@ -326,7 +337,7 @@ def main() -> None:
         except IOError:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
     
-    print(B)
+    print(conf2unicode(B))
         
 
 if __name__ == '__main__': #keep this in
