@@ -1,6 +1,8 @@
 from pathlib import Path
 import sys
 
+Board = tuple[int, list[Piece]]
+
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
     return (ord(loc[0]) - 96, int(loc[1]))
@@ -38,7 +40,7 @@ class Piece:
         '''checks if the move proposed by pos_X and pos_Y will keep the piece within the bounds of the board. 
         Implementation of the specific piece (King/Queen) is handled in the respective classes'''
 
-        if self.pos_x > B[0] or self.pos_y > B[0]:
+        if self.pos_x > B[0] or self.pos_y > B[0] or self.pos_x < 1 or self.pos_y < 1:
             return False
         
         if is_piece_at(pos_X, pos_Y, B):
@@ -47,7 +49,7 @@ class Piece:
         
         return True
     
-Board = tuple[int, list[Piece]]
+
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
@@ -76,7 +78,13 @@ class Queen(Piece):
         on board B according to rule [Rule1] and [Rule3] (see section Intro)
         Hint: use is_piece_at
         '''
+        if super().can_reach(pos_X, pos_Y, B) == False:
+            return False
+        
+        if self.pos_x == pos_X or self.pos_y == pos_Y:
+            return True
 
+        if 
 
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
