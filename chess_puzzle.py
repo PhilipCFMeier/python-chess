@@ -57,7 +57,20 @@ class Piece:
         if (self.pos_x - self.pos_y) + 7 == (pos_X - pos_Y) + 7:
             return True
         return False
-        
+
+    
+    '''
+    The function is_anti_diagonal was modelled according to https://www.chessprogramming.org/Anti-Diagonals
+    However, no code was copied from the referenced website
+    '''
+    def is_anti_diagonal(self, pos_X, pos_Y):
+        if (self.pos_x - self.pos_y) == (pos_X - pos_Y):
+            return True
+        return False
+    
+
+
+
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
     for piece in B[1]:
