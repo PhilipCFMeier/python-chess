@@ -303,15 +303,13 @@ def conf2unicode(B: Board) -> str:
     unicodeBoard = ""
     size = B[0]
     for row in range(size, 0, -1):
-        for column in range(0,size+1,1):
+        for column in range(1,size+1,1):
             if is_piece_at(column, row, B):
                 piece = piece_at(column, row, B)
-                print(piece)
                 unicodeBoard += piece.unicode_representation()
             else:
                 unicodeBoard += "\u2001"
         unicodeBoard += "\n"
-    print(unicodeBoard)
     return unicodeBoard
 
 def main() -> None:
