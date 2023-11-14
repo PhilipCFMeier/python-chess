@@ -34,6 +34,13 @@ class Piece:
             else:
                 return "\u265A"
     
+    def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
+        '''checks if the move proposed by pos_X and pos_Y will keep the piece within the bounds of the board. 
+        Implementation of the specific piece (King/Queen) is handled in the respective classes'''
+
+        if self.pos_x > B[0] or self.pos_y > B[0]:
+            return False
+    
 
 
 Board = tuple[int, list[Piece]]
@@ -65,6 +72,7 @@ class Queen(Piece):
         on board B according to rule [Rule1] and [Rule3] (see section Intro)
         Hint: use is_piece_at
         '''
+        
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
         checks if this queen can move to coordinates pos_X, pos_Y
