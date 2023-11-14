@@ -40,12 +40,7 @@ class Piece:
         '''checks if the move proposed by pos_X and pos_Y will keep the piece within the bounds of the board. 
         Implementation of the specific piece (King/Queen) is handled in the respective classes'''
 
-        if self.pos_x > B[0] or self.pos_y > B[0] or self.pos_x < 1 or self.pos_y < 1:
-            return False
         
-        if is_piece_at(pos_X, pos_Y, B):
-            if piece_at(pos_X, pos_Y, B).side == self.side:
-                return False
         
         return True
 
@@ -103,6 +98,14 @@ class Queen(Piece):
         on board B according to rule [Rule1] and [Rule3] (see section Intro)
         Hint: use is_piece_at
         '''
+
+        if self.pos_x > B[0] or self.pos_y > B[0] or self.pos_x < 1 or self.pos_y < 1:
+            return False
+        
+        if is_piece_at(pos_X, pos_Y, B):
+            if piece_at(pos_X, pos_Y, B).side == self.side:
+                return False
+
         if super().can_reach(pos_X, pos_Y, B) == False:
             return False
         
