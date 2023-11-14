@@ -43,6 +43,7 @@ def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     for piece in B[1]:
         if piece.pos_x == pos_X and piece.pos_y == pos_Y:
             return True
+    return False
 	
 def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     '''
