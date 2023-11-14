@@ -10,8 +10,6 @@ def index2location(x: int, y: int) -> str:
     return chr(x + 96) + str(y)
 
 
-Board = tuple[int, list[Piece]]
-
 class Piece:
     pos_x : int	
     pos_y : int
@@ -61,7 +59,8 @@ class Piece:
         if self.pos_y == pos_Y or self.pos_x == pos_X:
             return True
         return False
-    
+
+Board = tuple[int, list[Piece]]
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
@@ -78,6 +77,8 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     for piece in B[1]:
         if piece.pos_x == pos_X and piece.pos_y == pos_Y:
             return piece
+
+
 
 class Queen(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
@@ -101,8 +102,6 @@ class Queen(Piece):
         if self.pos_x == pos_X or self.pos_y == pos_Y:
             return True
  
-
-
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
         checks if this queen can move to coordinates pos_X, pos_Y
