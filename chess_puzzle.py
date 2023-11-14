@@ -40,9 +40,13 @@ class Piece:
 
         if self.pos_x > B[0] or self.pos_y > B[0]:
             return False
+        
+        if is_piece_at(pos_X, pos_Y, B):
+            if piece_at(pos_X, pos_Y, B).side == self.side:
+                return False
+        
+        return True
     
-
-
 Board = tuple[int, list[Piece]]
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -72,7 +76,9 @@ class Queen(Piece):
         on board B according to rule [Rule1] and [Rule3] (see section Intro)
         Hint: use is_piece_at
         '''
-        
+
+
+
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
         checks if this queen can move to coordinates pos_X, pos_Y
