@@ -1,7 +1,4 @@
 from pathlib import Path
-import sys
-
-Board = tuple[int, list[Piece]]
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
@@ -11,6 +8,9 @@ def location2index(loc: str) -> tuple[int, int]:
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
     return chr(x + 96) + str(y)
+
+
+Board = tuple[int, list[Piece]]
 
 class Piece:
     pos_x : int	
