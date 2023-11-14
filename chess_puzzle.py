@@ -48,9 +48,16 @@ class Piece:
                 return False
         
         return True
-    
 
-
+    '''
+    The function is_diagonal was modelled according to https://www.chessprogramming.org/Diagonals
+    However, no code was copied from the referenced website
+    '''
+    def is_diagonal(self, pos_X, pos_Y):
+        if (self.pos_x - self.pos_y) + 7 == (pos_X - pos_Y) + 7:
+            return True
+        return False
+        
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
     for piece in B[1]:
@@ -83,8 +90,7 @@ class Queen(Piece):
         
         if self.pos_x == pos_X or self.pos_y == pos_Y:
             return True
-
-        if 
+ 
 
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
