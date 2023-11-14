@@ -114,6 +114,21 @@ class Queen(Piece):
         - thirdly, construct new board resulting from move
         - finally, to check [Rule4], use is_check on new board
         '''
+        if self.can_reach(pos_X, pos_Y, B) == False:
+            return False
+
+        if is_piece_at(pos_X, pos_Y, B):
+            pieceAtPosition = piece_at(pos_X, pos_Y, B)
+            if pieceAtPosition.side != self.side:
+                newBoard = B.deepcopy()
+                newBoard[1].remove(pieceAtPosition)
+                if is_check(self.side, newBoard):
+                    return False
+            else:
+                return False
+        
+        return True
+
     def move_to(self, pos_X : int, pos_Y : int, B: Board) -> Board:
         '''
         returns new board resulting from move of this queen to coordinates pos_X, pos_Y on board B 
