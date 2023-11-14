@@ -131,6 +131,20 @@ class King(Piece):
 
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
+
+        if self.pos_x > B[0] or self.pos_y > B[0] or self.pos_x < 1 or self.pos_y < 1:
+            return False
+        
+        if is_piece_at(pos_X, pos_Y, B):
+            if piece_at(pos_X, pos_Y, B).side == self.side:
+                return False
+
+        if super().can_reach(pos_X, pos_Y, B) == False:
+            return False
+        
+        if self.pos_x == pos_X or self.pos_y == pos_Y:
+            return True
+            
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
     def move_to(self, pos_X : int, pos_Y : int, B: Board) -> Board:
