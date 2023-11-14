@@ -122,8 +122,14 @@ class Queen(Piece):
             if pieceAtPosition.side != self.side:
                 newBoard = B.deepcopy()
                 newBoard[1].remove(pieceAtPosition)
+                newPiece = self.deepcopy()
+                newPiece.pos_x = pos_X
+                newPiece.pos_y = pos_Y
+                newBoard[1].append(newPiece)
                 if is_check(self.side, newBoard):
                     return False
+                else:
+                    return True
             else:
                 return False
         
