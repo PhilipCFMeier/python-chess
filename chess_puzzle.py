@@ -35,14 +35,6 @@ class Piece:
                 return "\u2654"
             else:
                 return "\u265A"
-    
-    def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
-        '''checks if the move proposed by pos_X and pos_Y will keep the piece within the bounds of the board. 
-        Implementation of the specific piece (King/Queen) is handled in the respective classes'''
-
-        
-        
-        return True
 
     '''
     The function is_move_diagonal was modelled according to https://www.chessprogramming.org/Diagonals
