@@ -1,6 +1,11 @@
 from pathlib import Path
 import math
 
+def makeUnitVector(x1: int, y1: int, x2: int, y2: int) -> tuple[int, int]:
+    '''returns the unit vector of the vector defined by the two points'''
+    distance = vectorDistance(x1, y1, x2, y2)
+    return (int((x2 - x1) / distance), int((y2 - y1) / distance))
+
 def vectorDistance(x1: int, y1: int, x2: int, y2: int) -> int:
     '''returns the distance between two 2d vectors'''
     return int(abs(math.sqrt((x1 - x2)**2 + (y1 - y2)**2)))
@@ -96,12 +101,15 @@ class Queen(Piece):
         Hint: use is_piece_at
         '''
 
+        #is the new position outside of the board?
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
             return False
         
+        #is the move, in principle, allowed?
         if self.pos_x == pos_X or self.pos_y == pos_Y or is_move_diagonal(pos_X, pos_Y) or is_move_anti_diagonal(pos_X, pos_Y):
             return True
 
+        #is there a piece blocking the way?
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
