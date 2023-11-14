@@ -59,7 +59,6 @@ class Piece:
             return True
         return False
 
-    
     '''
     The function is_anti_diagonal was modelled according to https://www.chessprogramming.org/Anti-Diagonals
     However, no code was copied from the referenced website
@@ -70,8 +69,12 @@ class Piece:
             return True
         return False
     
-
-
+    def is_straight(self, pos_X, pos_Y):
+        '''determines if the move proposed by pos_X and pos_Y is o a straigt line'''
+        if self.pos_y == pos_Y or self.pos_x == pos_X:
+            return True
+        return False
+    
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
