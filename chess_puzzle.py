@@ -99,12 +99,14 @@ class Queen(Piece):
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
             return False
         
+        if self.pos_x == pos_X or self.pos_y == pos_Y or is_move_diagonal(pos_X, pos_Y) or is_move_anti_diagonal(pos_X, pos_Y):
+            return True
+
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
-        
-        if self.pos_x == pos_X or self.pos_y == pos_Y:
-            return True
+
+        return False
  
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
