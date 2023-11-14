@@ -56,9 +56,7 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
 class Queen(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
         '''sets initial values by calling the constructor of Piece'''
-        self.pos_x = pos_X
-        self.pos_y = pos_Y
-        self.side = side_
+        super().__init__(pos_X, pos_Y, side_)
 	
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
@@ -84,15 +82,10 @@ class Queen(Piece):
         assumes this move is valid according to chess rules
         '''
 
-    
-
-
 class King(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
         '''sets initial values by calling the constructor of Piece'''
-        self.pos_x = pos_X
-        self.pos_y = pos_Y
-        self.side = side_
+        super().__init__(pos_X, pos_Y, side_)
 
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
