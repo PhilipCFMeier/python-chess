@@ -54,6 +54,7 @@ class Piece:
     However, no code was copied from the referenced website
     '''
     def is_diagonal(self, pos_X, pos_Y):
+        '''determines if the move proposed by pos_X and pos_Y is diagonal'''
         if (self.pos_x - self.pos_y) + 7 == (pos_X - pos_Y) + 7:
             return True
         return False
@@ -64,6 +65,7 @@ class Piece:
     However, no code was copied from the referenced website
     '''
     def is_anti_diagonal(self, pos_X, pos_Y):
+        '''determines if the move proposed by pos_X and pos_Y is anti-diagonal'''
         if (self.pos_x - self.pos_y) == (pos_X - pos_Y):
             return True
         return False
