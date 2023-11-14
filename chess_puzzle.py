@@ -53,7 +53,7 @@ class Piece:
     The function is_diagonal was modelled according to https://www.chessprogramming.org/Diagonals
     However, no code was copied from the referenced website
     '''
-    def is_diagonal(self, pos_X, pos_Y):
+    def is_diagonal(self, pos_X, pos_Y) -> bool:
         '''determines if the move proposed by pos_X and pos_Y is diagonal'''
         if (self.pos_x - self.pos_y) + 7 == (pos_X - pos_Y) + 7:
             return True
@@ -63,13 +63,13 @@ class Piece:
     The function is_anti_diagonal was modelled according to https://www.chessprogramming.org/Anti-Diagonals
     However, no code was copied from the referenced website
     '''
-    def is_anti_diagonal(self, pos_X, pos_Y):
+    def is_anti_diagonal(self, pos_X, pos_Y) -> bool:
         '''determines if the move proposed by pos_X and pos_Y is anti-diagonal'''
         if (self.pos_x - self.pos_y) == (pos_X - pos_Y):
             return True
         return False
     
-    def is_straight(self, pos_X, pos_Y):
+    def is_straight(self, pos_X, pos_Y) -> bool:
         '''determines if the move proposed by pos_X and pos_Y is o a straigt line'''
         if self.pos_y == pos_Y or self.pos_x == pos_X:
             return True
