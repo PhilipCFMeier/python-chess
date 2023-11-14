@@ -1,10 +1,14 @@
 from pathlib import Path
+import math
+
+def vectorDistance(x1: int, y1: int, x2: int, y2: int) -> int:
+    '''returns the distance between two 2d vectors'''
+    return int(abs(math.sqrt((x1 - x2)**2 + (y1 - y2)**2)))
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
     return (ord(loc[0]) - 96, int(loc[1]))
     
-
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
     return chr(x + 96) + str(y)
@@ -92,7 +96,7 @@ class Queen(Piece):
         Hint: use is_piece_at
         '''
 
-        if self.pos_x > B[0] or self.pos_y > B[0] or self.pos_x < 1 or self.pos_y < 1:
+        if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
             return False
         
         if is_piece_at(pos_X, pos_Y, B):
@@ -149,14 +153,14 @@ class King(Piece):
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 
-        if self.pos_x > B[0] or self.pos_y > B[0] or self.pos_x < 1 or self.pos_y < 1:
+        if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
             return False
         
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
         
-        if self.pos_x == pos_X or self.pos_y == pos_Y:
+        if vectorDistance(self.pos_x, self.pos_y, pos_X, pos_Y) != 1:
             return False
         
         return True
