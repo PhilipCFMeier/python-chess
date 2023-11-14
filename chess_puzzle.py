@@ -49,9 +49,9 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     returns the piece at coordinates pox_X, pos_Y of board B 
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
-    for i in range(len(B[1])):
-        if B[1][i].pos_x == pos_X and B[1][i].pos_y == pos_Y:
-            return B[1][i]
+    for piece in B[1]:
+        if piece.pos_x == pos_X and piece.pos_y == pos_Y:
+            return piece
 
 class Queen(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
@@ -299,13 +299,14 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
 
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
-    print(B)
+    
     unicodeBoard = ""
     size = B[0]
     for i in range(size):
         for j in range(size):
             if is_piece_at(i, j, B):
                 piece = piece_at(i, j, B)
+                print(piece)
                 unicodeBoard += piece.unicode_representation()
             else:
                 unicodeBoard += "\u2001"
