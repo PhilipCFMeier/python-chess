@@ -157,7 +157,9 @@ class King(Piece):
                 return False
         
         if self.pos_x == pos_X or self.pos_y == pos_Y:
-            return True
+            return False
+        
+        return True
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
@@ -172,6 +174,13 @@ def is_check(side: bool, B: Board) -> bool:
     checks if configuration of B is check for side
     Hint: use can_reach
     '''
+    for piece in B[1]:
+        if piece.side != side:
+            for king in B[1]:
+                if isinstance(king, King) and king.side == side:
+                    if piece.can_reach(king.pos_x, king.pos_y, B):
+                        return True
+    return False
 
 def is_checkmate(side: bool, B: Board) -> bool:
     '''
