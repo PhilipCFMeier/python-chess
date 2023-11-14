@@ -7,7 +7,7 @@ def location2index(loc: str) -> tuple[int, int]:
     
 
 def index2location(x: int, y: int) -> str:
-    '''converts pair of coordinates to corresponding location'''
+    '''converts pair of coordinates to corresponding chess location'''
     return chr(x + 96) + str(y)
 
 class Piece:
@@ -302,10 +302,10 @@ def conf2unicode(B: Board) -> str:
     
     unicodeBoard = ""
     size = B[0]
-    for i in range(size):
-        for j in range(size):
-            if is_piece_at(i, j, B):
-                piece = piece_at(i, j, B)
+    for row in range(size, 0, -1):
+        for column in range(0,size+1,1):
+            if is_piece_at(column, row, B):
+                piece = piece_at(column, row, B)
                 print(piece)
                 unicodeBoard += piece.unicode_representation()
             else:
