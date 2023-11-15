@@ -16,11 +16,11 @@ class Vector:
     def __add__ (self, other):
         return Vector(self.x + other.x, self.y + other.y)
 
-def makeUnitVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
+def makeUnitVector(first:Vector, second: Vector) -> Vector:
     '''returns the unit vector of the vector defined by the two points'''
-    distance = vectorDistance(x1, y1, x2, y2)
-    return (int((x2 - x1) / distance), int((y2 - y1) / distance))
+    distance = vectorDistance(first.x, first.y, second.x, second.y)
+    return (int((second.x - second.x) / distance), int((second.y -first.y) / distance))
 
-def vectorDistance(x1: int, y1: int, x2: int, y2: int) -> int:
+def vectorDistance(first:Vector, second: Vector) -> int:
     '''returns the distance between two 2d vectors'''
-    return int(abs(math.sqrt((x1 - x2)**2 + (y1 - y2)**2)))
+    return int(abs(math.sqrt((first.x - second.x)**2 + (first.y - second.y)**2)))
