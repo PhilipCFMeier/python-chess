@@ -21,3 +21,7 @@ def makeUnitVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
 def addVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
     '''returns the sum of two vectors'''
     return (x1 + x2, y1 + y2)
+
+def vectorDistance(x1: int, y1: int, x2: int, y2: int) -> int:
+    '''returns the distance between two 2d vectors'''
+    return int(abs(math.sqrt((x1 - x2)**2 + (y1 - y2)**2)))

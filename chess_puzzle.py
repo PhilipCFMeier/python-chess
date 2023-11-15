@@ -6,9 +6,7 @@ from vector import *
 
 
 
-def vectorDistance(x1: int, y1: int, x2: int, y2: int) -> int:
-    '''returns the distance between two 2d vectors'''
-    return int(abs(math.sqrt((x1 - x2)**2 + (y1 - y2)**2)))
+
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
