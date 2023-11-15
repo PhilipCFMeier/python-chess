@@ -3,9 +3,9 @@ import math
 class Vector:
     x : int
     y : int
-    def __init__(self, x_ : int, y_ : int):
-        self.x = x_
-        self.y = y_
+    def __init__(self, x : int, y : int):
+        self.x = x
+        self.y = y
 
     def __add__(self, other):
         return Vector(self.x + other.x, self.y + other.y)
@@ -21,8 +21,11 @@ class Vector:
 def makeUnitVector(first:Vector, second: Vector) -> Vector:
     '''returns the unit vector of the vector defined by the two points'''
     distance = vectorDistance(first, second)
-    return (int((second.x - second.x) / distance), int((second.y -first.y) / distance))
+    return Vector( int((second.x - first.x) / distance), int((second.y - first.y) / distance))
 
 def vectorDistance(first:Vector, second: Vector) -> int:
     '''returns the distance between two 2d vectors'''
-    return int(abs(math.sqrt((first.x - second.x)**2 + (first.y - second.y)**2)))
+    print(type(first))
+    newX = first.x - second.x
+    newY = first.y - second.y
+    return int(abs(math.sqrt((newX**2 + newY**2))))
