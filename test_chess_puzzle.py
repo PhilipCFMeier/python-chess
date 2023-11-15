@@ -115,10 +115,16 @@ def test_unicode_representation():
     assert bk1.unicode_representation() == "♚"
 
 def test_vector_distance1():
-    assert vectorDistance((2, 2), (3, 3)) == 1
+    first = Vector(2,2)
+    second = Vector(3,3)
+    assert vectorDistance(first, second) == 1
 
 def test_vector_distance2():
-    assert vectorDistance((2, 2), (5, 6)) != 1
+    first = Vector(2,2)
+    second = Vector(5,6)
+    assert vectorDistance(first, second) != 1
 
 def test_vector_distance3():
-    assert vectorDistance((2, 2), (4, 4)) == 2
+    first = Vector(2,2)
+    second = Vector(4,4)
+    assert vectorDistance(first, second) == 2
