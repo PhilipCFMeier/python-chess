@@ -1,5 +1,4 @@
 from pathlib import Path
-import math
 from vector import *
 
 def location2index(loc: str) -> tuple[int, int]:
@@ -161,7 +160,7 @@ class King(Piece):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
         
-        if vectorDistance(self.pos_x, self.pos_y, pos_X, pos_Y) != 1:
+        if vectorDistance(first=(self.pos_x, self.pos_y), second=(pos_X, pos_Y)) != 1:
             return False
         
         return True
