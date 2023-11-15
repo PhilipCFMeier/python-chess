@@ -205,6 +205,19 @@ def is_checkmate(side: bool, B: Board) -> bool:
     - use can_move_to
     '''
 
+    #1st check if there is a check
+    if is_check(side, B) == False:
+        return False
+    
+    #2nd check if there is a move that can be made to get out of check
+    king = filter(lambda x: isinstance(x, King) and x.side == side , B[1])
+    for x in range(1, B[0]+1):
+        for y in range(1, B[0]+1):
+            if king.can_move_to(x, y, B):
+                return False
+
+    #3rd check if there is a move that can be made to block the check
+
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
     checks if configuration of B is stalemate for side
