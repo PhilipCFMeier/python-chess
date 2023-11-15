@@ -1,5 +1,6 @@
 import pytest
 import types
+from  vector import *
 from chess_puzzle import *
 
 

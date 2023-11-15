@@ -102,7 +102,7 @@ class Queen(Piece):
             return False
 
         #is there a piece blocking the way?
-        unitVector = makeUnitVector(first=(self.pos_x, self.pos_y), second=(pos_X, pos_Y))
+        unitVector = makeUnitVector(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y))
         currentPosition = Vector(self.pos_x, self.pos_y)
         proposedPosition = Vector(pos_X, pos_Y)
         while currentPosition != proposedPosition:
@@ -170,7 +170,7 @@ class King(Piece):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
         
-        if vectorDistance(first=(self.pos_x, self.pos_y), second=(pos_X, pos_Y)) != 1:
+        if vectorDistance(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y)) != 1:
             return False
         
         return True
