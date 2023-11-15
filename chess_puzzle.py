@@ -1,5 +1,6 @@
 from pathlib import Path
 import math
+from vector import *
 
 def makeUnitVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
     '''returns the unit vector of the vector defined by the two points'''
