@@ -131,18 +131,26 @@ class Queen(Piece):
         - thirdly, construct new board resulting from move
         - finally, to check [Rule4], use is_check on new board
         '''
+        #1.
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
 
+        #2.
         if is_piece_at(pos_X, pos_Y, B):
+
+            #3.
             pieceAtPosition = piece_at(pos_X, pos_Y, B)
             if pieceAtPosition.side != self.side:
+
+                #4.
                 newBoard = B.deepcopy()
                 newBoard[1].remove(pieceAtPosition)
                 newPiece = self.deepcopy()
                 newPiece.pos_x = pos_X
                 newPiece.pos_y = pos_Y
                 newBoard[1].append(newPiece)
+
+                #5.
                 if is_check(self.side, newBoard):
                     return False
                 else:
@@ -180,6 +188,12 @@ class King(Piece):
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
+        if self.can_reach(pos_X, pos_Y, B) == False:
+            return False
+
+        return True    
+
+
     def move_to(self, pos_X : int, pos_Y : int, B: Board) -> Board:
         '''
         returns new board resulting from move of this king to coordinates pos_X, pos_Y on board B 
