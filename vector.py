@@ -25,7 +25,6 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
 
 def vectorDistance(first:Vector, second: Vector) -> int:
     '''returns the distance between two 2d vectors'''
-    print(type(first))
     newX = first.x - second.x
     newY = first.y - second.y
     return int(abs(math.sqrt((newX**2 + newY**2))))

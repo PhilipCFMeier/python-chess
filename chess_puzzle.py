@@ -34,7 +34,8 @@ class Piece:
                 return "\u265A"
 
     '''
-    The function is_move_diagonal was modelled according to https://www.chessprogramming.org/Diagonals
+    The function is_move_diagonal was modelled according to https://www.chessprogramming.org/Diagonals 
+    (Date of visit: 2023-11-13)
     However, no code was copied from the referenced website
     '''
     def is_move_diagonal(self, pos_X, pos_Y) -> bool:
@@ -44,12 +45,12 @@ class Piece:
         return False
 
     '''
-    The function is_move_anti_diagonal was modelled according to https://www.chessprogramming.org/Anti-Diagonals
+    The function is_move_anti_diagonal was modelled according to https://www.chessprogramming.org/Anti-Diagonals 
+    (Date of visit: 2023-11-13)
     However, no code was copied from the referenced website
     '''
     def is_move_anti_diagonal(self, pos_X, pos_Y) -> bool:
         '''determines if the move proposed by pos_X and pos_Y is anti-diagonal'''
-        print(self.pos_x - self.pos_y, pos_X - pos_Y)
         if (self.pos_x - self.pos_y) + (pos_X - pos_Y) == 0:
             return True
         return False
@@ -227,15 +228,15 @@ def is_checkmate(side: bool, B: Board) -> bool:
         return False
     
     #2nd check if there is a move that can be made to get out of check
-    king = filter(lambda x: isinstance(x, King) and x.side == side , B[1])
+    king = iter(filter(lambda x: isinstance(x, King) and x.side == side , B[1])).__next__()
     for x in range(1, B[0]+1):
         for y in range(1, B[0]+1):
             if king.can_move_to(x, y, B):
                 return False
 
     #3rd check if there is a move that can be made to block the check
-    queen = filter(lambda x: isinstance(x, Queen) and x.side == side , B[1])
-    if len(queen) == 0:
+    queens = list(filter(lambda x: isinstance(x, Queen) and x.side == side , B[1]))
+    if len(queens) == 0:
         return true
 
     checkingPiece = checked_by(side, B)
