@@ -185,10 +185,9 @@ class King(Piece):
         assumes this move is valid according to chess rules
         '''
 
-def checkmate_by(side: bool, B: Board) -> Piece:
+def checked_by(side: bool, B: Board) -> Piece:
     '''
-    returns the piece that checkmates the opponent's king on board B
-    assumes the opponent is in checkmate
+    returns the piece that checks the opponent's king on board B
     '''
     for piece in filter(lambda x: x.side != side , B[1]):
         for king in filter(lambda x: isinstance(x, King) and x.side == side , B[1]):
@@ -196,6 +195,14 @@ def checkmate_by(side: bool, B: Board) -> Piece:
                 return piece
     return None
     
+def checked_king(B: Board) -> King:
+    '''
+    returns the king that is checked on board
+    '''
+    for king in filter(lambda x: isinstance(x, King) , B[1]):
+        if is_checkmate(king.side, B):
+            return king
+    return None
 
 def is_check(side: bool, B: Board) -> bool:
     '''
