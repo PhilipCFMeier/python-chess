@@ -2,12 +2,6 @@ from pathlib import Path
 import math
 from vector import *
 
-
-
-
-
-
-
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
     return (ord(loc[0]) - 96, int(loc[1]))
@@ -15,8 +9,6 @@ def location2index(loc: str) -> tuple[int, int]:
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
     return chr(x + 96) + str(y)
-
-
 
 class Piece:
     pos_x : int	
