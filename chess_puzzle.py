@@ -174,13 +174,16 @@ class King(Piece):
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 
+        #is the proposed position within the bounds of the board?
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
             return False
         
+        #is there a piece at the proposed position, and if so, is it an enemy piece?
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
         
+        #is the proposed position within the allowed range of 1 square?
         if vectorDistance(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y)) != 1:
             return False
         
@@ -190,6 +193,8 @@ class King(Piece):
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
+
+        #todo: check if the king is in check after the move
 
         return True    
 
