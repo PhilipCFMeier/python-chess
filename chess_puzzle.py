@@ -209,7 +209,7 @@ def is_check(side: bool, B: Board) -> bool:
     checks if configuration of B is check for side
     Hint: use can_reach
     '''
-    if checkmate_by(side, B) != None:
+    if checked_by(side, B) != None:
         return True
     return False
 
@@ -238,7 +238,20 @@ def is_checkmate(side: bool, B: Board) -> bool:
     if len(queen) == 0:
         return true
 
-    
+    checkingPiece = checked_by(side, B)
+    checkedKing = checked_king(B)
+
+    checkingPiecePosition = Vector(checkingPiece.pos_x, checkingPiece.pos_y)
+    kingsPosition = Vector(checkedKing.pos_x, checkedKing.pos_y)
+    unitVector = makeUnitVector(checkingPiecePosition, kingsPosition)
+
+    while checkingPiecePosition != kingsPosition:
+        checkingPiecePosition += unitVector
+        for piece in [x for x in B[1] if x.side == side]: #filter(lambda x: x.side == side , B[1]):
+            if piece.can_move_to(checkingPiecePosition.x, checkingPiecePosition.y, B):
+                return False
+
+    return True
 
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
