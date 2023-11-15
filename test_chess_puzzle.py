@@ -1,4 +1,5 @@
 import pytest
+import types
 from chess_puzzle import *
 
 
@@ -142,3 +143,15 @@ def test_king_class_exists():
         king = King(1,1,True)
     except NameError:
         pytest.fail("King class does not exist")
+
+def test_piece_class_exists():
+    try:
+        piece = Piece(1,1,True)
+    except NameError:
+        pytest.fail("Piece class does not exist")
+
+def test_board_variable_exists():
+    try:
+        board = Board
+    except NameError:
+        pytest.fail("Board variable does not exist")
