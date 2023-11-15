@@ -13,14 +13,13 @@ class Vector:
             return True
         return False
 
+    def __add__ (self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+
 def makeUnitVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
     '''returns the unit vector of the vector defined by the two points'''
     distance = vectorDistance(x1, y1, x2, y2)
     return (int((x2 - x1) / distance), int((y2 - y1) / distance))
-
-def addVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
-    '''returns the sum of two vectors'''
-    return (x1 + x2, y1 + y2)
 
 def vectorDistance(x1: int, y1: int, x2: int, y2: int) -> int:
     '''returns the distance between two 2d vectors'''
