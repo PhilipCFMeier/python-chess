@@ -185,15 +185,25 @@ class King(Piece):
         assumes this move is valid according to chess rules
         '''
 
+def checkmate_by(side: bool, B: Board) -> Piece:
+    '''
+    returns the piece that checkmates the opponent's king on board B
+    assumes the opponent is in checkmate
+    '''
+    for piece in filter(lambda x: x.side != side , B[1]):
+        for king in filter(lambda x: isinstance(x, King) and x.side == side , B[1]):
+            if piece.can_reach(king.pos_x, king.pos_y, B):
+                return piece
+    return None
+    
+
 def is_check(side: bool, B: Board) -> bool:
     '''
     checks if configuration of B is check for side
     Hint: use can_reach
     '''
-    for piece in filter(lambda x: x.side != side , B[1]):
-        for king in filter(lambda x: isinstance(x, King) and x.side == side , B[1]):
-            if piece.can_reach(king.pos_x, king.pos_y, B):
-                return True
+    if checkmate_by(side, B) != None:
+        return True
     return False
 
 def is_checkmate(side: bool, B: Board) -> bool:
@@ -217,6 +227,11 @@ def is_checkmate(side: bool, B: Board) -> bool:
                 return False
 
     #3rd check if there is a move that can be made to block the check
+    queen = filter(lambda x: isinstance(x, Queen) and x.side == side , B[1])
+    if len(queen) == 0:
+        return true
+
+    
 
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
