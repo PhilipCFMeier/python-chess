@@ -2,10 +2,7 @@ from pathlib import Path
 import math
 from vector import *
 
-def makeUnitVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
-    '''returns the unit vector of the vector defined by the two points'''
-    distance = vectorDistance(x1, y1, x2, y2)
-    return (int((x2 - x1) / distance), int((y2 - y1) / distance))
+
 
 def addVector(x1: int, y1: int, x2: int, y2: int) -> Vector:
     '''returns the sum of two vectors'''
