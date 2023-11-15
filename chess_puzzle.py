@@ -49,7 +49,8 @@ class Piece:
     '''
     def is_move_anti_diagonal(self, pos_X, pos_Y) -> bool:
         '''determines if the move proposed by pos_X and pos_Y is anti-diagonal'''
-        if (self.pos_x - self.pos_y) == (pos_X - pos_Y):
+        print(self.pos_x - self.pos_y, pos_X - pos_Y)
+        if (self.pos_x - self.pos_y) + (pos_X - pos_Y) == 0:
             return True
         return False
     
@@ -107,14 +108,15 @@ class Queen(Piece):
         proposedPosition = Vector(pos_X, pos_Y)
         while currentPosition != proposedPosition:
             currentPosition += unitVector
-            if is_piece_at(currentPosition.x, currentPosition.y, B):
+            #check if a piece is in the way EXCEPT for the last position
+            if is_piece_at(currentPosition.x, currentPosition.y, B) and currentPosition != proposedPosition:
                 return False
 
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
 
-        return False
+        return True
  
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
@@ -188,12 +190,10 @@ def is_check(side: bool, B: Board) -> bool:
     checks if configuration of B is check for side
     Hint: use can_reach
     '''
-    for piece in B[1]:
-        if piece.side != side:
-            for king in B[1]:
-                if isinstance(king, King) and king.side == side:
-                    if piece.can_reach(king.pos_x, king.pos_y, B):
-                        return True
+    for piece in filter(lambda x: x.side != side , B[1]):
+        for king in filter(lambda x: isinstance(x, King) and x.side == side , B[1]):
+            if piece.can_reach(king.pos_x, king.pos_y, B):
+                return True
     return False
 
 def is_checkmate(side: bool, B: Board) -> bool:
