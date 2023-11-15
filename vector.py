@@ -20,7 +20,7 @@ class Vector:
 
 def makeUnitVector(first:Vector, second: Vector) -> Vector:
     '''returns the unit vector of the vector defined by the two points'''
-    distance = vectorDistance((first.x, first.y), (second.x, second.y))
+    distance = vectorDistance(first, second)
     return (int((second.x - second.x) / distance), int((second.y -first.y) / distance))
 
 def vectorDistance(first:Vector, second: Vector) -> int:

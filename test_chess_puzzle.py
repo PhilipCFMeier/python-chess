@@ -37,6 +37,9 @@ def test_piece_at1():
 def test_can_reach1():
     assert wq1.can_reach(5,4, B1) == True
 
+def test_can_reach2():
+    assert wq1.can_reach(1,3, B1) == False
+
 def test_can_move_to1():
     assert wq1.can_move_to(5,4, B1) == False
 
@@ -155,3 +158,4 @@ def test_board_variable_exists():
         board = Board
     except NameError:
         pytest.fail("Board variable does not exist")
+

@@ -96,10 +96,20 @@ class Queen(Piece):
             return False
         
         #is the move, in principle, allowed?
-        if self.pos_x == pos_X or self.pos_y == pos_Y or is_move_diagonal(pos_X, pos_Y) or is_move_anti_diagonal(pos_X, pos_Y):
-            return True
+        if self.pos_x == pos_X or self.pos_y == pos_Y or self.is_move_diagonal(pos_X, pos_Y) or self.is_move_anti_diagonal(pos_X, pos_Y):
+            pass
+        else:
+            return False
 
         #is there a piece blocking the way?
+        unitVector = makeUnitVector(first=(self.pos_x, self.pos_y), second=(pos_X, pos_Y))
+        currentPosition = Vector(self.pos_x, self.pos_y)
+        proposedPosition = Vector(pos_X, pos_Y)
+        while currentPosition != proposedPosition:
+            currentPosition += unitVector
+            if is_piece_at(currentPosition.x, currentPosition.y, B):
+                return False
+
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
