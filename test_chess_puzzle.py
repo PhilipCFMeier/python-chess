@@ -120,6 +120,7 @@ def test_unicode_representation():
     assert bq1.unicode_representation() == "♛"
     assert bk1.unicode_representation() == "♚"
 
+#test veector functions
 def test_vector_distance1():
     first = Vector(2,2)
     second = Vector(3,3)

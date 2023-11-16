@@ -477,8 +477,17 @@ def save_board(fileName: str, B: Board) -> None:
     try:
         file = open(path, 'w')
         file.write(str(B[0]) + "\n")
-        for piece in B[1]:
-            file.write(piece.unicode_representation() + index2location(piece.pos_x, piece.pos_y) + "\n")
+        
+        for piece in list([x for x in B[1] if x.side == True]):
+            file.write(piece.plain_representation() + index2location(piece.pos_x, piece.pos_y) + ",")
+        file.write("\n")
+
+        for piece in list([x for x in B[1] if x.side == False]):
+            file.write(piece.plain_representation() + index2location(piece.pos_x, piece.pos_y) + ",")
+        file.write("\n")
+
+        file.close()
+
     except:
         raise IOError
 
