@@ -1,4 +1,5 @@
 import pytest
+from test_helpers import *
 import types
 import os
 from  vector import *
@@ -123,12 +124,6 @@ def test_unicode_representation():
     assert bk1.unicode_representation() == "♚"
 
 #test save_board
-save_board_test_filename = "examp_save_function_test_remove.txt"
-delete_test_file = True
-
-def cleanup():
-    if delete_test_file:
-        os.remove(save_board_test_filename)
 
 def test_save_board1():
     path = Path(save_board_test_filename)
