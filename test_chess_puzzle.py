@@ -121,20 +121,23 @@ def test_unicode_representation():
     assert bk1.unicode_representation() == "♚"
 
 #test save_board
+
+save_board_test_filename = "examp_save_function_test_remove.txt"
+
 def test_save_board1():
-    filename = "examp_save_function_test_remove.txt"
-    path = Path(filename)
-    save_board(filename, B1)
+    path = Path(save_board_test_filename)
+    save_board(save_board_test_filename, B1)
     assert path.is_file() == True
+    os.remove(save_board_test_filename)
 
 def test_save_board2():
-    filename = "examp_save_function_test_remove.txt"
-    path = Path(filename)
-    save_board(filename, B1)
+    path = Path(save_board_test_filename)
+    save_board(save_board_test_filename, B1)
 
-    board = read_board(filename)
+    board = read_board(save_board_test_filename)
 
-    assert path.is_file() == True
+    assert compare_boards(B1, board) == True
+    os.remove(save_board_test_filename)
 
 
 
@@ -231,9 +234,11 @@ def test_read_board_function_exists():
 
 def test_save_board_function_exists():
     try:
-        save_board("board_examp_save_function_test.txt", B1)
+        save_board(save_board_test_filename, B1)
     except NameError:
         pytest.fail("save_board function does not exist")
+    finally:
+        os.remove(save_board_test_filename)
 
 def test_conf2unicode_function_exists():
     try:
