@@ -246,6 +246,7 @@ def checked_by(side: bool, B: Board) -> Piece:
     returns the piece that checks the opponent's king on board B
     side is the side that does not have the initiative
     '''
+    #todo: what I say here about side makes no sense
     king = list(filter(lambda x: isinstance(x, King) and x.side == side , B[1]))[0]
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
@@ -514,6 +515,17 @@ def save_board(fileName: str, B: Board) -> None:
     except:
         raise IOError
 
+def escape_check(B:Board) -> tuple[Piece, int, int]:
+    blackPieces = list([x for x in B[1] if x.side == False])
+
+    king = checked_king(B)
+    allowedMoves = king.all_allowed_moves(B)
+    for move in allowedMoves:
+        #can king get to safety?
+        if king.can_move_to(move[0], move[1], B):
+            return (king, move[0], move[1])
+        
+
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
     returns (P, x, y) where a Black piece P can move on B to coordinates x,y according to chess rules 
@@ -523,13 +535,7 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     - use methods of random library
     - use can_move_to
     '''
-
-    blackPieces = list([x for x in B[1] if x.side == False])
-
-    if is_check(False, B):
-        pass
-
-
+   
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
     
