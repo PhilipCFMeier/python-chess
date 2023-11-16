@@ -108,7 +108,7 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     returns the piece at coordinates pox_X, pos_Y of board B 
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
-    if B != None:
+    if B != None and pos_X > 0 and pos_Y > 0:
         for piece in B[1]:
             if piece.pos_x == pos_X and piece.pos_y == pos_Y:
                 return piece
