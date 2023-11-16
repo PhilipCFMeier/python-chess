@@ -76,3 +76,9 @@ def test_save_board_function_exists():
         pytest.fail("save_board function does not exist")
     finally:
         cleanup()
+
+def test_conf2unicode_function_exists():
+    try:
+        conf2unicode(B1)
+    except NameError:
+        pytest.fail("conf2unicode function does not exist")

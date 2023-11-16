@@ -178,11 +178,7 @@ def test_board_variable_exists():
 
 
 
-def test_conf2unicode_function_exists():
-    try:
-        conf2unicode(B1)
-    except NameError:
-        pytest.fail("conf2unicode function does not exist")
+
 
 #reference: this function uses code found in test_read_board1, with light modifications made by me. 
 def compare_boards(B: tuple, B1: tuple):
