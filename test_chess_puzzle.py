@@ -77,7 +77,7 @@ def test_is_checkmate1():
     assert is_checkmate(True, B2) == False
 
 def test_read_board1():
-    B = read_board("board_examp_valid.txt")
+    B = read_board("board_examp.txt")
     assert B[0] == 5
     
     for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
