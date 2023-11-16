@@ -136,19 +136,25 @@ def test_save_board1():
     assert path.is_file() == True
     cleanup()
 
-
 def test_save_board2():
     path = Path(save_board_test_filename)
     save_board(save_board_test_filename, B1)
 
-    #board = read_board(save_board_test_filename)
+    board = read_board(save_board_test_filename)
 
-    #assert compare_boards(B1, board) == True
+    assert compare_boards(B1, board) == True
     cleanup()
 
+def test_save_board3():
+    assert False
 
+def test_save_board4():
+    assert False
 
-#test veector functions
+def test_save_board5():
+    assert False
+
+#test vector functions
 def test_vector_distance1():
     first = Vector(2,2)
     second = Vector(3,3)
@@ -253,7 +259,7 @@ def test_conf2unicode_function_exists():
     except NameError:
         pytest.fail("conf2unicode function does not exist")
 
-#reference: this function uses code found in test_read_board1, with light modifications. Hence, I didn't write it.
+#reference: this function uses code found in test_read_board1, with light modifications made by me. 
 def compare_boards(B: tuple, B1: tuple):
     for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
         found1 = False
