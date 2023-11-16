@@ -544,7 +544,23 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     - use methods of random library
     - use can_move_to
     '''
-   
+    #if we are in a check, try to get out
+    if is_check(False, B):
+        return escape_check(B)
+
+    #is there a way to check the opponent?
+    #...with a queen?
+
+    #...with a king?
+
+    #finally, select a random move
+    blackPieces = list([x for x in B[1] if x.side == False])
+    piece = random.choice(blackPieces)
+    allowedMoves = piece.all_allowed_moves(B)
+    move = random.choice(allowedMoves)
+    return (piece, move[0], move[1])
+
+
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
     
