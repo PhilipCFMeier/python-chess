@@ -62,3 +62,9 @@ def test_is_stalemate_function_exists():
         is_stalemate(True, B1)
     except NameError:
         pytest.fail("is_stalemate function does not exist")
+
+def test_read_board_function_exists():
+    try:
+        read_board("board_examp.txt")
+    except NameError:
+        pytest.fail("read_board function does not exist")

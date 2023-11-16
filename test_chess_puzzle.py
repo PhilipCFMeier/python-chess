@@ -174,11 +174,7 @@ def test_board_variable_exists():
 
 
 
-def test_read_board_function_exists():
-    try:
-        read_board("board_examp.txt")
-    except NameError:
-        pytest.fail("read_board function does not exist")
+
 
 def test_save_board_function_exists():
     try:
