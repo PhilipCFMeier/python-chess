@@ -535,16 +535,7 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
                     if piece.can_move_to(currentPosition.x, currentPosition.y, B):
                         return (piece, currentPosition.x, currentPosition.y)
 
-def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
-    '''
-    calculates if piece can get into a checking position
-    '''
-    allowedMoves = piece.all_allowed_moves(B)
-    for move in allowedMoves:
-        newBoard = piece.move_to(move[0], move[1], B)
-        if is_check(True, newBoard) == True:
-            return (piece, move[0], move[1])
-    return None
+
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
