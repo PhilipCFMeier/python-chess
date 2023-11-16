@@ -72,11 +72,16 @@ class Piece:
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
-        newBoard = B #copy.deepcopy(B)
+        newBoard = copy.deepcopy(B)
         self.remove_piece_at_position(pos_X, pos_Y, newBoard)
         
-        self.pos_x = pos_X
-        self.pos_y = pos_Y
+        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
+        
+        newPiece = copy.deepcopy(self)
+        newPiece.pos_x = pos_X
+        newPiece.pos_y = pos_Y
+        
+        newBoard[1].append(newPiece)
 
         return newBoard
 

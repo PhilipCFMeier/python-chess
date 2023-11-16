@@ -2,6 +2,7 @@ import pytest
 import types
 from  vector import *
 from chess_puzzle import *
+from debug_helper import *
 
 
 def test_location2index1():
@@ -49,6 +50,7 @@ def test_move_to1():
 
     Actual_B = wk1.move_to(4,5, B1)
     Expected_B = (5, [wq1, wk1a, wq2, bq1, bk1])
+
     #check if actual board has same contents as expected 
     assert Actual_B[0] == 5
 
@@ -79,7 +81,7 @@ def test_is_checkmate1():
 def test_read_board1():
     B = read_board("board_examp_valid.txt")
     assert B[0] == 5
-
+    
     for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
         found = False
         for piece1 in B1[1]:
