@@ -56,3 +56,9 @@ def test_is_checkmate_function_exists():
         is_checkmate(True, B1)
     except NameError:
         pytest.fail("is_checkmate function does not exist")
+
+def test_is_stalemate_function_exists():
+    try:
+        is_stalemate(True, B1)
+    except NameError:
+        pytest.fail("is_stalemate function does not exist")
