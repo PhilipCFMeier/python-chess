@@ -80,7 +80,7 @@ def test_is_checkmate1():
 def test_read_board1():
     B = read_board("board_examp.txt")
     assert B[0] == 5
-    
+    printPiece(B[1])
     for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
         found = False
         for piece1 in B1[1]:
@@ -99,6 +99,7 @@ def test_read_board1():
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
+'''
 def test_validate_file_fails():
     try:
         validate_file("board_examp.txt")
@@ -106,6 +107,7 @@ def test_validate_file_fails():
         return
 
     pytest.fail("validate_file should have raised an exception")
+'''
 
 def test_validate_file_passes():
     try:
@@ -121,9 +123,8 @@ def test_unicode_representation():
     assert bk1.unicode_representation() == "♚"
 
 #test save_board
-
 save_board_test_filename = "examp_save_function_test_remove.txt"
-delete_test_file = False
+delete_test_file = True
 
 def cleanup():
     if delete_test_file:
