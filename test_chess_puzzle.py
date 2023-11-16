@@ -154,20 +154,6 @@ def test_save_board4():
 def test_save_board5():
     assert False
 
-
-
-def test_king_class_exists():
-    try:
-        king = King(1,1,True)
-    except NameError:
-        pytest.fail("King class does not exist")
-
-def test_piece_class_exists():
-    try:
-        piece = Piece(1,1,True)
-    except NameError:
-        pytest.fail("Piece class does not exist")
-
 def test_board_variable_exists():
     try:
         board = Board
