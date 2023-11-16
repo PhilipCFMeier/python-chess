@@ -354,13 +354,26 @@ def parse_into_indexed_position(fileentry:str) -> tuple[str, int]:
 
     return position
 
+def parse_player_position(position:str) -> tuple[int, int]:
+    '''
+    Parses player input into index position
+    '''
+    cleaned = position.strip().split()
+    startingPosition = location2index(cleaned[0:1])
+    endingPosition = location2index(cleaned[1:2])
+
+    return (startingPosition, endingPosition)
+
 def is_valid_position(size:int, position:tuple[str, int]) -> bool:
     '''
     validates if the provided position is valid
     '''
-
-    if ord(position[0]) - 96 > size or int(position[1]) > size:
-        return False
+    if size > 0:
+        if ord(position[0]) - 96 > size or int(position[1]) > size:
+            return False
+    else:
+        if position[0].isalpha() == False or position[0].islower == False or position[1].isdigit() == False:
+            return False
     
     return True
 
@@ -601,6 +614,8 @@ def main() -> None:
             
             print("```The game configuration saved.```")
             break
+        else:
+
 
 
 if __name__ == '__main__': #keep this in
