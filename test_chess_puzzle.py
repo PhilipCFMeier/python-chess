@@ -2,8 +2,6 @@ import pytest
 import types
 from  vector import *
 from chess_puzzle import *
-from debug_helper import *
-
 
 def test_location2index1():
     assert location2index("e2") == (5,2)

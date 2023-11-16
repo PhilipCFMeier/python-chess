@@ -1,6 +1,7 @@
 from pathlib import Path
 from vector import *
 import copy
+from debug_helper import *
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
@@ -74,7 +75,7 @@ class Piece:
         '''returns new board resulting from move of this piece to given coordinates'''
         newBoard = copy.deepcopy(B)
         self.remove_piece_at_position(pos_X, pos_Y, newBoard)
-        
+
         newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
         
         newPiece = copy.deepcopy(self)
@@ -142,7 +143,7 @@ class Queen(Piece):
                 return False
         
         return True
- 
+    
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
         checks if this queen can move to coordinates pos_X, pos_Y
@@ -161,15 +162,14 @@ class Queen(Piece):
 
         #2. and 3.
         newBoard = copy.deepcopy(B)
-
-        self.remove_piece_at_position(pos_X, pos_Y, newBoard)
+        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
 
         #4.
         newPiece = copy.deepcopy(self)
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
-
+        printPiece(newBoard[1])
         if is_check(self.side, newBoard):
             return False
         
