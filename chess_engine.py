@@ -8,3 +8,13 @@ def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
         if is_check(True, newBoard) == True:
             return (piece, move[0], move[1])
     return None
+
+def escape_check(B:Board) -> tuple[Piece, int, int]:
+    blackPieces = list([x for x in B[1] if x.side == False])
+
+    king = checked_king(B)
+    allowedMoves = king.all_allowed_moves(B)
+    for move in allowedMoves:
+        #can king get to safety?
+        if king.can_move_to(move[0], move[1], B):
+            return (king, move[0], move[1])

@@ -515,15 +515,7 @@ def save_board(fileName: str, B: Board) -> None:
     except:
         raise IOError
 
-def escape_check(B:Board) -> tuple[Piece, int, int]:
-    blackPieces = list([x for x in B[1] if x.side == False])
 
-    king = checked_king(B)
-    allowedMoves = king.all_allowed_moves(B)
-    for move in allowedMoves:
-        #can king get to safety?
-        if king.can_move_to(move[0], move[1], B):
-            return (king, move[0], move[1])
         else: #can opponent be blocked?
             opponent = checked_by(False, B)
             currentPosition = Vector(opponent.pos_x, opponent.pos_y)
