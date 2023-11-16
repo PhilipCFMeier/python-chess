@@ -62,6 +62,22 @@ class Piece:
             return True
         return False
 
+    def remove_piece_at_position(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
+        if is_piece_at(pos_X, pos_Y, B):
+            pieceAtPosition = piece_at(pos_X, pos_Y, B)
+            if pieceAtPosition.side != self.side:
+                newBoard[1].remove(pieceAtPosition)
+
+    def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
+        '''returns new board resulting from move of this piece to given coordinates'''
+
+        remove_piece_at_position(pos_X, pos_Y, B)
+        
+        self.pos_x = pos_X
+        self.pos_y = pos_Y
+
+        return B
+
 Board = tuple[int, list[Piece]]
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -139,10 +155,7 @@ class Queen(Piece):
         #2. and 3.
         newBoard = copy.deepcopy(B)
 
-        if is_piece_at(pos_X, pos_Y, B):
-            pieceAtPosition = piece_at(pos_X, pos_Y, B)
-            if pieceAtPosition.side != self.side:
-                newBoard[1].remove(pieceAtPosition)
+        remove_piece_at_position(pos_X, pos_Y, newBoard)
 
         #4.
         newPiece = copy.deepcopy(self)
@@ -160,6 +173,7 @@ class Queen(Piece):
         returns new board resulting from move of this queen to coordinates pos_X, pos_Y on board B 
         assumes this move is valid according to chess rules
         '''
+        return super().move_to(pos_X, pos_Y, B)
 
 class King(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
@@ -199,6 +213,7 @@ class King(Piece):
         returns new board resulting from move of this king to coordinates pos_X, pos_Y on board B 
         assumes this move is valid according to chess rules
         '''
+        return super().move_to(pos_X, pos_Y, B)
 
 def checked_by(side: bool, B: Board) -> Piece:
     '''
