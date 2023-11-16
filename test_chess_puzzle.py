@@ -120,6 +120,21 @@ def test_unicode_representation():
     assert bq1.unicode_representation() == "♛"
     assert bk1.unicode_representation() == "♚"
 
+#test save_board
+def test_save_board1():
+    filename = "examp_save_function_test_remove.txt"
+    path = Path(filename)
+    save_board(filename, B1)
+    assert path.is_file() == True
+
+def test_save_board2():
+    filename = "examp_save_function_test_remove.txt"
+    path = Path(filename)
+    save_board(filename, B1)
+    assert path.is_file() == True
+
+
+
 #test veector functions
 def test_vector_distance1():
     first = Vector(2,2)
