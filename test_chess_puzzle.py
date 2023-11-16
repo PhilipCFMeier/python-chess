@@ -66,6 +66,18 @@ def test_can_reach5():
 def test_can_move_to1():
     assert wq1.can_move_to(5,4, B1) == False
 
+def test_can_move_to2():
+    assert wq1.can_move_to(5,4, B1) == False
+
+def test_can_move_to3():
+    assert wq1.can_move_to(5,4, B1) == False
+
+def test_can_move_to4():
+    assert wq1.can_move_to(5,4, B1) == False
+
+def test_can_move_to5():
+    assert wq1.can_move_to(5,4, B1) == False
+
 def test_move_to1():
     wk1a = King(4,5, True)
 
