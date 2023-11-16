@@ -94,6 +94,17 @@ class Piece:
 
         return newBoard
 
+    def all_allowed_moves(self, B: Board) -> list[tuple[int, int]]:
+        '''
+        return all allowed moves
+        '''
+        allowedMoves = []
+        for x in range(1, B[0]+1):
+            for y in range(1, B[0]+1):
+                if self.can_move_to(x, y, B):
+                    allowedMoves.append((x, y))
+        return allowedMoves
+
 Board = tuple[int, list[Piece]]
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -189,17 +200,6 @@ class Queen(Piece):
         assumes this move is valid according to chess rules
         '''
         return super().move_to(pos_X, pos_Y, B)
-
-    def all_allowed_moves(self, B: Board) -> list[tuple[int, int]]:
-        '''
-        return all allowed moves
-        '''
-        allowedMoves = []
-        for x in range(1, B[0]+1):
-            for y in range(1, B[0]+1):
-                if self.can_move_to(x, y, B):
-                    allowedMoves.append((x, y))
-        return allowedMoves
 
 class King(Piece):
     def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
