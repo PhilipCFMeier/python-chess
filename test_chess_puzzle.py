@@ -36,6 +36,12 @@ def test_is_piece_at1():
 def test_piece_at1():
     assert piece_at(3,1, B1) == wq2
 
+def test_piece_at2():
+    assert piece_at(9,9, B1) == None
+
+def test_piece_at3():
+    assert piece_at(3,1, None) == None
+
 def test_can_reach1():
     assert wq1.can_reach(5,4, B1) == True
 
