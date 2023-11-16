@@ -1,3 +1,6 @@
+import pytest
+from  vector import *
+
 #test vector functions
 def test_vector_distance1():
     first = Vector(2,2)

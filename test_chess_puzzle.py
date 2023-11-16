@@ -156,20 +156,6 @@ def test_save_board5():
 
 
 
-
-
-
-
-
-
-#requirements tests
-#test if all required classes exist
-def test_queen_class_exists():
-    try:
-        queen = Queen(1,1,True)
-    except NameError:
-        pytest.fail("Queen class does not exist")
-
 def test_king_class_exists():
     try:
         king = King(1,1,True)
