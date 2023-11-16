@@ -1,5 +1,6 @@
 import pytest
 import types
+import os
 from  vector import *
 from chess_puzzle import *
 
@@ -135,7 +136,7 @@ def test_vector_distance3():
     assert vectorDistance(first, second) == 2
 
 #requirements tests
-
+#test if all required classes exist
 def test_queen_class_exists():
     try:
         queen = Queen(1,1,True)
@@ -160,3 +161,15 @@ def test_board_variable_exists():
     except NameError:
         pytest.fail("Board variable does not exist")
 
+#test if all required functions exist
+def test_location2index_function_exists():
+    try:
+        location2index("a1")
+    except NameError:
+        pytest.fail("location2index function does not exist")
+
+def test_index2location_function_exists():
+    try:
+        index2location(1,1)
+    except NameError:
+        pytest.fail("index2location function does not exist")
