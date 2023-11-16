@@ -1,4 +1,5 @@
 import pytest
+from chess_puzzle import *
 
 #requirements tests
 #test if all required classes exist
