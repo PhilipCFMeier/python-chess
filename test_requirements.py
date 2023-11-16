@@ -19,3 +19,10 @@ def test_piece_class_exists():
         piece = Piece(1,1,True)
     except NameError:
         pytest.fail("Piece class does not exist")
+
+#test if all required functions exist
+def test_location2index_function_exists():
+    try:
+        location2index("a1")
+    except NameError:
+        pytest.fail("location2index function does not exist")

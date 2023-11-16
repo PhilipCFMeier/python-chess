@@ -160,12 +160,7 @@ def test_board_variable_exists():
     except NameError:
         pytest.fail("Board variable does not exist")
 
-#test if all required functions exist
-def test_location2index_function_exists():
-    try:
-        location2index("a1")
-    except NameError:
-        pytest.fail("location2index function does not exist")
+
 
 def test_index2location_function_exists():
     try:
