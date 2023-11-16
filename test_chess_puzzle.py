@@ -64,19 +64,19 @@ def test_can_reach5():
     assert bq1.can_reach(2,3, B1) == False
 
 def test_can_move_to1():
-    assert wq1.can_move_to(5,4, B1) == False
+    assert wq1.can_move_to(5,4, B1) == True
 
 def test_can_move_to2():
-    assert wq1.can_move_to(5,4, B1) == False
+    assert wq1.can_move_to(1,3, B1) == False
 
 def test_can_move_to3():
-    assert wq1.can_move_to(5,4, B1) == False
+    assert wq1.can_move_to(4,4, B1) == True
 
 def test_can_move_to4():
-    assert wq1.can_move_to(5,4, B1) == False
+    assert wq1.can_move_to(1,4, B1) == False
 
 def test_can_move_to5():
-    assert wq1.can_move_to(5,4, B1) == False
+    assert wq1.can_move_to(2,3, B1) == False
 
 def test_move_to1():
     wk1a = King(4,5, True)
@@ -157,7 +157,6 @@ def test_unicode_representation():
     assert bk1.unicode_representation() == "♚"
 
 #test save_board
-
 def test_save_board1():
     path = Path(save_board_test_filename)
     save_board(save_board_test_filename, B1)
