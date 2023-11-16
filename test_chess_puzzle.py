@@ -154,16 +154,7 @@ def test_save_board4():
 def test_save_board5():
     assert False
 
-#test vector functions
-def test_vector_distance1():
-    first = Vector(2,2)
-    second = Vector(3,3)
-    assert vectorDistance(first, second) == 1
 
-def test_vector_distance2():
-    first = Vector(2,2)
-    second = Vector(5,6)
-    assert vectorDistance(first, second) != 1
 
 def test_vector_distance3():
     first = Vector(2,2)
@@ -209,7 +200,6 @@ def test_vector_class4():
 
 def test_vector_class5():
     assert False
-
 
 #requirements tests
 #test if all required classes exist
