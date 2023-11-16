@@ -158,14 +158,7 @@ def test_save_board5():
 
 
 
-def test_makeUnitVector3():
-    assert False
 
-def test_makeUnitVector4():
-    assert False
-
-def test_makeUnitVector5():
-    assert False
 
 #test vector class
 def test_vector_class1():
