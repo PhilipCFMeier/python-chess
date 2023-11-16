@@ -32,3 +32,9 @@ def test_index2location_function_exists():
         index2location(1,1)
     except NameError:
         pytest.fail("index2location function does not exist")
+
+def test_is_piece_at_function_exists():
+    try:
+        is_piece_at(1,1, B1)
+    except NameError:
+        pytest.fail("is_piece_at function does not exist")

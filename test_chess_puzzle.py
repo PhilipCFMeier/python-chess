@@ -164,11 +164,7 @@ def test_board_variable_exists():
 
 
 
-def test_is_piece_at_function_exists():
-    try:
-        is_piece_at(1,1, B1)
-    except NameError:
-        pytest.fail("is_piece_at function does not exist")
+
 
 def test_piece_at_function_exists():
     try:
