@@ -409,7 +409,7 @@ def validate_file(fileName: str) -> bool:
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the second line do not start with either a K or Q.")
         else:
-            position = parse_position(item[1:])
+            position = parse_into_plain_position(item[1:])
             #check if second line items contain a valid position for each item
             if is_valid_position(int(lines[0].strip()), position) == False:
                 raise PlainConfigurationError("One of the items in the second line does not have a valid position.")
@@ -424,7 +424,7 @@ def validate_file(fileName: str) -> bool:
         if item[0] != "K" and item[0] != "Q":
             raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
         else:
-            position = parse_position(item[1:])
+            position = parse_into_plain_position(item[1:])
             #check if third line items contain a valid position for each item
             if is_valid_position(int(lines[0].strip()), position) == False:
                 raise PlainConfigurationError("One of the items in the third line does not have a valid position.")
@@ -464,7 +464,7 @@ def read_board(fileName: str) -> Board:
 
     for i in range(len(secondLine)):
         item = secondLine[i].strip()
-        position = parse_position(item[1:])
+        position = parse_into_indexed_position(item[1:])
         if item[0] == "K":
             pieces.append(King(position[0], position[1], True))
         elif item[0] == "Q":
@@ -472,7 +472,7 @@ def read_board(fileName: str) -> Board:
     
     for i in range(len(thirdLine)):
         item = thirdLine[i].strip()
-        position = parse_position(item[1:])
+        position = parse_into_indexed_position(item[1:])
         if item[0] == "K":
             pieces.append(King(position[0], position[1], False))
         elif item[0] == "Q":
