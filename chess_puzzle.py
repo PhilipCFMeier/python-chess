@@ -535,6 +535,12 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
                     if piece.can_move_to(currentPosition.x, currentPosition.y, B):
                         return (piece, currentPosition.x, currentPosition.y)
 
+def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
+    '''
+    calculates if piece can get into a checking position
+    '''
+
+
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
     returns (P, x, y) where a Black piece P can move on B to coordinates x,y according to chess rules 
