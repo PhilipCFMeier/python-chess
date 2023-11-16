@@ -186,16 +186,32 @@ def test_piece_at_function_exists():
     except NameError:
         pytest.fail("piece_at function does not exist")
 
-def is_check_function_exists():
+def test_is_check_function_exists():
     try:
         is_check(True, B1)
     except NameError:
         pytest.fail("is_check function does not exist")
 
-def is_checkmate_function_exists():
+def test_is_checkmate_function_exists():
     try:
         is_checkmate(True, B1)
     except NameError:
         pytest.fail("is_checkmate function does not exist")
 
-#todo: add missing testcases
+def test_is_stalemate_function_exists():
+    try:
+        is_stalemate(True, B1)
+    except NameError:
+        pytest.fail("is_stalemate function does not exist")
+
+def test_read_board_function_exists():
+    try:
+        read_board("board_examp.txt")
+    except NameError:
+        pytest.fail("read_board function does not exist")
+
+def test_save_board_function_exists():
+    try:
+        save_board("board_examp_save_function_test.txt", B1)
+    except NameError:
+        pytest.fail("save_board function does not exist")
