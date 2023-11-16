@@ -1,5 +1,6 @@
 from pathlib import Path
 from vector import *
+from chess_engine import *
 import copy
 from debug_helper import *
 
@@ -514,11 +515,6 @@ def save_board(fileName: str, B: Board) -> None:
 
     except:
         raise IOError
-
-
-        
-
-
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''

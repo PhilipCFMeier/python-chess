@@ -1,3 +1,5 @@
+from chess_puzzle import *
+
 def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
     '''
     calculates if piece can get into a checking position
