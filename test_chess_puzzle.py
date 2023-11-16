@@ -176,13 +176,7 @@ def test_board_variable_exists():
 
 
 
-def test_save_board_function_exists():
-    try:
-        save_board(save_board_test_filename, B1)
-    except NameError:
-        pytest.fail("save_board function does not exist")
-    finally:
-        cleanup()
+
 
 def test_conf2unicode_function_exists():
     try:

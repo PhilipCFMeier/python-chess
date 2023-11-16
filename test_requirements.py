@@ -68,3 +68,11 @@ def test_read_board_function_exists():
         read_board("board_examp.txt")
     except NameError:
         pytest.fail("read_board function does not exist")
+
+def test_save_board_function_exists():
+    try:
+        save_board(save_board_test_filename, B1)
+    except NameError:
+        pytest.fail("save_board function does not exist")
+    finally:
+        cleanup()
