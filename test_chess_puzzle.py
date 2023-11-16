@@ -170,6 +170,20 @@ def test_vector_distance3():
     second = Vector(4,4)
     assert vectorDistance(first, second) == 2
 
+def test_vector_distance4():
+    assert False
+
+def test_vector_distance5():
+    assert False
+
+def test_makeUnitVector1():
+    assert False
+
+def test_makeUnitVector1():
+    assert False
+
+
+
 #requirements tests
 #test if all required classes exist
 def test_queen_class_exists():
