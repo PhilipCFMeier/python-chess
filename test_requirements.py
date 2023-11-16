@@ -44,3 +44,9 @@ def test_piece_at_function_exists():
         piece_at(1,1, B1)
     except NameError:
         pytest.fail("piece_at function does not exist")
+
+def test_is_check_function_exists():
+    try:
+        is_check(True, B1)
+    except NameError:
+        pytest.fail("is_check function does not exist")

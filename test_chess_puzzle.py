@@ -168,11 +168,7 @@ def test_board_variable_exists():
 
 
 
-def test_is_check_function_exists():
-    try:
-        is_check(True, B1)
-    except NameError:
-        pytest.fail("is_check function does not exist")
+
 
 def test_is_checkmate_function_exists():
     try:
