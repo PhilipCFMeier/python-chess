@@ -179,8 +179,18 @@ def test_vector_distance5():
 def test_makeUnitVector1():
     assert False
 
-def test_makeUnitVector1():
+def test_makeUnitVector2():
     assert False
+
+def test_makeUnitVector3():
+    assert False
+
+def test_makeUnitVector4():
+    assert False
+
+def test_makeUnitVector5():
+    assert False
+
 
 
 
