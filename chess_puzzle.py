@@ -6,6 +6,8 @@ from debug_helper import *
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
+    if is_valid_position(0, loc) == False:
+        throw ValueError("The provided location is not valid.")
     return (ord(loc[0]) - 96, int(loc[1]))
     
 def index2location(x: int, y: int) -> str:
@@ -615,7 +617,7 @@ def main() -> None:
             print("```The game configuration saved.```")
             break
         else:
-
+            
 
 
 if __name__ == '__main__': #keep this in
