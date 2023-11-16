@@ -103,7 +103,7 @@ class Queen(Piece):
             pass
         else:
             return False
-
+        
         #is there a piece blocking the way?
         unitVector = makeUnitVector(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y))
         currentPosition = Vector(self.pos_x, self.pos_y)
@@ -113,11 +113,11 @@ class Queen(Piece):
             #check if a piece is in the way EXCEPT for the last position
             if is_piece_at(currentPosition.x, currentPosition.y, B) and currentPosition != proposedPosition:
                 return False
-
+        
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
-
+        
         return True
  
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -152,8 +152,6 @@ class Queen(Piece):
 
         if is_check(self.side, newBoard):
             return False
-        else:
-            return True
         
         return True
 
@@ -205,11 +203,12 @@ class King(Piece):
 def checked_by(side: bool, B: Board) -> Piece:
     '''
     returns the piece that checks the opponent's king on board B
+    side is the side that does not have the initiative
     '''
+    king = list(filter(lambda x: isinstance(x, King) and x.side == side , B[1]))[0]
     for piece in filter(lambda x: x.side != side , B[1]):
-        for king in filter(lambda x: isinstance(x, King) and x.side == side , B[1]):
-            if piece.can_reach(king.pos_x, king.pos_y, B):
-                return piece
+        if piece.can_reach(king.pos_x, king.pos_y, B):
+            return piece
     return None
     
 def checked_king(B: Board) -> King:
