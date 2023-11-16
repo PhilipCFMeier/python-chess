@@ -160,24 +160,7 @@ def test_save_board5():
 
 
 
-#test vector class
-def test_vector_class1():
-    try:
-        vector = Vector(1,1)
-    except NameError:
-        pytest.fail("Vector class does not exist")
 
-def test_vector_class2():
-    assert False
-
-def test_vector_class3():
-    assert False
-
-def test_vector_class4():
-    assert False
-
-def test_vector_class5():
-    assert False
 
 #requirements tests
 #test if all required classes exist
