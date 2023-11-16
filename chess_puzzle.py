@@ -22,7 +22,12 @@ class Piece:
         self.side = side_
     
     def plain_representation(self) -> str:
-        
+        '''returns plain representation of piece'''
+        if isinstance(self, Queen):
+            return "Q"
+        else:
+            return "K"
+
 
     def unicode_representation(self) -> str:
         '''returns unicode representation of piece'''
