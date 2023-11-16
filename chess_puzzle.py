@@ -316,7 +316,7 @@ class PlainConfigurationError(Exception):
     def __init__(self, msg):
         self.msg = msg
 
-def parse_plain_position(fileentry:str) -> tuple[str, int]:
+def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
     '''
     Parses file entry into column and row
     Requirements:
@@ -331,6 +331,15 @@ def parse_plain_position(fileentry:str) -> tuple[str, int]:
         raise PlainConfigurationError("Position could not be parsed.")
 
     return (column, int(row))
+
+def parse_into_indexed_position(fileentry:str) -> tuple[str, int]:
+    '''
+    Parses file entry into index position
+    '''
+    cleaned = fileentry.strip().replace(",", "").replace(" ", "")
+    position = location2index(cleaned)
+
+    return position
 
 def is_valid_position(size:int, position:tuple[str, int]) -> bool:
     '''
