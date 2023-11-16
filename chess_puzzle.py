@@ -584,7 +584,24 @@ def main() -> None:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
     
     print(conf2unicode(B))
-        
+
+    prompt = ""
+    while True:
+        print("```Next move of White:```")
+        prompt = str(input()).strip()
+
+        if prompt == "QUIT":
+            print("```File name to store the configuration:```")
+            filename = str(input()).strip()
+            try:
+                save_board(filename, B)
+            except IOError:
+                #todo: handle errors
+                print("```This is not a valid file name.```")
+            
+            print("```The game configuration saved.```")
+            break
+
 
 if __name__ == '__main__': #keep this in
    main()
