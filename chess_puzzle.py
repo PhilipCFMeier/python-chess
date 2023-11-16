@@ -21,6 +21,9 @@ class Piece:
         self.pos_y = pos_Y
         self.side = side_
     
+    def plain_representation(self) -> str:
+        
+
     def unicode_representation(self) -> str:
         '''returns unicode representation of piece'''
 
@@ -462,10 +465,17 @@ def read_board(fileName: str) -> Board:
 
     return (size, pieces)
    
-
 def save_board(fileName: str, B: Board) -> None:
     '''saves board configuration into file in current directory in plain format'''
+    path = Path(fileName)
     
+    try:
+        file = open(path, 'w')
+        file.write(str(B[0]) + "\n")
+        for piece in B[1]:
+            file.write(piece.unicode_representation() + index2location(piece.pos_x, piece.pos_y) + "\n")
+    except:
+        raise IOError
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
