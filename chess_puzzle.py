@@ -94,7 +94,7 @@ class Piece:
 
         return newBoard
 
-    def all_allowed_moves(self, B: Board) -> list[tuple[int, int]]:
+    def all_allowed_moves(self, B: tuple[int, list]) -> list[tuple[int, int]]:
         '''
         return all allowed moves
         '''
@@ -524,7 +524,7 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
         #can king get to safety?
         if king.can_move_to(move[0], move[1], B):
             return (king, move[0], move[1])
-        else #can opponent be blocked?
+        else: #can opponent be blocked?
             opponent = checked_by(False, B)
             currentPosition = Vector(opponent.pos_x, opponent.pos_y)
             proposedPosition = Vector(king.pos_x, king.pos_y)
@@ -539,7 +539,12 @@ def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
     '''
     calculates if piece can get into a checking position
     '''
-
+    allowedMoves = piece.all_allowed_moves(B)
+    for move in allowedMoves:
+        newBoard = piece.move_to(move[0], move[1], B)
+        if is_check(True, newBoard) == True:
+            return (piece, move[0], move[1])
+    return None
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
@@ -556,8 +561,16 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
 
     #is there a way to check the opponent?
     #...with a queen?
+    for piece in list([x for x in B[1] if x.side == False and isinstance(x, Queen)]):
+        move = find_checking_position(B, piece)
+        if move != None:
+            return move
 
     #...with a king?
+    for piece in list([x for x in B[1] if x.side == False and isinstance(x, King)]):
+        move = find_checking_position(B, piece)
+        if move != None:
+            return move
 
     #finally, select a random move
     blackPieces = list([x for x in B[1] if x.side == False])
