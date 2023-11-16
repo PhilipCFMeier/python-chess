@@ -63,20 +63,22 @@ class Piece:
         return False
 
     def remove_piece_at_position(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
+        '''removes piece at the given coordinates, if it belongs to the opponent'''
         if is_piece_at(pos_X, pos_Y, B):
             pieceAtPosition = piece_at(pos_X, pos_Y, B)
             if pieceAtPosition.side != self.side:
-                newBoard[1].remove(pieceAtPosition)
+                B[1].remove(pieceAtPosition)
+        return B
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
-
-        remove_piece_at_position(pos_X, pos_Y, B)
+        newBoard = B #copy.deepcopy(B)
+        self.remove_piece_at_position(pos_X, pos_Y, newBoard)
         
         self.pos_x = pos_X
         self.pos_y = pos_Y
 
-        return B
+        return newBoard
 
 Board = tuple[int, list[Piece]]
 
@@ -155,7 +157,7 @@ class Queen(Piece):
         #2. and 3.
         newBoard = copy.deepcopy(B)
 
-        remove_piece_at_position(pos_X, pos_Y, newBoard)
+        self.remove_piece_at_position(pos_X, pos_Y, newBoard)
 
         #4.
         newPiece = copy.deepcopy(self)
@@ -482,6 +484,7 @@ def conf2unicode(B: Board) -> str:
             else:
                 unicodeBoard += "\u2001"
         unicodeBoard += "\n"
+    print(unicodeBoard)
     return unicodeBoard
 
 def main() -> None:
