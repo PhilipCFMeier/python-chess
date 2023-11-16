@@ -131,6 +131,9 @@ def test_save_board2():
     filename = "examp_save_function_test_remove.txt"
     path = Path(filename)
     save_board(filename, B1)
+
+    board = read_board(filename)
+
     assert path.is_file() == True
 
 
@@ -237,3 +240,19 @@ def test_conf2unicode_function_exists():
         conf2unicode(B1)
     except NameError:
         pytest.fail("conf2unicode function does not exist")
+
+#reference: this function uses code found in test_read_board1, with light modifications. Hence, I didn't write it.
+def compare_boards(B: tuple, B1: tuple):
+    for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
+        found1 = False
+        for piece1 in B2[1]:
+            if piece.pos_x == piece1.pos_x and piece.pos_y == piece1.pos_y and piece.side == piece1.side and type(piece) == type(piece1):
+                found1 = True
+
+    for piece1 in B2[1]: #we check if every piece in B1 is also present in B; if not, the test will fail
+        found2 = False
+        for piece in B1[1]:
+            if piece.pos_x == piece1.pos_x and piece.pos_y == piece1.pos_y and piece.side == piece1.side and type(piece) == type(piece1):
+                found2 = True
+    
+    return found1 and found2
