@@ -162,11 +162,7 @@ def test_board_variable_exists():
 
 
 
-def test_index2location_function_exists():
-    try:
-        index2location(1,1)
-    except NameError:
-        pytest.fail("index2location function does not exist")
+
 
 def test_is_piece_at_function_exists():
     try:

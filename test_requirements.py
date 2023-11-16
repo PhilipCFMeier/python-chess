@@ -26,3 +26,9 @@ def test_location2index_function_exists():
         location2index("a1")
     except NameError:
         pytest.fail("location2index function does not exist")
+
+def test_index2location_function_exists():
+    try:
+        index2location(1,1)
+    except NameError:
+        pytest.fail("index2location function does not exist")
