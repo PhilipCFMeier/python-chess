@@ -186,3 +186,16 @@ def test_piece_at_function_exists():
     except NameError:
         pytest.fail("piece_at function does not exist")
 
+def is_check_function_exists():
+    try:
+        is_check(True, B1)
+    except NameError:
+        pytest.fail("is_check function does not exist")
+
+def is_checkmate_function_exists():
+    try:
+        is_checkmate(True, B1)
+    except NameError:
+        pytest.fail("is_checkmate function does not exist")
+
+#todo: add missing testcases
