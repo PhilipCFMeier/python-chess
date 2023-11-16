@@ -1,4 +1,6 @@
 import pytest
+import types
+from test_helpers import *
 from chess_puzzle import *
 
 #requirements tests
