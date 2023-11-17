@@ -67,7 +67,7 @@ class Piece:
         return False
     
     def is_move_straight(self, pos_X, pos_Y) -> bool:
-        '''determines if the move proposed by pos_X and pos_Y is o a straigt line'''
+        '''determines if the move proposed by pos_X and pos_Y is on a straigt line'''
         if self.pos_y == pos_Y or self.pos_x == pos_X:
             return True
         return False
