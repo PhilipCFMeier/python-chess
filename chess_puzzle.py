@@ -227,7 +227,6 @@ class King(Piece):
         #is the proposed position within the allowed range of 1 square?
         if vectorDistance(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y)) != 1:
             return False
-        
         return True
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:

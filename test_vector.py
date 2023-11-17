@@ -32,13 +32,14 @@ def test_makeUnitVector1():
 
 def test_makeUnitVector2():
     a = makeUnitVector(Vector(2,2), Vector(2,5))
-    assert makeUnitVector(Vector(2,2), Vector(2,5)) == Vector(0,3)
+    print(a.x, a.y)
+    assert makeUnitVector(Vector(2,2), Vector(2,5)) == Vector(0,1)
 
 def test_makeUnitVector3():
     assert makeUnitVector(Vector(2,2), Vector(2,2)) == Vector(0,0)
 
 def test_makeUnitVector4():
-    assert makeUnitVector(Vector(2,2), Vector(4,4)) == Vector(2,2)
+    assert makeUnitVector(Vector(2,2), Vector(4,4)) == Vector(1,1)
 
 def test_makeUnitVector5():
     assert makeUnitVector(Vector(2,2), Vector(3,3)) != Vector(0,0)

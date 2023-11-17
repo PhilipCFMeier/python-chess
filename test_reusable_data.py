@@ -43,3 +43,64 @@ B3 = (5, [wk1, wq2, bq1, bk1])
      
   ♕  
 """
+
+wq1a = Queen(1,1,True)
+wq2a = Queen(1,2,True)
+
+bq1a = Queen(4,3,False)
+bk1a = King(1,5,False)
+
+B4 = (5, [wq1a, wq2a, bq1a, bk1a])
+
+"""
+♔    
+     
+   ♛ 
+     
+♛♛   
+"""
+
+wq1b = Queen(1,1,True)
+wq2b = Queen(5,5,True)
+
+bq1b = Queen(4,3,False)
+bk1b = King(1,5,False)
+
+B5 = (5, [wq1b, wq2b, bq1b, bk1b])
+
+"""
+♔   ♛
+     
+   ♛ 
+     
+♛    
+"""
+
+wq1c = Queen(1,1,True)
+wq2c = Queen(5,5,True)
+bk1c = King(1,5,False)
+
+B6 = (5, [wq1c, wq2c, bk1c])
+
+"""
+♔    
+     
+     
+     
+♛♛   
+"""
+
+wq1d = Queen(1,1,True)
+wq2d = Queen(5,5,True)
+bk1d = King(1,5,False)
+
+B7 = (5, [wq1d, wq2d, bk1d])
+
+"""
+♔   ♛
+     
+     
+     
+♛    
+"""
+
