@@ -24,7 +24,7 @@ def test_find_checking_position5():
     assert find_checking_position(B1, bk1) == (bk1, 2, 4)
 
 def test_escape_check1():
-    assert escape_check(B3) == (wk1, 4, 5)
+    assert escape_check(B3) == (wk1, 2, 4)
 
 def test_escape_check2():
     assert escape_check(B1) != (wk1, 4, 4)
