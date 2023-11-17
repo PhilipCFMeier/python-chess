@@ -581,6 +581,8 @@ def conf2unicode(B: Board) -> str:
     print(unicodeBoard)
     return unicodeBoard
 
+
+
 def main() -> None:
     '''
     runs the play
@@ -603,6 +605,7 @@ def main() -> None:
     prompt = ""
 
     currentSide = True
+    oldBoard = copy.deepcopy(B)
     while True:
         print("```Next move of White:```")
         prompt = str(input()).strip()
@@ -633,13 +636,14 @@ def main() -> None:
                 currentSide = True
                 continue
 
+        print(conf2unicode(B))
+        
         if currentSide == False:
             print("```Next move of Black:```")
             move = find_black_move(B)
             B = move[0].move_to(move[1], move[2], B)
             currentSide = True
-
-         print(conf2unicode(B))
+            print(conf2unicode(B))         
 
             
 
