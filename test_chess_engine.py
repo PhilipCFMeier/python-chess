@@ -12,13 +12,13 @@ def test_find_checking_position2():
     assert find_checking_position(B2, bq1) == (bq1, 1, 3)
 
 def test_find_checking_position3():
-    assert find_checking_position(B1, wk1) == None
+    assert find_checking_position(B1, wk1) == (wk1, 2 ,4)
 
 def test_find_checking_position4():
-    assert find_checking_position(B1, bq1) == (bq1, 4, 2)
+    assert find_checking_position(B2, bq1) == (bq1, 2, 4)
 
 def test_find_checking_position5():
-    assert find_checking_position(B1, bk1) == None
+    assert find_checking_position(B1, bk1) == (bk1, 2, 4)
 
 def test_escape_check1():
     assert escape_check(B1) == (wk1, 4, 5)
