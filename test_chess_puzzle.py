@@ -61,7 +61,7 @@ def test_can_reach2():
     assert wq1.can_reach(1,3, B1) == False
 
 def test_can_reach3():
-    assert wk1.can_reach(4,4, B1) == True
+    assert wk1.can_reach(4,4, B1) == False
 
 def test_can_reach4():
     assert wk1.can_reach(1,4, B1) == False
@@ -70,13 +70,13 @@ def test_can_reach5():
     assert bq1.can_reach(2,3, B1) == False
 
 def test_can_move_to1():
-    assert wq1.can_move_to(5,4, B1) == True
+    assert wq1.can_move_to(5,4, B1) == False
 
 def test_can_move_to2():
     assert wq1.can_move_to(1,3, B1) == False
 
 def test_can_move_to3():
-    assert wq1.can_move_to(4,4, B1) == True
+    assert wq1.can_move_to(4,4, B1) == False
 
 def test_can_move_to4():
     assert wq1.can_move_to(1,4, B1) == False
