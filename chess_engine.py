@@ -3,9 +3,10 @@ from chess_puzzle import *
 def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
     '''
     calculates if piece can get into a checking position
+    returns the first position that can check, selected from all legal positions
     '''
-    allowedMoves = piece.all_allowed_moves(B)
-    for move in allowedMoves:
+    legalMoves = piece.all_allowed_moves(B)
+    for move in legalMoves:
         newBoard = piece.move_to(move[0], move[1], B)
         if is_check(True, newBoard) == True:
             return (piece, move[0], move[1])

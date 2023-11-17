@@ -24,7 +24,6 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
     returns a zero vector if the distance between the two points is zero
     '''
     distance = vectorDistance(first, second)
-    print("distance"+str(distance))
     if distance == 0:
         return Vector(0,0)
     return Vector( int((second.x - first.x)), int((second.y - first.y)))

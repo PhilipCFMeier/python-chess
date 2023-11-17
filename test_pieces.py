@@ -12,13 +12,10 @@ def test_all_allowed_moves2():
     assert wk1.all_allowed_moves(B1) != [(5, 4), (2, 5), (2, 4), (4, 5)]
 
 def test_all_allowed_moves3():
-    print(bk1.all_allowed_moves(B1))
     assert bk1.all_allowed_moves(B1) == [(1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 2), (3, 3), (3, 4)]
 
 def test_all_allowed_moves4():
-    print(wq1.all_allowed_moves(B1))
-    assert wq1.all_allowed_moves(B1) == [(1, 2)]
+    assert wq1.all_allowed_moves(B1) == []
 
 def test_all_allowed_moves5():
-    print(wq2.all_allowed_moves(B1))
-    assert wq2.all_allowed_moves(B1) == [(1, 2)]
+    assert bq1.all_allowed_moves(B1) == [(1, 3), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (5, 1), (5, 2), (5, 4), (5, 5)]

@@ -156,7 +156,6 @@ class Queen(Piece):
             return False
         
         #is there a piece blocking the way?
-        print("pos_X: " + str(pos_X), " pos_Y: " + str(pos_Y), " self.pos_x: " + str(self.pos_x), " self.pos_y: " + str(self.pos_y))
         unitVector = makeUnitVector(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y))
         currentPosition = Vector(self.pos_x, self.pos_y)
         proposedPosition = Vector(pos_X, pos_Y)
@@ -169,7 +168,6 @@ class Queen(Piece):
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
-        
         return True
     
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -187,11 +185,11 @@ class Queen(Piece):
         #1.
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
-
+        
         #2. and 3.
         newBoard = copy.deepcopy(B)
         newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
-
+       
         #4.
         newPiece = copy.deepcopy(self)
         newPiece.pos_x = pos_X
@@ -199,7 +197,7 @@ class Queen(Piece):
         newBoard[1].append(newPiece)
         if is_check(self.side, newBoard):
             return False
-        
+        print("5")
         return True
 
     def move_to(self, pos_X : int, pos_Y : int, B: Board) -> Board:
