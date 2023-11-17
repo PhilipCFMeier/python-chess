@@ -601,6 +601,8 @@ def main() -> None:
     print(conf2unicode(B))
 
     prompt = ""
+
+    currentSide = True
     while True:
         print("```Next move of White:```")
         prompt = str(input()).strip()
@@ -620,12 +622,22 @@ def main() -> None:
             move = parse_player_position(prompt)
             start = move[0]
             end = move[1]
-            if piece_at(start[0], start[1], B).can_move_to(end[0], end[1], B):
-                
-               pass
+            if piece_at(start[0], start[1], B):
+                playerPiece = piece_at(start[0], start[1], B)
+                if playerPiece.can_move_to(end[0], end[1], B):
+                    B = playerPiece.move_to(end[0], end[1], B)
+                    currentSide = False
+               continue
             else:
                 print("```This is not a valid move.```")
+                currentSide = True
                 continue
+
+        if currentSide == False:
+            print("```Next move of Black:```")
+            move = find_black_move(B)
+            B = move[0].move_to(move[1], move[2], B)
+            currentSide = True
 
          print(conf2unicode(B))
 
