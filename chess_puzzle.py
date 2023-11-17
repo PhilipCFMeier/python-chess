@@ -619,7 +619,10 @@ def main() -> None:
 
     currentSide = True
     oldBoard = copy.deepcopy(B)
-    while True:
+
+    gameRunning = True
+
+    while gameRunning:
         print("```Next move of White:```")
         prompt = str(input()).strip()
 
@@ -642,7 +645,10 @@ def main() -> None:
                 playerPiece = piece_at(start[0], start[1], B)
                 if playerPiece.can_move_to(end[0], end[1], B):
                     B = playerPiece.move_to(end[0], end[1], B)
-                    currentSide = False
+                    if not main_loop_game_status(oldBoard, currentSide):
+                        currentSide = False
+                    else:            
+                        gameRunning = False
                continue
             else:
                 print("```This is not a valid move.```")
@@ -655,11 +661,12 @@ def main() -> None:
             print("```Next move of Black:```")
             move = find_black_move(B)
             B = move[0].move_to(move[1], move[2], B)
-            currentSide = True
-            print(conf2unicode(B))         
-
+            print(conf2unicode(B))
+            if not main_loop_game_status(oldBoard, currentSide):
+                currentSide = True
+            else:            
+                gameRunning = False
             
-
 
 if __name__ == '__main__': #keep this in
    main()
