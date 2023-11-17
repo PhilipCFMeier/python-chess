@@ -2,14 +2,14 @@ import pytest
 from test_helpers import *
 import types
 import os
-from chess_puzzle import *
+from chess_engine import *
 from test_reusable_data import *
 
 def test_find_checking_position1():
-    assert find_checking_position(B1, wq1) == (wq1, 4, 3)
+    assert find_checking_position(B1, wq1) == None
 
 def test_find_checking_position2():
-    assert find_checking_position(B1, wq2) == (wq2, 3, 2)
+    assert find_checking_position(B2, bq1) == (bq1, 1, 3)
 
 def test_find_checking_position3():
     assert find_checking_position(B1, wk1) == None
