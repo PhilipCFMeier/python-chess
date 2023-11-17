@@ -591,11 +591,11 @@ def main_loop_game_status(oldBoard: Board, side: bool) -> bool:
                 print("```Game over. White wins.```")
             else:
                 print("```Game over. Black wins.```")
-            return true
+            return True
         elif is_stalemate(side, B):
             print("```Game over. Stalemate.```")
-            return true
-    return false
+            return True
+    return False
 
 def main() -> None:
     '''
