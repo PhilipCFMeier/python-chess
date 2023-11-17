@@ -24,10 +24,11 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
     returns a zero vector if the distance between the two points is zero
     '''
     distance = vectorDistance(first, second)
+    #print("distance",distance)
     if distance == 0:
         return Vector(0,0)
-    return Vector( int((second.x - first.x)), int((second.y - first.y)))
-
+    #print(second.x ,first.x,second.y,first.y)
+    return Vector( int(second.x - first.x)/distance, int(second.y - first.y)/distance)
 
 '''
 This function calculates the distance between two vectors based on Chebyshev distance

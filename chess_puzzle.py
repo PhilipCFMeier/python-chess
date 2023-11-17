@@ -156,9 +156,9 @@ class Queen(Piece):
             return False
         
         #is there a piece blocking the way?
-        unitVector = makeUnitVector(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y))
         currentPosition = Vector(self.pos_x, self.pos_y)
         proposedPosition = Vector(pos_X, pos_Y)
+        unitVector = makeUnitVector(currentPosition, proposedPosition)
         while currentPosition != proposedPosition:
             currentPosition += unitVector
             #check if a piece is in the way EXCEPT for the last position
