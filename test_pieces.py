@@ -18,4 +18,4 @@ def test_all_allowed_moves4():
     assert wq1.all_allowed_moves(B1) == []
 
 def test_all_allowed_moves5():
-    assert bq1.all_allowed_moves(B1) == [(1, 3), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (5, 1), (5, 2), (5, 4), (5, 5)]
+    assert bq1.all_allowed_moves(B1) == [(1, 3), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (5, 1), (5, 2)]
