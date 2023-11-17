@@ -361,7 +361,7 @@ def parse_into_indexed_position(fileentry:str) -> tuple[str, int]:
 
     return position
 
-def parse_player_position(position:str) -> list(tuple[int, int],tuple[int, int]):
+def parse_player_position(position:str) -> list(tuple[int, int]):
     '''
     Parses player input into index position
     '''
