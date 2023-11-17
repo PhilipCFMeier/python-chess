@@ -24,19 +24,20 @@ def test_vector_distance5():
     assert False
 
 def test_makeUnitVector1():
-    assert False
+    assert makeUnitVector(Vector(2,2), Vector(3,3)) == Vector(1,1)
 
 def test_makeUnitVector2():
-    assert False
+    a = makeUnitVector(Vector(2,2), Vector(2,5))
+    assert makeUnitVector(Vector(2,2), Vector(2,5)) == Vector(0,3)
 
 def test_makeUnitVector3():
-    assert False
+    assert makeUnitVector(Vector(2,2), Vector(2,2)) == Vector(0,0)
 
 def test_makeUnitVector4():
-    assert False
+    assert makeUnitVector(Vector(2,2), Vector(4,4)) == Vector(2,2)
 
 def test_makeUnitVector5():
-    assert False
+    assert makeUnitVector(Vector(2,2), Vector(3,3)) != Vector(0,0)
 
 #test vector class
 def test_vector_class1():

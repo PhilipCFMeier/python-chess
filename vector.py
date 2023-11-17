@@ -24,12 +24,14 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
     returns a zero vector if the distance between the two points is zero
     '''
     distance = vectorDistance(first, second)
+    print("distance"+str(distance))
     if distance == 0:
         return Vector(0,0)
-    return Vector( int((second.x - first.x) / distance), int((second.y - first.y) / distance))
+    return Vector( int((second.x - first.x)), int((second.y - first.y)))
 
 def vectorDistance(first:Vector, second: Vector) -> int:
     '''returns the distance between two 2d vectors'''
-    newX = first.x - second.x
-    newY = first.y - second.y
-    return int(abs(math.sqrt((newX**2 + newY**2))))
+    newX = second.x - first.x
+    newY = second.y - first.y
+    return 1
+    return int(math.sqrt((newX**2 + newY**2)))
