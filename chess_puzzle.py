@@ -1,6 +1,4 @@
 from pathlib import Path
-from vector import *
-from chess_engine import *
 import copy
 from debug_helper import *
 
@@ -109,6 +107,13 @@ class Piece:
         return allowedMoves
 
 Board = tuple[int, list[Piece]]
+
+''''
+imported here to make Board, Piece and Queen available to other modules
+python should probably get a better module system
+'''
+from vector import *
+from chess_engine import *
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
@@ -589,7 +594,6 @@ def main_loop_game_status(oldBoard: Board, side: bool) -> bool:
                 print("```Game over. White wins.```")
             else:
                 print("```Game over. Black wins.```")
-            break
             return true
         elif is_stalemate(side, B):
             print("```Game over. Stalemate.```")
@@ -613,8 +617,6 @@ def main() -> None:
         except IOError:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
     
-    print(conf2unicode(B))
-
     prompt = ""
 
     currentSide = True
@@ -623,6 +625,7 @@ def main() -> None:
     gameRunning = True
 
     while gameRunning:
+        print(conf2unicode(B))
         print("```Next move of White:```")
         prompt = str(input()).strip()
 
@@ -636,7 +639,7 @@ def main() -> None:
                 print("```This is not a valid file name.```")
             
             print("```The game configuration saved.```")
-            break
+            gameRunning = False
         else:
             move = parse_player_position(prompt)
             start = move[0]
@@ -649,13 +652,11 @@ def main() -> None:
                         currentSide = False
                     else:            
                         gameRunning = False
-               continue
+                continue
             else:
                 print("```This is not a valid move.```")
                 currentSide = True
                 continue
-
-        print(conf2unicode(B))
         
         if currentSide == False:
             print("```Next move of Black:```")
