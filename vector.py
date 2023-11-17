@@ -15,8 +15,8 @@ class Vector:
             return True
         return False
 
-    def __add__ (self, other):
-        return Vector(self.x + other.x, self.y + other.y)
+    def __sub__ (self, other):
+        return Vector(self.x - other.x, self.y - other.y)
 
 def makeUnitVector(first:Vector, second: Vector) -> Vector:
     '''

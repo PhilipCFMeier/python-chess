@@ -51,13 +51,21 @@ def test_vector_class1():
         pytest.fail("Vector class does not exist")
 
 def test_vector_class2():
-    assert False
+    vector1 = Vector(1,1)
+    vector2 = Vector(1,1)
+    assert vector1 + vector2 == Vector(2,2)
 
 def test_vector_class3():
-    assert False
+    vector1 = Vector(2,2)
+    vector2 = Vector(1,1)
+    assert vector1 - vector2 == Vector(1,1)
 
 def test_vector_class4():
-    assert False
+    vector1 = Vector(1,1)
+    vector2 = Vector(1,1)
+    assert vector1 == vector2
 
 def test_vector_class5():
-    assert False
+    vector1 = Vector(1,1)
+    vector2 = Vector(2,2)
+    assert vector1 - vector2 == Vector(-1,-1)
