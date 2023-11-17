@@ -146,7 +146,7 @@ class Queen(Piece):
         '''
 
         #is the new position outside of the board?
-        if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
+        if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
             return False
         
         #is the move, in principle, allowed?
@@ -156,6 +156,7 @@ class Queen(Piece):
             return False
         
         #is there a piece blocking the way?
+        print("pos_X: " + str(pos_X), " pos_Y: " + str(pos_Y), " self.pos_x: " + str(self.pos_x), " self.pos_y: " + str(self.pos_y))
         unitVector = makeUnitVector(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y))
         currentPosition = Vector(self.pos_x, self.pos_y)
         proposedPosition = Vector(pos_X, pos_Y)
@@ -217,7 +218,7 @@ class King(Piece):
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 
         #is the proposed position within the bounds of the board?
-        if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1:
+        if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
             return False
         
         #is there a piece at the proposed position, and if so, is it an enemy piece?
