@@ -356,7 +356,7 @@ def parse_into_indexed_position(fileentry:str) -> tuple[str, int]:
 
     return position
 
-def parse_player_position(position:str) -> tuple[int, int]:
+def parse_player_position(position:str) -> list(tuple[int, int],tuple[int, int]):
     '''
     Parses player input into index position
     '''
@@ -617,6 +617,18 @@ def main() -> None:
             print("```The game configuration saved.```")
             break
         else:
+            move = parse_player_position(prompt)
+            start = move[0]
+            end = move[1]
+            if piece_at(start[0], start[1], B).can_move_to(end[0], end[1], B):
+                
+               pass
+            else:
+                print("```This is not a valid move.```")
+                continue
+
+         print(conf2unicode(B))
+
             
 
 
