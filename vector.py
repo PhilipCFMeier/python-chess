@@ -29,6 +29,15 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
         return Vector(0,0)
     return Vector( int((second.x - first.x)), int((second.y - first.y)))
 
+
+'''
+This function calculates the distance between two vectors based on Chebyshev distance
+References:
+https://en.wikipedia.org/wiki/Chebyshev_distance
+https://chris3606.github.io/GoRogue/articles/grid_components/measuring-distance.html#getting-distance-between-locations
+https://www.chessprogramming.org/Distance#15x15
+No code was copied from these sources
+'''
 def vectorDistance(first:Vector, second: Vector) -> int:
     '''returns the distance between two 2d vectors'''
     newX = second.x - first.x
