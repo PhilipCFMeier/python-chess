@@ -1,3 +1,10 @@
+from chess_puzzle import * 
+
+'''
+The following is taken from test_chess_puzzle.py. 
+It was not written by me but by the respective author.
+'''
+
 wq1 = Queen(4,4,True)
 wk1 = King(3,5,True)
 wq2 = Queen(3,1,True)
