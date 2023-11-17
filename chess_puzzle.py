@@ -95,15 +95,15 @@ class Piece:
 
         return newBoard
 
-    def all_allowed_moves(self, B: tuple[int, list]) -> list[tuple[int, int]]:
+    def all_allowed_moves(self, B: tuple[int, list]) -> set[tuple[int, int]]:
         '''
         return all allowed moves for this piece
         '''
-        allowedMoves = []
+        allowedMoves = set()
         for x in range(1, B[0]+1):
             for y in range(1, B[0]+1):
                 if self.can_move_to(x, y, B):
-                    allowedMoves.append((x, y))
+                    allowedMoves.add((x, y))
         return allowedMoves
 
 Board = tuple[int, list[Piece]]
@@ -584,7 +584,7 @@ def conf2unicode(B: Board) -> str:
     return unicodeBoard
 
 def main_loop_game_status(oldBoard: Board, side: bool) -> bool:
-    if B != oldBoard:
+    if Board != oldBoard:
         oldBoard = copy.deepcopy(B)
         if is_checkmate(side, B):
             if side == True:

@@ -6,16 +6,18 @@ from chess_puzzle import *
 from test_reusable_data import *
 
 def test_all_allowed_moves1():
-    assert wk1.all_allowed_moves(B1) == [(2, 4), (2, 5), (3, 4), (4, 5)]
+    assert wk1.all_allowed_moves(B1) == {(2, 4), (2, 5), (3, 4), (4, 5)}
 
 def test_all_allowed_moves2():
-    assert wk1.all_allowed_moves(B1) != [(5, 4), (2, 5), (2, 4), (4, 5)]
+    assert wk1.all_allowed_moves(B1) != {(5, 4), (2, 5), (2, 4), (4, 5)}
 
 def test_all_allowed_moves3():
-    assert bk1.all_allowed_moves(B1) == [(1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 2), (3, 3), (3, 4)]
+    assert bk1.all_allowed_moves(B1) == {(1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 2), (3, 3), (3, 4)}
 
 def test_all_allowed_moves4():
-    assert wq1.all_allowed_moves(B1) == []
+    assert wq1.all_allowed_moves(B1) == set()
 
 def test_all_allowed_moves5():
-    assert bq1.all_allowed_moves(B1) == [(1, 3), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (5, 1), (5, 2)]
+    expected = {(1, 3), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (5, 1), (5, 2)}
+    allowed = bq1.all_allowed_moves(B1)
+    assert compareTupleList(allowed, expected) == True
