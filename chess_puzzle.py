@@ -263,8 +263,8 @@ def checked_king(B: Board) -> King:
     '''
     returns the king that is checked on board
     '''
-    for king in filter(lambda x: isinstance(x, King) , B[1]):
-        if is_checkmate(king.side, B):
+    for king in filter(lambda x: isinstance(x, King), B[1]):
+        if is_check(king.side, B):
             return king
     return None
 
