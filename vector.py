@@ -42,5 +42,4 @@ def vectorDistance(first:Vector, second: Vector) -> int:
     '''returns the distance between two 2d vectors'''
     newX = second.x - first.x
     newY = second.y - first.y
-    return 1
-    return int(math.sqrt((newX**2 + newY**2)))
+    return max(abs(newX), abs(newY))

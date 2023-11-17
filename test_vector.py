@@ -9,7 +9,7 @@ def test_vector_distance1():
 
 def test_vector_distance2():
     first = Vector(2,2)
-    second = Vector(5,6)
+    second = Vector(5,5)
     assert vectorDistance(first, second) != 1
 
 def test_vector_distance3():
@@ -18,10 +18,14 @@ def test_vector_distance3():
     assert vectorDistance(first, second) == 2
 
 def test_vector_distance4():
-    assert False
+    first = Vector(2,2)
+    second = Vector(2,2)
+    assert vectorDistance(first, second) == 0
 
 def test_vector_distance5():
-    assert False
+    first = Vector(2,2)
+    second = Vector(2,5)
+    assert vectorDistance(first, second) == 3
 
 def test_makeUnitVector1():
     assert makeUnitVector(Vector(2,2), Vector(3,3)) == Vector(1,1)
