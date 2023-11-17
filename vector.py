@@ -19,8 +19,13 @@ class Vector:
         return Vector(self.x + other.x, self.y + other.y)
 
 def makeUnitVector(first:Vector, second: Vector) -> Vector:
-    '''returns the unit vector of the vector defined by the two points'''
+    '''
+    returns the unit vector of the vector defined by the two points
+    returns a zero vector if the distance between the two points is zero
+    '''
     distance = vectorDistance(first, second)
+    if distance == 0:
+        return Vector(0,0)
     return Vector( int((second.x - first.x) / distance), int((second.y - first.y) / distance))
 
 def vectorDistance(first:Vector, second: Vector) -> int:

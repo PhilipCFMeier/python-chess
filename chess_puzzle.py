@@ -97,7 +97,7 @@ class Piece:
 
     def all_allowed_moves(self, B: tuple[int, list]) -> list[tuple[int, int]]:
         '''
-        return all allowed moves
+        return all allowed moves for this piece
         '''
         allowedMoves = []
         for x in range(1, B[0]+1):
@@ -196,7 +196,6 @@ class Queen(Piece):
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
-        printPiece(newBoard[1])
         if is_check(self.side, newBoard):
             return False
         
