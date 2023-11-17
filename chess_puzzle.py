@@ -581,7 +581,20 @@ def conf2unicode(B: Board) -> str:
     print(unicodeBoard)
     return unicodeBoard
 
-
+def main_loop_game_status(oldBoard: Board, side: bool) -> bool:
+    if B != oldBoard:
+        oldBoard = copy.deepcopy(B)
+        if is_checkmate(side, B):
+            if side == True:
+                print("```Game over. White wins.```")
+            else:
+                print("```Game over. Black wins.```")
+            break
+            return true
+        elif is_stalemate(side, B):
+            print("```Game over. Stalemate.```")
+            return true
+    return false
 
 def main() -> None:
     '''
