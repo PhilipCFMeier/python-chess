@@ -4,8 +4,6 @@ from debug_helper import *
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
-    if is_valid_position(0, loc) == False:
-        raise ValueError("The provided location is not valid.")
     return (ord(loc[0]) - 96, int(loc[1]))
     
 def index2location(x: int, y: int) -> str:
@@ -341,10 +339,17 @@ def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
 
     return (column, int(row))
 
-def parse_into_indexed_position(fileentry:str) -> tuple[str, int]:
+def parse_and_convert_position(size, fileentry:str) -> tuple[int, int]:
     '''
     Parses file entry into index position
     '''
+
+    if ord(fileentry[0:1]) - 96 > size or int(fileentry[1:]) > size:
+        raise IOError("Position could not be parsed.")
+    
+    if fileentry[0:1].isalpha() == False or fileentry[0:1].islower == False:
+        raise IOError("Position could not be parsed.")
+
     cleaned = fileentry.strip().replace(",", "").replace(" ", "")
     position = location2index(cleaned)
 
@@ -359,19 +364,6 @@ def parse_player_position(position:str) -> list(tuple[int, int]):
     endingPosition = location2index(cleaned[1:2])
 
     return (startingPosition, endingPosition)
-
-def is_valid_position(size:int, position:tuple[str, int]) -> bool:
-    '''
-    validates if the provided position is valid
-    '''
-    if size > 0:
-        if ord(position[0]) - 96 > size or int(position[1]) > size:
-            return False
-    else:
-        if position[0].isalpha() == False or position[0].islower == False or position[1].isdigit() == False:
-            return False
-    
-    return True
 
 def is_configuration_position_unique(positions: list[tuple[str, int]]) -> bool:
     '''
@@ -407,7 +399,7 @@ def read_board(fileName: str) -> Board:
     
     if size.isdigit() == False:
         raise IOError("The first line is not a number.")
-    size = int(size)
+    boardSize = int(size)
 
     if int(lines[0].strip()) < 1 or int(lines[0].strip()) > 26:
         raise IOError("The first line is not a number between 1 and 26.")
@@ -432,15 +424,14 @@ def read_board(fileName: str) -> Board:
             
             #check if second line items start with Q or K
             if item[0] != "K" and item[0] != "Q":
-                raise IOError(f"The items in the {lineCounter} line do not start with either a K or Q.")
+                raise IOError(f"The items in line {lineCounter} do not start with either a K or Q.")
             else:
                 try:
-                    position = parse_into_indexed_position(item[1:])
+                    position = parse_and_convert_position(boardSize, item[1:])
                 except Exception as e:
                     raise e
+                print(position)
                 
-                if is_valid_position(size, position) == False:
-                    raise IOError(f"One of the items in the {lineCounter} line does not have a valid position.")
                 if item[0] == "K":
                     pieces.append(King(position[0], position[1], True))
                 elif item[0] == "Q":
