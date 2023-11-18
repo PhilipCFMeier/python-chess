@@ -19,6 +19,12 @@ class Piece:
         self.pos_x = pos_X
         self.pos_y = pos_Y
         self.side = side_
+
+    def __eq__(self, __value: object) -> bool:
+        '''checks if two pieces are equal'''
+        if self.pos_x == __value.pos_x and self.pos_y == __value.pos_y and self.side == __value.side and type(self) == type(__value):
+            return True
+        return False
     
     def plain_representation(self) -> str:
         '''returns plain representation of piece'''
@@ -369,11 +375,12 @@ def is_configuration_position_unique(B: Board) -> bool:
     '''
     validates if the provided positions are unique
     '''
-
+    
     for rhp in B[1]:
         for lhp in B[1]:
-            if rhp != lhp and rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y:
-                    return False
+            print(type(rhp), type(lhp))
+            if rhp != lhp:
+                return False
     return True
 
 def read_board(fileName: str) -> Board:
@@ -417,9 +424,9 @@ def read_board(fileName: str) -> Board:
     lineCounter = 1
     for line in lines[1:]:
         lineItems = line.rstrip(",").split(",")
-        for i in range(len(lineItems)):
-            item = lineItems[i].strip()
-            
+        for item in [x for x in lineItems if x.strip() != ""]:
+            item = item.strip()
+            print("item", item)
             #check if second line items start with Q or K
             if item[0] != "K" and item[0] != "Q":
                 raise IOError(f"The items in line {lineCounter} do not start with either a K or Q.")
@@ -435,15 +442,16 @@ def read_board(fileName: str) -> Board:
                 elif item[0] == "Q":
                     pieces.append(Queen(position[0], position[1], True))
 
-                pieces.append(position)
         lineCounter += 1
 
-    if is_configuration_position_unique(pieces) == False:
-        raise IOError("One or more of the positions in the configuration file are occupied more than once.")
-
+    B = (boardSize, pieces)
+    
     file.close()
 
-    return (size, pieces)
+    if is_configuration_position_unique(B) == False:
+        raise IOError("One or more of the positions in the configuration file are occupied more than once.")
+
+    return B
    
 def save_board(fileName: str, B: Board) -> None:
     '''saves board configuration into file in current directory in plain format'''
