@@ -402,7 +402,7 @@ def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
     path = Path(fileName)
     
     if path.exists() == False:
-        raise PlainConfigurationError("The path does not exist.")
+        raise IOError("The path does not exist.")
     
     file = open(path, 'r')
     
@@ -410,14 +410,14 @@ def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
     size = lines[0].strip()
     
     if len(lines) != 3:
-        raise PlainConfigurationError("The file does not have exactly 3 lines.")
+        raise IOError("The file does not have exactly 3 lines.")
     
     if size.isdigit() == False:
-        raise PlainConfigurationError("The first line is not a number.")
+        raise IOError("The first line is not a number.")
     size = int(size)
 
     if int(lines[0].strip()) < 1 or int(lines[0].strip()) > 26:
-        raise PlainConfigurationError("The first line is not a number between 1 and 26.")
+        raise IOError("The first line is not a number between 1 and 26.")
 
     #todo: test_read_board1 fails because the configuration file gets rejected as it has 5 positions, but only 4 should be allowed
 
@@ -439,7 +439,7 @@ def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
             
             #check if second line items start with Q or K
             if item[0] != "K" and item[0] != "Q":
-                raise PlainConfigurationError(f"The items in the {lineCounter} line do not start with either a K or Q.")
+                raise IOError(f"The items in the {lineCounter} line do not start with either a K or Q.")
             else:
                 try:
                     position = parse_into_indexed_position(item[1:])
@@ -447,7 +447,7 @@ def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
                     raise e
                 
                 if is_valid_position(size, position) == False:
-                    raise PlainConfigurationError(f"One of the items in the {lineCounter} line does not have a valid position.")
+                    raise IOError(f"One of the items in the {lineCounter} line does not have a valid position.")
                 if item[0] == "K":
                     pieces.append(King(position[0], position[1], True))
                 elif item[0] == "Q":
@@ -457,11 +457,11 @@ def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
         lineCounter += 1
 
     if is_configuration_position_unique(positions) == False:
-        raise PlainConfigurationError("One or more of the positions in the configuration file are occupied more than once.")
+        raise IOError("One or more of the positions in the configuration file are occupied more than once.")
 
     file.close()
 
-    return (size, positions)
+    return (size, pieces)
 
 def read_board(fileName: str) -> Board:
     '''
@@ -472,38 +472,7 @@ def read_board(fileName: str) -> Board:
     try:
         validate_file(fileName)
     except Exception as e:
-        print(e)
         raise IOError
-
-    path = Path(fileName)
-    file = open(path, 'r')
-
-    lines = file.readlines()
-
-    size = int(lines[0].strip())
-    
-    secondLine = lines[1].split()
-    thirdLine = lines[2].split()
-
-    pieces = []
-
-    for i in range(len(secondLine)):
-        item = secondLine[i].strip()
-        position = parse_into_indexed_position(item[1:])
-        if item[0] == "K":
-            pieces.append(King(position[0], position[1], True))
-        elif item[0] == "Q":
-            pieces.append(Queen(position[0], position[1], True))
-    
-    for i in range(len(thirdLine)):
-        item = thirdLine[i].strip()
-        position = parse_into_indexed_position(item[1:])
-        if item[0] == "K":
-            pieces.append(King(position[0], position[1], False))
-        elif item[0] == "Q":
-            pieces.append(Queen(position[0], position[1], False))
-
-    file.close()
 
     return (size, pieces)
    
