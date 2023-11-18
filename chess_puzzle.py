@@ -430,36 +430,25 @@ def validate_file(fileName: str) -> bool:
     
     secondLine = lines[1].split()
     thirdLine = lines[2].split()
-    
+
     positions = []
-    for i in range(len(secondLine)):
-        item = secondLine[i].strip()
+    lineCounter = 1
+    for line in lines[1:]:
+        line = line.split()
+        for i in range(len(line)):
+            item = line[i].strip()
 
-        #check if second line items start with Q or K
-        if item[0] != "K" and item[0] != "Q":
-            raise PlainConfigurationError("The items in the second line do not start with either a K or Q.")
-        else:
-            position = parse_into_plain_position(item[1:])
-            #check if second line items contain a valid position for each item
-            if is_valid_position(int(lines[0].strip()), position) == False:
-                raise PlainConfigurationError("One of the items in the second line does not have a valid position.")
-            
-            positions.append(position)
-
-    
-    for i in range(len(thirdLine)):
-        item = thirdLine[i].strip()
-
-        #check if third line items start with Q or K
-        if item[0] != "K" and item[0] != "Q":
-            raise PlainConfigurationError("The items in the third line do not start with either a K or Q.")
-        else:
-            position = parse_into_plain_position(item[1:])
-            #check if third line items contain a valid position for each item
-            if is_valid_position(int(lines[0].strip()), position) == False:
-                raise PlainConfigurationError("One of the items in the third line does not have a valid position.")
-            
-            positions.append(position)
+            #check if second line items start with Q or K
+            if item[0] != "K" and item[0] != "Q":
+                raise PlainConfigurationError(f"The items in the {lineCounter} line do not start with either a K or Q.")
+            else:
+                position = parse_into_plain_position(item[1:])
+                #check if second line items contain a valid position for each item
+                if is_valid_position(int(lines[0].strip()), position) == False:
+                    raise PlainConfigurationError(f"One of the items in the {lineCounter} line does not have a valid position.")
+                
+                positions.append(position)
+        lineCounter += 1
 
     if is_configuration_position_unique(positions) == False:
         raise PlainConfigurationError("One or more of the positions in the configuration file are occupied more than once.")
@@ -477,7 +466,8 @@ def read_board(fileName: str) -> Board:
      
     try:
         validate_file(fileName)
-    except:
+    except Exception as e:
+        print(e)
         raise IOError
 
     path = Path(fileName)
@@ -532,6 +522,7 @@ def save_board(fileName: str, B: Board) -> None:
 
     except:
         raise IOError
+    
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
