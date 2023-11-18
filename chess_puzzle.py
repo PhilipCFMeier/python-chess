@@ -325,14 +325,6 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use can_move_to 
     '''
 
-class PlainConfigurationError(Exception):
-    ''''
-    Raised when plain configuration file is not valid
-    '''
-
-    def __init__(self, msg):
-        self.msg = msg
-
 def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
     '''
     Parses file entry into column and row
@@ -345,7 +337,7 @@ def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
     row = cleaned[1:]
 
     if column.isalpha() == False or column.islower == False or row.isdigit() == False:
-        raise PlainConfigurationError("Position could not be parsed.")
+        raise IOError("Position could not be parsed.")
 
     return (column, int(row))
 
