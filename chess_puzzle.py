@@ -427,10 +427,6 @@ def validate_file(fileName: str) -> bool:
     if lines[2].count("K") > 1 or lines[1].count("Q") > 1:
         raise PlainConfigurationError("There is more than one position for a King or Queen in the third line.") 
     '''
-    
-    secondLine = lines[1].split()
-    thirdLine = lines[2].split()
-
     positions = []
     lineCounter = 1
     for line in lines[1:]:
