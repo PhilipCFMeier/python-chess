@@ -394,7 +394,7 @@ def is_configuration_position_unique(positions: list[tuple[str, int]]) -> bool:
     
     return True
 
-def validate_file(fileName: str) -> bool:
+def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
     '''
     validates plain configuration file and returns either True or False
     '''
@@ -407,12 +407,15 @@ def validate_file(fileName: str) -> bool:
     file = open(path, 'r')
     
     lines = file.readlines()
+    size = lines[0].strip()
+    
     if len(lines) != 3:
         raise PlainConfigurationError("The file does not have exactly 3 lines.")
     
-    if lines[0].strip().isdigit() == False:
+    if size.isdigit() == False:
         raise PlainConfigurationError("The first line is not a number.")
-    
+    size = int(size)
+
     if int(lines[0].strip()) < 1 or int(lines[0].strip()) > 26:
         raise PlainConfigurationError("The first line is not a number between 1 and 26.")
 
@@ -427,23 +430,30 @@ def validate_file(fileName: str) -> bool:
     if lines[2].count("K") > 1 or lines[1].count("Q") > 1:
         raise PlainConfigurationError("There is more than one position for a King or Queen in the third line.") 
     '''
-    positions = []
+    pieces = []
     lineCounter = 1
     for line in lines[1:]:
-        line = line.split()
-        for i in range(len(line)):
-            item = line[i].strip()
-
+        lineItems = line.rstrip(",").split(",")
+        for i in range(len(lineItems)):
+            item = lineItems[i].strip()
+            
             #check if second line items start with Q or K
             if item[0] != "K" and item[0] != "Q":
                 raise PlainConfigurationError(f"The items in the {lineCounter} line do not start with either a K or Q.")
             else:
-                position = parse_into_plain_position(item[1:])
-                #check if second line items contain a valid position for each item
-                if is_valid_position(int(lines[0].strip()), position) == False:
-                    raise PlainConfigurationError(f"One of the items in the {lineCounter} line does not have a valid position.")
+                try:
+                    position = parse_into_indexed_position(item[1:])
+                except Exception as e:
+                    raise e
                 
-                positions.append(position)
+                if is_valid_position(size, position) == False:
+                    raise PlainConfigurationError(f"One of the items in the {lineCounter} line does not have a valid position.")
+                if item[0] == "K":
+                    pieces.append(King(position[0], position[1], True))
+                elif item[0] == "Q":
+                    pieces.append(Queen(position[0], position[1], True))
+
+                pieces.append(position)
         lineCounter += 1
 
     if is_configuration_position_unique(positions) == False:
@@ -451,8 +461,7 @@ def validate_file(fileName: str) -> bool:
 
     file.close()
 
-    return True
-
+    return (size, positions)
 
 def read_board(fileName: str) -> Board:
     '''
