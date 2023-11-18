@@ -386,9 +386,10 @@ def is_configuration_position_unique(positions: list[tuple[str, int]]) -> bool:
     
     return True
 
-def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
+def read_board(fileName: str) -> Board:
     '''
-    validates plain configuration file and returns either True or False
+    reads board configuration from file in current directory in plain format
+    raises IOError exception if file is not valid (see section Plain board configurations)
     '''
 
     path = Path(fileName)
@@ -452,19 +453,6 @@ def validate_and_parse_file(fileName: str) -> (int, list[tuple[str, int]]):
         raise IOError("One or more of the positions in the configuration file are occupied more than once.")
 
     file.close()
-
-    return (size, pieces)
-
-def read_board(fileName: str) -> Board:
-    '''
-    reads board configuration from file in current directory in plain format
-    raises IOError exception if file is not valid (see section Plain board configurations)
-    '''
-     
-    try:
-        validate_file(fileName)
-    except Exception as e:
-        raise IOError
 
     return (size, pieces)
    
