@@ -365,17 +365,15 @@ def parse_player_position(position:str) -> list(tuple[int, int]):
 
     return (startingPosition, endingPosition)
 
-def is_configuration_position_unique(positions: list[tuple[str, int]]) -> bool:
+def is_configuration_position_unique(B: Board) -> bool:
     '''
     validates if the provided positions are unique
     '''
 
-    for i in range(len(positions)):
-        for j in range(len(positions)):
-            if i != j:
-                if positions[i][0] == positions[j][0] and positions[i][1] == positions[j][1]:
+    for rhp in B[1]:
+        for lhp in B[1]:
+            if rhp != lhp and rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y:
                     return False
-    
     return True
 
 def read_board(fileName: str) -> Board:
@@ -440,7 +438,7 @@ def read_board(fileName: str) -> Board:
                 pieces.append(position)
         lineCounter += 1
 
-    if is_configuration_position_unique(positions) == False:
+    if is_configuration_position_unique(pieces) == False:
         raise IOError("One or more of the positions in the configuration file are occupied more than once.")
 
     file.close()
