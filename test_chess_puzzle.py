@@ -172,16 +172,26 @@ def test_save_board1():
 def test_save_board2():
     path = Path(save_board_test_filename)
     save_board(save_board_test_filename, B1)
-
     board = read_board(save_board_test_filename)
     assert compare_boards(B1, board) == True
     cleanup()
 
 def test_save_board3():
-    assert False
+    path = Path(save_board_test_filename)
+    save_board(save_board_test_filename, B1)
+    board = read_board(save_board_test_filename)
+    board[1].append(Queen(1,1,True))
+    assert compare_boards(B1, board) == False
+    cleanup()
 
 def test_save_board4():
-    assert False
+    path = Path(save_board_test_filename)
+    save_board(save_board_test_filename, B1)
+    board = read_board(save_board_test_filename)
+    board2 = copy.deepcopy(board)
+    board2[1].append(Queen(1,1,True))
+    assert compare_boards(B1, board2) == False
+    cleanup()
 
 def test_save_board5():
     assert False
