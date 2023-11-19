@@ -16,6 +16,12 @@ def test_location2index3():
     with pytest.raises(ValueError):
         location2index("Z90")
 
+def test_location2index4():
+    assert location2index("a1") == (1,1)
+
+def test_location2index5():
+    with pytest.raises(ValueError):
+        location2index("A1")
 
 
 def test_index2location1():
