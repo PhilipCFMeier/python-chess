@@ -23,8 +23,19 @@ def test_location2index5():
     with pytest.raises(ValueError):
         location2index("A1")
 
-
 def test_index2location1():
+    assert index2location(5,2) == "e2"
+
+def test_index2location2():
+    assert index2location(5,2) == "e2"
+
+def test_index2location3():
+    assert index2location(5,2) == "e2"
+
+def test_index2location4():
+    assert index2location(5,2) == "e2"
+
+def test_index2location5():
     assert index2location(5,2) == "e2"
 
 
