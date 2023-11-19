@@ -12,6 +12,10 @@ def test_location2index2():
     with pytest.raises(ValueError):
         location2index("pr2")
 
+def test_location2index3():
+    with pytest.raises(ValueError):
+        location2index("Z90")
+
 
 
 def test_index2location1():
