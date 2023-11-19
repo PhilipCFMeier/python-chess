@@ -33,7 +33,6 @@ class Piece:
         else:
             return "K"
 
-
     def unicode_representation(self) -> str:
         '''returns unicode representation of piece'''
 
@@ -378,8 +377,7 @@ def is_configuration_position_unique(B: Board) -> bool:
     
     for rhp in B[1]:
         for lhp in B[1]:
-            print(type(rhp), type(lhp))
-            if rhp != lhp:
+            if rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y and rhp != lhp:
                 return False
     return True
 
@@ -426,7 +424,6 @@ def read_board(fileName: str) -> Board:
         lineItems = line.rstrip(",").split(",")
         for item in [x for x in lineItems if x.strip() != ""]:
             item = item.strip()
-            print("item", item)
             #check if second line items start with Q or K
             if item[0] != "K" and item[0] != "Q":
                 raise IOError(f"The items in line {lineCounter} do not start with either a K or Q.")
@@ -435,12 +432,16 @@ def read_board(fileName: str) -> Board:
                     position = parse_and_convert_position(boardSize, item[1:])
                 except Exception as e:
                     raise e
-                print(position)
                 
+                if lineCounter == 1:
+                    side = True
+                else:
+                    side = False
+
                 if item[0] == "K":
-                    pieces.append(King(position[0], position[1], True))
+                    pieces.append(King(position[0], position[1], side))
                 elif item[0] == "Q":
-                    pieces.append(Queen(position[0], position[1], True))
+                    pieces.append(Queen(position[0], position[1], side))
 
         lineCounter += 1
 

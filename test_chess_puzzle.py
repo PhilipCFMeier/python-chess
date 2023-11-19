@@ -174,9 +174,8 @@ def test_save_board2():
     save_board(save_board_test_filename, B1)
 
     board = read_board(save_board_test_filename)
-
     assert compare_boards(B1, board) == True
-    #cleanup()
+    cleanup()
 
 def test_save_board3():
     assert False
@@ -193,18 +192,18 @@ def test_board_variable_exists():
     except NameError:
         pytest.fail("Board variable does not exist")
 
-#Reference: this function uses code found in test_read_board1, with light modifications made by me. 
-def compare_boards(B: tuple, B1: tuple):
+#Reference: this function uses code found in test_read_board1. Modifications were done by me. 
+def compare_boards(B: tuple, B1: tuple) -> bool:
     for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
         found1 = False
-        for piece1 in B2[1]:
-            if piece.pos_x == piece1.pos_x and piece.pos_y == piece1.pos_y and piece.side == piece1.side and type(piece) == type(piece1):
+        for piece1 in B1[1]:
+            if piece == piece1:
                 found1 = True
 
-    for piece1 in B2[1]: #we check if every piece in B1 is also present in B; if not, the test will fail
+    for piece1 in B1[1]: #we check if every piece in B1 is also present in B; if not, the test will fail
         found2 = False
-        for piece in B1[1]:
-            if piece.pos_x == piece1.pos_x and piece.pos_y == piece1.pos_y and piece.side == piece1.side and type(piece) == type(piece1):
+        for piece in B[1]:
+            if piece == piece1:
                 found2 = True
     
     return found1 and found2
