@@ -194,7 +194,15 @@ def test_save_board4():
     cleanup()
 
 def test_save_board5():
-    assert False
+    exceptionRaised = False
+    try:
+        save_board("/fakefolderthatdoesn'texistand noneofthisisposixcompatible/save_board_test_filename[]!!@", B1)
+    except OSError:
+        exceptionRaised = True
+        assert True
+
+    if not exceptionRaised:
+        pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
 def test_board_variable_exists():
     try:
