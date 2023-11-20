@@ -134,6 +134,13 @@ class Piece:
     returns the first position that can check, selected from all legal positions
     '''
 
+    legalMoves = piece.all_allowed_moves(B)
+    for move in legalMoves:
+        newBoard = piece.move_to(move[0], move[1], B)
+        if is_check(True, newBoard) == True:
+            return (piece, move[0], move[1])
+    return None
+
 Board = tuple[int, list[Piece]]
 
 ''''

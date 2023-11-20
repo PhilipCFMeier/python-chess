@@ -1,13 +1,5 @@
 from chess_puzzle import *
 
-
-    legalMoves = piece.all_allowed_moves(B)
-    for move in legalMoves:
-        newBoard = piece.move_to(move[0], move[1], B)
-        if is_check(True, newBoard) == True:
-            return (piece, move[0], move[1])
-    return None
-
 def escape_check(B:Board) -> tuple[Piece, int, int]:
     '''
     returns the piece that, if moved to the returned position, will break check
