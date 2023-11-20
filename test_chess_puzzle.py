@@ -231,6 +231,10 @@ def test_unicode_representation():
     assert bq1.unicode_representation() == "♛"
     assert bk1.unicode_representation() == "♚"
 
+def test_plain_representation():
+    assert wq1.plain_representation() == "Q"
+    assert wk1.plain_representation() == "K"
+
 #test save_board
 def test_save_board1():
     path = Path(save_board_test_filename)
