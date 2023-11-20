@@ -197,6 +197,17 @@ def test_read_board1():
                 found = True
         assert found
 
+def test_read_board2():
+    assert False
+
+def test_read_board3():
+    assert False
+
+def test_read_board4():
+    assert False
+
+def test_read_board5():
+    assert False
 
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
