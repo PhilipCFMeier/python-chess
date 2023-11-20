@@ -28,3 +28,17 @@ def test_piece_equality1():
 def test_piece_equality2():
     assert wq1 != wq2
 
+def test_is_move_diagonal1():
+    assert False
+
+def test_is_move_diagonal2():
+    assert False
+
+def test_is_move_diagonal3():
+    assert False
+
+def test_is_move_diagonal4():
+    assert False
+
+def test_is_move_diagonal5():
+    assert False
