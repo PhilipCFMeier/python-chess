@@ -1,6 +1,7 @@
 from pathlib import Path
 import copy
 from debug_helper import *
+from typing import Self
 
 maxBoardSize = 26
 minBoardSize = 3
@@ -123,23 +124,23 @@ class Piece:
                     allowedMoves.add((x, y))
         return allowedMoves
     
-    def find_piece_to_take(self, B:tuple[int, list]) -> Piece:
+    def find_piece_to_take(self, B:tuple[int, list]) -> Self:
         for piece in [x for x in B[1] if x.side != self.side]:
             if self.can_move_to(piece.pos_x, piece.pos_y, B):
-                return piece
+                return Self
             
-    def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
-    '''
-    calculates if piece can get into a checking position
-    returns the first position that can check, selected from all legal positions
-    '''
+    def find_checking_position(B: tuple[int, list], piece: Self) -> tuple[Self, int, int]:
+        '''
+        calculates if piece can get into a checking position
+        returns the first position that can check, selected from all legal positions
+        '''
 
-    legalMoves = piece.all_allowed_moves(B)
-    for move in legalMoves:
-        newBoard = piece.move_to(move[0], move[1], B)
-        if is_check(True, newBoard) == True:
-            return (piece, move[0], move[1])
-    return None
+        legalMoves = piece.all_allowed_moves(B)
+        for move in legalMoves:
+            newBoard = piece.move_to(move[0], move[1], B)
+            if is_check(True, newBoard) == True:
+                return (piece, move[0], move[1])
+        return None
 
 Board = tuple[int, list[Piece]]
 
