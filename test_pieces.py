@@ -21,3 +21,10 @@ def test_all_allowed_moves5():
     expected = {(1, 3), (2, 4), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (5, 1), (5, 2)}
     allowed = bq1.all_allowed_moves(B1)
     assert compareTupleList(allowed, expected) == True
+
+def test_piece_equality1():
+    assert wq1 == wq1
+
+def test_piece_equality2():
+    assert wq1 != wq2
+
