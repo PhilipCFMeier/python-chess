@@ -57,3 +57,18 @@ def test_is_move_anti_diagonal4():
 
 def test_is_move_anti_diagonal5():
     assert False
+
+def test_is_move_straight1():
+    assert False    
+
+def test_is_move_straight2():
+    assert False   
+
+def test_is_move_straight3():
+    assert False   
+
+def test_is_move_straight4():
+    assert False   
+
+def test_is_move_straight5():
+    assert False   
