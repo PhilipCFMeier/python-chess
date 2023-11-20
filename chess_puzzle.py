@@ -11,7 +11,7 @@ minBoardSize = 3
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
-    print(loc)
+    
     if loc[0].isalpha() == False or loc[0].islower() == False or loc[1:].isdigit() == False:
         raise ValueError("Invalid location.")
     
@@ -368,6 +368,15 @@ def is_checkmate(side: bool, B: Board) -> bool:
 
     return True
 
+def escape_check(B:Board) -> tuple[Piece, int, int]:
+    '''
+    returns the piece that, if moved to the returned position, will break check
+    '''
+    blackPieces = list([x for x in B[1] if x.side == False])
+
+    king = checked_king(B)
+    allowedMoves = king.all_allowed_moves(B)
+
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
     checks if configuration of B is stalemate for side
@@ -424,7 +433,7 @@ def parse_player_move(position:str) -> list(tuple[int, int]):
     '''
     Parses player input into index position
     '''
-    cleaned = position.strip().split()
+    cleaned = position.strip()
     startingPosition = location2index(cleaned[0:1])
     endingPosition = location2index(cleaned[1:2])
 

@@ -1,13 +1,6 @@
 from chess_puzzle import *
 
-def escape_check(B:Board) -> tuple[Piece, int, int]:
-    '''
-    returns the piece that, if moved to the returned position, will break check
-    '''
-    blackPieces = list([x for x in B[1] if x.side == False])
 
-    king = checked_king(B)
-    allowedMoves = king.all_allowed_moves(B)
 
     if len(allowedMoves) == 0:
         return None
