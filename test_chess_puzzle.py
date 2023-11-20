@@ -277,11 +277,9 @@ def test_save_board5():
     if not exceptionRaised:
         pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
-def test_board_variable_exists():
-    try:
-        board = Board
-    except NameError:
-        pytest.fail("Board variable does not exist")
+
+
+
 
 #Reference: this function uses code found in test_read_board1. Modifications were done by me. 
 def compare_boards(B: tuple, B1: tuple) -> bool:

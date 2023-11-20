@@ -96,3 +96,9 @@ def test_conf2unicode_function_exists():
         conf2unicode(B1)
     except NameError:
         pytest.fail("conf2unicode function does not exist")
+
+def test_board_variable_exists():
+    try:
+        board = Board
+    except NameError:
+        pytest.fail("Board variable does not exist")
