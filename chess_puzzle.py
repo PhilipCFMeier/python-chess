@@ -19,9 +19,6 @@ def location2index(loc: str) -> tuple[int, int]:
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
 
-    if type(x) != int or type(y) != int:
-        raise TypeError("Invalid location. Only ints are allowed")
-
     if x < 1 or x > maxBoardSize or y < 1 or y > maxBoardSize:
         raise ValueError("Invalid location. Values out of bounds.")
 
@@ -39,7 +36,7 @@ class Piece:
 
     def __eq__(self, __value: object) -> bool:
         '''checks if two pieces are equal'''
-        if self.pos_x == __value.pos_x and self.pos_y == __value.pos_y and self.side == __value.side and type(self) == type(__value):
+        if self.pos_x == __value.pos_x and self.pos_y == __value.pos_y and self.side == __value.side and self.__class__ == __value.__class__:
             return True
         return False
     
@@ -137,6 +134,10 @@ from chess_engine import *
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
+
+    if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
+        return False
+
     for piece in B[1]:
         if piece.pos_x == pos_X and piece.pos_y == pos_Y:
             return True
@@ -147,6 +148,10 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     returns the piece at coordinates pox_X, pos_Y of board B 
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
+
+    if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
+        return None
+
     if B != None and pos_X > 0 and pos_Y > 0:
         for piece in B[1]:
             if piece.pos_x == pos_X and piece.pos_y == pos_Y:
@@ -165,7 +170,7 @@ class Queen(Piece):
         Hint: use is_piece_at
         '''
 
-        #is the new position outside of the board?
+        #is the new position outside of the board? Is the piece trying to move to its current position?
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
             return False
         

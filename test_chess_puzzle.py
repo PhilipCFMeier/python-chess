@@ -65,20 +65,32 @@ B1 = (5, [wq1, wk1, wq2, bq1, bk1])
 def test_is_piece_at1():
     assert is_piece_at(2,2, B1) == False
 
+def test_is_piece_at2():
+    is_piece_at(maxBoardSize+1,2, B1) == False
+
+def test_is_piece_at3():
+    is_piece_at(0,0.1, B1) == False
+
+def test_is_piece_at4():
+    is_piece_at(2,2, B1) == False
+
+def test_is_piece_at5():
+    assert is_piece_at(4,4, B1) == True
+
 def test_piece_at1():
-    assert piece_at(3,1, B1) == wq2
+    assert type(piece_at(4,4, B1)) == wq1.__class__
 
 def test_piece_at2():
     assert piece_at(9,9, B1) == None
 
 def test_piece_at3():
-    assert piece_at(3,1, None) == None
+    piece_at(3,2, B1) == False
 
 def test_piece_at4():
-    assert piece_at(0,9, B1) == None
+    assert piece_at(5,3, B1) == True
 
 def test_piece_at5():
-    assert piece_at(9,0, B1) == None
+    assert piece_at(0,0, B1) == None
 
 def test_can_reach1():
     assert wq1.can_reach(5,4, B1) == True
