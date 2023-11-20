@@ -105,7 +105,7 @@ class Piece:
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
-        
+
         if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
             raise ValueError("Invalid location. Values out of bounds.")
 
@@ -629,16 +629,16 @@ def conf2unicode(B: Board) -> str:
         unicodeBoard += "\n"
     return unicodeBoard
 
-def main_loop_game_status(oldBoard: Board, side: bool) -> bool:
+def main_loop_game_status(B: Board, side: bool) -> bool:
     if Board != oldBoard:
-        oldBoard = copy.deepcopy(B)
-        if is_checkmate(side, B):
+        oldBoard = copy.deepcopy(Board)
+        if is_checkmate(side, Board):
             if side == True:
                 print("```Game over. White wins.```")
             else:
                 print("```Game over. Black wins.```")
             return True
-        elif is_stalemate(side, B):
+        elif is_stalemate(side, Board):
             print("```Game over. Stalemate.```")
             return True
     return False
@@ -702,7 +702,7 @@ def main() -> None:
                     if playerPiece.can_move_to(end[0], end[1], B):
                         print("3")
                         B = playerPiece.move_to(end[0], end[1], B)
-                        if not main_loop_game_status(oldBoard, currentSide):
+                        if not main_loop_game_status(Board, currentSide):
                             currentSide = False
                         else:            
                             gameRunning = False
