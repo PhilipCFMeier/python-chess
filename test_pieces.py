@@ -72,3 +72,18 @@ def test_is_move_straight4():
 
 def test_is_move_straight5():
     assert False   
+
+def test_remove_piece_at_position1():
+    assert False
+
+def test_remove_piece_at_position2():
+    assert False   
+
+def test_remove_piece_at_position3():
+    assert False   
+
+def test_remove_piece_at_position4():
+    assert False   
+
+def test_remove_piece_at_position5():
+    assert False       
