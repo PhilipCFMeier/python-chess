@@ -385,6 +385,12 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
             return (king, move[0], move[1])
         
     #can opponent be blocked?
+    opponent = checked_by(False, B)
+    currentPosition = Vector(opponent.pos_x, opponent.pos_y)
+    proposedPosition = Vector(king.pos_x, king.pos_y)
+    unitVector = makeUnitVector(currentPosition, proposedPosition)
+    while currentPosition != proposedPosition:
+        currentPosition += unitVector
 
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
