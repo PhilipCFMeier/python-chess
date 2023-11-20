@@ -105,6 +105,10 @@ class Piece:
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
+        
+        if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
+            raise ValueError("Invalid location. Values out of bounds.")
+
         newBoard = copy.deepcopy(B)
         self.remove_piece_at_position(pos_X, pos_Y, newBoard)
 
