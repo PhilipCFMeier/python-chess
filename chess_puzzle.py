@@ -391,6 +391,12 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
     unitVector = makeUnitVector(currentPosition, proposedPosition)
     while currentPosition != proposedPosition:
         currentPosition += unitVector
+    
+        for piece in blackPieces:
+            if piece.can_move_to(currentPosition.x, currentPosition.y, B):
+                return (piece, currentPosition.x, currentPosition.y)
+            
+    return None
 
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
