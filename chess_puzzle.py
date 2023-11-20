@@ -38,6 +38,9 @@ class Piece:
 
     def __eq__(self, __value: object) -> bool:
         '''checks if two pieces are equal'''
+        if __value == None or __value.__class__ != self.__class__:
+            return False
+        
         if self.pos_x == __value.pos_x and self.pos_y == __value.pos_y and self.side == __value.side and self.__class__ == __value.__class__:
             return True
         return False

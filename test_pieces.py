@@ -28,6 +28,9 @@ def test_piece_equality1():
 def test_piece_equality2():
     assert wq1 != wq2
 
+def test_piece_equality3():
+    assert not wq1 == None 
+
 def test_is_move_diagonal1():
     assert False
 
@@ -101,7 +104,7 @@ def test_find_piece_to_take3():
     assert a != wq1
 
 def test_find_piece_to_take4():
-    assert False
+    assert bq1b.find_piece_to_take(B5) != bk1b
 
 def test_find_piece_to_take5():
     assert False
