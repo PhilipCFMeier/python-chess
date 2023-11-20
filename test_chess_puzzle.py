@@ -149,7 +149,10 @@ def test_move_to1():
 
 
 def test_move_to2():
-    assert wk1.move_to(4,4, B1) == (5, [wq1, King(4,5,True), wq2, bq1, bk1])
+    newPiece = copy.deepcopy(wq8a)
+    newBoard = newPiece.move_to(5,3, copy.deepcopy(B8))
+    expectedBoard = (5, [Queen(pos_X=5, pos_Y=3, side_=True), wk8b, wq8c, bk8e])
+    assert compare_boards(newBoard, expectedBoard) == True
 
 def test_move_to3():
     assert False
