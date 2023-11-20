@@ -127,6 +127,12 @@ class Piece:
         for piece in [x for x in B[1] if x.side != self.side]:
             if self.can_move_to(piece.pos_x, piece.pos_y, B):
                 return piece
+            
+    def find_checking_position(B: Board, piece: Piece) -> tuple[Piece, int, int]:
+    '''
+    calculates if piece can get into a checking position
+    returns the first position that can check, selected from all legal positions
+    '''
 
 Board = tuple[int, list[Piece]]
 
