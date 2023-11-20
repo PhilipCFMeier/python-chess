@@ -303,3 +303,10 @@ def test_is_stalemate4():
 
 def test_is_stalemate5():
     assert False
+
+def test_parse_player_position1():
+    assert parse_player_position("e2") == (5,2)
+
+def test_parse_player_position2():
+    assert False
+

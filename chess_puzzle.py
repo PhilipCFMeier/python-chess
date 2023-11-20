@@ -1,15 +1,17 @@
 from pathlib import Path
 import copy
 import random
+import sys
 from debug_helper import *
 from typing import Self
+from chess_engine import *
 
 maxBoardSize = 26
 minBoardSize = 3
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
-
+    print(loc)
     if loc[0].isalpha() == False or loc[0].islower() == False or loc[1:].isdigit() == False:
         raise ValueError("Invalid location.")
     
@@ -587,7 +589,6 @@ def conf2unicode(B: Board) -> str:
             else:
                 unicodeBoard += "\u2001"
         unicodeBoard += "\n"
-    print(unicodeBoard)
     return unicodeBoard
 
 def main_loop_game_status(oldBoard: Board, side: bool) -> bool:
@@ -612,7 +613,11 @@ def main() -> None:
     filename = input("File name for initial configuration: ")
     ...
     '''
-    fileName = str(input("File name for initial configuration: "))
+
+    if len(sys.argv) > 1:
+        fileName = sys.argv[1]
+    else:
+        fileName = str(input("File name for initial configuration: "))
 
     B = None
     while fileName.strip() != "QUIT" and B == None:
@@ -629,20 +634,22 @@ def main() -> None:
     gameRunning = True
 
     while gameRunning:
+        print("\n```\nThe configuration is:\n")
         print(conf2unicode(B))
-        print("```Next move of White:```")
+        print("\n```")
+        print("```\nNext move of White:\n```")
         prompt = str(input()).strip()
 
         if prompt == "QUIT":
-            print("```File name to store the configuration:```")
+            print("\n```File name to store the configuration:```")
             filename = str(input()).strip()
             try:
                 save_board(filename, B)
             except IOError:
                 #todo: handle errors
-                print("```This is not a valid file name.```")
+                print("\n```This is not a valid file name.```")
             
-            print("```The game configuration saved.```")
+            print("\n```The game configuration saved.```")
             gameRunning = False
         else:
             move = parse_player_position(prompt)
@@ -659,12 +666,12 @@ def main() -> None:
                         gameRunning = False
                 continue
             else:
-                print("```This is not a valid move.```")
+                print("\n```This is not a valid move.```")
                 currentSide = True
                 continue
         
         if currentSide == False:
-            print("```Next move of Black:```")
+            print("\n```Next move of Black:```")
             move = find_black_move(B)
             B = move[0].move_to(move[1], move[2], B)
             print(conf2unicode(B))
