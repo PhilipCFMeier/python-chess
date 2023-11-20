@@ -111,15 +111,14 @@ class Piece:
 
         newBoard = copy.deepcopy(B)
         self.remove_piece_at_position(pos_X, pos_Y, newBoard)
-
-        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
         
+        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
         newPiece = copy.deepcopy(self)
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
         
         newBoard[1].append(newPiece)
-
+        
         return newBoard
 
     def all_allowed_moves(self, B: tuple[int, list]) -> set[tuple[int, int]]:
@@ -305,14 +304,24 @@ def checked_by(side: bool, B: Board) -> Piece:
     side is the side that does not have the initiative
     '''
     #todo: what I say here about side makes no sense
-    king = list(filter(lambda x: isinstance(x, King) and x.side == side , B[1]))
-    if len(king) == 0:
+    print("aaa", B)
+    try:
+        kingList = [x for x in B[1] if x.__class__ == King.__class__ and x.side == side]
+    except Exception as e:
+        print("error", e)
+    print("aaa")
+    if len(kingList) == 0:
+        print("aaa")
         return None
+    king = kingList[0]
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
+            print("aaa")
             return piece
         else:
+            print("aaa")
             return None
+    print("aaa")
     return None
     
 def checked_king(B: Board) -> King:
@@ -341,7 +350,7 @@ def is_checkmate(side: bool, B: Board) -> bool:
     - use is_check
     - use can_move_to
     '''
-
+    
     #1st check if there is a check
     if is_check(side, B) == False:
         return False
@@ -352,7 +361,7 @@ def is_checkmate(side: bool, B: Board) -> bool:
         for y in range(1, B[0]+1):
             if king.can_move_to(x, y, B):
                 return False
-
+    
     #3rd check if there is a move that can be made to block the check
     queens = list(filter(lambda x: isinstance(x, Queen) and x.side == side , B[1]))
     if len(queens) == 0:
@@ -364,7 +373,7 @@ def is_checkmate(side: bool, B: Board) -> bool:
     checkingPiecePosition = Vector(checkingPiece.pos_x, checkingPiece.pos_y)
     kingsPosition = Vector(checkedKing.pos_x, checkedKing.pos_y)
     unitVector = makeUnitVector(checkingPiecePosition, kingsPosition)
-
+    
     while checkingPiecePosition != kingsPosition:
         checkingPiecePosition += unitVector
         for piece in [x for x in B[1] if x.side == side]: #filter(lambda x: x.side == side , B[1]):
@@ -630,17 +639,17 @@ def conf2unicode(B: Board) -> str:
     return unicodeBoard
 
 def main_loop_game_status(B: Board, side: bool) -> bool:
-    if Board != oldBoard:
-        oldBoard = copy.deepcopy(Board)
-        if is_checkmate(side, Board):
-            if side == True:
-                print("```Game over. White wins.```")
-            else:
-                print("```Game over. Black wins.```")
-            return True
-        elif is_stalemate(side, Board):
-            print("```Game over. Stalemate.```")
-            return True
+    
+    if is_checkmate(side, Board):
+        if side == True:
+            print("```Game over. White wins.```")
+        else:
+            print("```Game over. Black wins.```")
+        return True
+    elif is_stalemate(side, Board):
+        print("```Game over. Stalemate.```")
+        return True
+        
     return False
 
 def main() -> None:
@@ -665,12 +674,9 @@ def main() -> None:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
     
     prompt = ""
-
     currentSide = True
-    oldBoard = copy.deepcopy(B)
-
     gameRunning = True
-
+    print(B)
     while gameRunning:
         print("\n```\nThe configuration is:\n")
         print(conf2unicode(B))
@@ -700,9 +706,10 @@ def main() -> None:
                 if piece_at(start[0], start[1], B) and playerPiece.side == True:
                     print("2", start, end)    
                     if playerPiece.can_move_to(end[0], end[1], B):
-                        print("3")
+                        print("3", B)
                         B = playerPiece.move_to(end[0], end[1], B)
-                        if not main_loop_game_status(Board, currentSide):
+                        if main_loop_game_status(Board, currentSide) == False:
+                            print(currentSide)
                             currentSide = False
                         else:            
                             gameRunning = False
