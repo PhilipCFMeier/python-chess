@@ -4,6 +4,7 @@ import types
 import os
 from  vector import *
 from chess_puzzle import *
+from test_reusable_data import *
 
 def test_location2index1():
     assert location2index("e2") == (5,2)
@@ -148,7 +149,7 @@ def test_move_to1():
 
 
 def test_move_to2():
-    assert wk1.move_to(4,5, B1) == (5, [wq1, King(4,5,True), wq2, bq1, bk1])
+    assert wk1.move_to(4,4, B1) == (5, [wq1, King(4,5,True), wq2, bq1, bk1])
 
 def test_move_to3():
     assert False

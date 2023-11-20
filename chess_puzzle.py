@@ -244,6 +244,7 @@ class Queen(Piece):
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
         if is_check(self.side, newBoard):
+            print("is_check")
             return False
         
         return True
@@ -693,7 +694,7 @@ def main() -> None:
                 playerPiece = piece_at(start[0], start[1], B)
                 print("1")
                 if piece_at(start[0], start[1], B) and playerPiece.side == True:
-                    print("2")    
+                    print("2", start, end)    
                     if playerPiece.can_move_to(end[0], end[1], B):
                         print("3")
                         B = playerPiece.move_to(end[0], end[1], B)
@@ -703,15 +704,15 @@ def main() -> None:
                             gameRunning = False
                     continue
                 else:
-                    print("\n```This is not a valid move.```")
+                    print("\nThis is not a valid move.")
                     currentSide = True
                     continue
             except:
-                print("\n```This is not a valid move.```")
+                print("\nThis is not a valid move.")
                 continue
         
         if currentSide == False:
-            print("\n```Next move of Black:```")
+            print("\nNext move of Black:")
             move = find_black_move(B)
             B = move[0].move_to(move[1], move[2], B)
             print(conf2unicode(B))
