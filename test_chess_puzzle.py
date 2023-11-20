@@ -212,9 +212,17 @@ def test_read_board5():
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
+def test_conf2unicode2():
+    assert False
 
+def test_conf2unicode3():
+    assert False
 
+def test_conf2unicode4():
+    assert False
 
+def test_conf2unicode5():
+    assert False
 
 def test_unicode_representation():
     assert wq1.unicode_representation() == "♕"
