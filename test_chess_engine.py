@@ -2,7 +2,7 @@ import pytest
 from test_helpers import *
 import types
 import os
-from chess_engine import *
+from chess_puzzle import *
 from test_reusable_data import *
 
 def test_checked_king1():

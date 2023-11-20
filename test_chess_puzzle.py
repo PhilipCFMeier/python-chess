@@ -4,7 +4,6 @@ import types
 import os
 from  vector import *
 from chess_puzzle import *
-from chess_engine import *
 
 def test_location2index1():
     assert location2index("e2") == (5,2)
@@ -306,10 +305,11 @@ def test_is_stalemate5():
     assert False
 
 def test_parse_player_move1():
-    assert parse_player_move("e2") == ((),())
+    assert parse_player_move("d4d5") == ((4,4),(4,5))
 
 def test_parse_player_move2():
-    assert parse_player_move("d4d5") == (5,2)
+    with pytest.raises(Exception):
+        parse_player_move("ddd5")
 
 def test_parse_player_move3():
     assert False

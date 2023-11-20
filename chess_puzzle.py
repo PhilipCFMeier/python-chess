@@ -4,14 +4,13 @@ import random
 import sys
 from debug_helper import *
 from typing import Self
-from chess_engine import *
 
 maxBoardSize = 26
 minBoardSize = 3
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
-    
+    print(loc)
     if loc[0].isalpha() == False or loc[0].islower() == False or loc[1:].isdigit() == False:
         raise ValueError("Invalid location.")
     
@@ -155,7 +154,6 @@ imported here to make Board, Piece and Queen available to other modules
 python should probably get a better module system
 '''
 from vector import *
-from chess_engine import *
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
@@ -455,8 +453,11 @@ def parse_player_move(position:str) -> list(tuple[int, int]):
     Parses player input into index position
     '''
     cleaned = position.strip()
-    startingPosition = location2index(cleaned[0:1])
-    endingPosition = location2index(cleaned[1:2])
+    try:
+        startingPosition = location2index(cleaned[0:2])
+        endingPosition = location2index(cleaned[2:4])
+    except:
+        raise IOError("Position could not be parsed.")
 
     return (startingPosition, endingPosition)
 
@@ -682,22 +683,27 @@ def main() -> None:
             print("\n```The game configuration saved.```")
             gameRunning = False
         else:
-            move = parse_player_move(prompt)
-            start = move[0]
-            end = move[1]
-            playerPiece = piece_at(start[0], start[1], B)
+            try:
+                move = parse_player_move(prompt)
 
-            if piece_at(start[0], start[1], B) and playerPiece.side == True:    
-                if playerPiece.can_move_to(end[0], end[1], B):
-                    B = playerPiece.move_to(end[0], end[1], B)
-                    if not main_loop_game_status(oldBoard, currentSide):
-                        currentSide = False
-                    else:            
-                        gameRunning = False
-                continue
-            else:
+                start = move[0]
+                end = move[1]
+                playerPiece = piece_at(start[0], start[1], B)
+
+                if piece_at(start[0], start[1], B) and playerPiece.side == True:    
+                    if playerPiece.can_move_to(end[0], end[1], B):
+                        B = playerPiece.move_to(end[0], end[1], B)
+                        if not main_loop_game_status(oldBoard, currentSide):
+                            currentSide = False
+                        else:            
+                            gameRunning = False
+                    continue
+                else:
+                    print("\n```This is not a valid move.```")
+                    currentSide = True
+                    continue
+            except:
                 print("\n```This is not a valid move.```")
-                currentSide = True
                 continue
         
         if currentSide == False:
