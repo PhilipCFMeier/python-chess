@@ -376,6 +376,15 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
 
     king = checked_king(B)
     allowedMoves = king.all_allowed_moves(B)
+    if len(allowedMoves) == 0:
+        return None
+
+    #can king get to safety?
+    for move in allowedMoves:
+        if king.can_move_to(move[0], move[1], B):
+            return (king, move[0], move[1])
+        
+    #can opponent be blocked?
 
 def is_stalemate(side: bool, B: Board) -> bool:
     '''
