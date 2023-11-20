@@ -17,26 +17,31 @@ def test_location2index3():
         location2index("Z90")
 
 def test_location2index4():
-    assert location2index("a1") == (1,1)
-
-def test_location2index5():
     with pytest.raises(ValueError):
         location2index("A1")
+
+def test_location2index5():
+    a = location2index("a1")
+    assert type(a) == tuple and type(a[0]) == int and type(a[1]) == int
 
 def test_index2location1():
     assert index2location(5,2) == "e2"
 
 def test_index2location2():
-    assert index2location(5,2) == "e2"
+    with pytest.raises(ValueError):
+        index2location(1235,125)
 
 def test_index2location3():
-    assert index2location(5,2) == "e2"
+    a = index2location(1,1)
+    assert type(a) == str
 
 def test_index2location4():
-    assert index2location(5,2) == "e2"
+    with pytest.raises(TypeError):
+        assert index2location(5.1,2)
 
 def test_index2location5():
-    assert index2location(5,2) == "e2"
+    with pytest.raises(ValueError):
+        index2location(0,0)
 
 
 wq1 = Queen(4,4,True)

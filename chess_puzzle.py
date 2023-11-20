@@ -18,8 +18,13 @@ def location2index(loc: str) -> tuple[int, int]:
     
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
+
+    if type(x) != int or type(y) != int:
+        raise TypeError("Invalid location. Only ints are allowed")
+
     if x < 1 or x > maxBoardSize or y < 1 or y > maxBoardSize:
-        raise ValueError("Invalid location.")
+        raise ValueError("Invalid location. Values out of bounds.")
+
     return chr(x + 96) + str(y)
 
 class Piece:
