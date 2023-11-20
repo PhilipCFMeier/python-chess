@@ -245,7 +245,7 @@ class Queen(Piece):
         newBoard[1].append(newPiece)
         if is_check(self.side, newBoard):
             return False
-        print("5")
+        
         return True
 
     def move_to(self, pos_X : int, pos_Y : int, B: Board) -> Board:
@@ -306,6 +306,8 @@ def checked_by(side: bool, B: Board) -> Piece:
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
             return piece
+        else:
+            return None
     return None
     
 def checked_king(B: Board) -> King:
@@ -670,7 +672,7 @@ def main() -> None:
         print("\n```")
         print("```\nNext move of White:\n```")
         prompt = str(input()).strip()
-
+    
         if prompt == "QUIT":
             print("\n```File name to store the configuration:```")
             filename = str(input()).strip()
@@ -685,13 +687,15 @@ def main() -> None:
         else:
             try:
                 move = parse_player_move(prompt)
-
+                
                 start = move[0]
                 end = move[1]
                 playerPiece = piece_at(start[0], start[1], B)
-
-                if piece_at(start[0], start[1], B) and playerPiece.side == True:    
+                print("1")
+                if piece_at(start[0], start[1], B) and playerPiece.side == True:
+                    print("2")    
                     if playerPiece.can_move_to(end[0], end[1], B):
+                        print("3")
                         B = playerPiece.move_to(end[0], end[1], B)
                         if not main_loop_game_status(oldBoard, currentSide):
                             currentSide = False
