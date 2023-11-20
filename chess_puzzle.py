@@ -1,5 +1,6 @@
 from pathlib import Path
 import copy
+import random
 from debug_helper import *
 from typing import Self
 
@@ -129,17 +130,17 @@ class Piece:
             if self.can_move_to(piece.pos_x, piece.pos_y, B):
                 return Self
             
-    def find_checking_position(B: tuple[int, list], piece: Self) -> tuple[Self, int, int]:
+    def find_checking_position(self, B: tuple[int, list]) -> tuple[Self, int, int]:
         '''
         calculates if piece can get into a checking position
         returns the first position that can check, selected from all legal positions
         '''
 
-        legalMoves = piece.all_allowed_moves(B)
+        legalMoves = self.all_allowed_moves(B)
         for move in legalMoves:
-            newBoard = piece.move_to(move[0], move[1], B)
+            newBoard = self.move_to(move[0], move[1], B)
             if is_check(True, newBoard) == True:
-                return (piece, move[0], move[1])
+                return (self, move[0], move[1])
         return None
 
 Board = tuple[int, list[Piece]]
@@ -544,13 +545,13 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     #is there a way to check the opponent?
     #...with a queen?
     for piece in list([x for x in B[1] if x.side == False and isinstance(x, Queen)]):
-        move = find_checking_position(B, piece)
+        move = piece.find_checking_position(B)
         if move != None:
             return move
 
     #...with a king?
     for piece in list([x for x in B[1] if x.side == False and isinstance(x, King)]):
-        move = find_checking_position(B, piece)
+        move = piece.find_checking_position(B)
         if move != None:
             return move
 
