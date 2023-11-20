@@ -89,4 +89,5 @@ def test_remove_piece_at_position5():
     assert False
 
 def test_find_piece_to_take1():
-    assert wq2d.find_piece_to_take(B7) == bk1d       
+    a = wq2d.find_piece_to_take(B7)
+    assert a == bk1d       

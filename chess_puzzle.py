@@ -128,7 +128,7 @@ class Piece:
     def find_piece_to_take(self, B:tuple[int, list]) -> Self:
         for piece in [x for x in B[1] if x.side != self.side]:
             if self.can_move_to(piece.pos_x, piece.pos_y, B):
-                return Self
+                return piece
             
     def find_checking_position(self, B: tuple[int, list]) -> tuple[Self, int, int]:
         '''
@@ -297,7 +297,9 @@ def checked_by(side: bool, B: Board) -> Piece:
     side is the side that does not have the initiative
     '''
     #todo: what I say here about side makes no sense
-    king = list(filter(lambda x: isinstance(x, King) and x.side == side , B[1]))[0]
+    king = list(filter(lambda x: isinstance(x, King) and x.side == side , B[1]))
+    if len(king) == 0:
+        return None
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
             return piece
