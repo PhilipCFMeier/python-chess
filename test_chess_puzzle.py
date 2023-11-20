@@ -304,17 +304,17 @@ def test_is_stalemate4():
 def test_is_stalemate5():
     assert False
 
-def test_parse_player_position1():
-    assert parse_player_position("e2") == (5,2)
+def test_parse_player_move1():
+    assert parse_player_move("e2") == ((),())
 
-def test_parse_player_position2():
+def test_parse_player_move2():
+    assert parse_player_move("d4d5") == (5,2)
+
+def test_parse_player_move3():
     assert False
 
-def test_parse_player_position3():
+def test_parse_player_move4():
     assert False
 
-def test_parse_player_position4():
-    assert False
-
-def test_parse_player_position5():
+def test_parse_player_move5():
     assert False

@@ -420,7 +420,7 @@ def parse_and_convert_position(size, fileentry:str) -> tuple[int, int]:
 
     return position
 
-def parse_player_position(position:str) -> list(tuple[int, int]):
+def parse_player_move(position:str) -> list(tuple[int, int]):
     '''
     Parses player input into index position
     '''
@@ -652,7 +652,7 @@ def main() -> None:
             print("\n```The game configuration saved.```")
             gameRunning = False
         else:
-            move = parse_player_position(prompt)
+            move = parse_player_move(prompt)
             start = move[0]
             end = move[1]
             playerPiece = piece_at(start[0], start[1], B)
