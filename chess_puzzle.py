@@ -350,6 +350,17 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use can_move_to 
     '''
 
+    #is the side in a check?
+    if is_check(side, B):
+        return False
+    
+    #can the king move to any legal position?
+    king = [x for x in B[1] if isinstance(x, King) and x.side == side][0]
+    if  king.all_allowed_moves(B) == set():
+        return True
+    
+    return False
+
 def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
     '''
     Parses file entry into column and row
