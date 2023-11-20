@@ -179,6 +179,18 @@ def test_is_checkmate1():
     B2 = (5, [wk1, wq2, bq1, bk1])
     assert is_checkmate(True, B2) == False
 
+def test_is_checkmate2():
+    assert False
+
+def test_is_checkmate3():
+    assert False
+
+def test_is_checkmate4():
+    assert False
+
+def test_is_checkmate5():
+    assert False
+
 def test_read_board1():
     B = read_board("board_examp.txt")
     assert B[0] == 5
