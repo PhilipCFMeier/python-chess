@@ -122,6 +122,11 @@ class Piece:
                 if self.can_move_to(x, y, B):
                     allowedMoves.add((x, y))
         return allowedMoves
+    
+    def find_piece_to_take(self, B:tuple[int, list]) -> Piece:
+        for piece in [x for x in B[1] if x.side != self.side]:
+            if self.can_move_to(piece.pos_x, piece.pos_y, B):
+                return piece
 
 Board = tuple[int, list[Piece]]
 
