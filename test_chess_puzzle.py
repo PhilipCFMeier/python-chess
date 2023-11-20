@@ -310,3 +310,11 @@ def test_parse_player_position1():
 def test_parse_player_position2():
     assert False
 
+def test_parse_player_position3():
+    assert False
+
+def test_parse_player_position4():
+    assert False
+
+def test_parse_player_position5():
+    assert False
