@@ -104,3 +104,20 @@ B7 = (5, [wq1d, wq2d, bk1d])
 ♛    
 """
 
+wq8a = Queen(4,4,True)
+wk8b = King(3,5,True)
+wq8c = Queen(3,1,True)
+
+bq8d = Queen(5,3,False)
+bk8e = King(2,3,False)
+
+
+B8 = (5, [wq8a, wk8b, wq8c, bq8d, bk8e])
+
+"""
+  ♔  
+   ♕ 
+ ♚  ♛
+     
+  ♕  
+"""
