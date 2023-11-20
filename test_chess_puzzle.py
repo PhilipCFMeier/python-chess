@@ -277,3 +277,17 @@ def test_save_board5():
     if not exceptionRaised:
         pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
+def test_is_stalemate1():
+    assert False
+
+def test_is_stalemate2():
+    assert False
+
+def test_is_stalemate3():
+    assert False
+
+def test_is_stalemate4():
+    assert False
+
+def test_is_stalemate5():
+    assert False
