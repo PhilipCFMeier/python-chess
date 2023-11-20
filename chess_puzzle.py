@@ -648,8 +648,9 @@ def main() -> None:
             move = parse_player_position(prompt)
             start = move[0]
             end = move[1]
-            if piece_at(start[0], start[1], B):
-                playerPiece = piece_at(start[0], start[1], B)
+            playerPiece = piece_at(start[0], start[1], B)
+
+            if piece_at(start[0], start[1], B) and playerPiece.side == True:    
                 if playerPiece.can_move_to(end[0], end[1], B):
                     B = playerPiece.move_to(end[0], end[1], B)
                     if not main_loop_game_status(oldBoard, currentSide):
