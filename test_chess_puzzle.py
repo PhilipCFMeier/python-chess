@@ -87,7 +87,7 @@ def test_piece_at3():
     piece_at(3,2, B1) == False
 
 def test_piece_at4():
-    assert piece_at(5,3, B1) == True
+    assert piece_at(5,3, B1) == bq1
 
 def test_piece_at5():
     assert piece_at(0,0, B1) == None
@@ -146,6 +146,18 @@ def test_move_to1():
                 found = True
         assert found
 
+
+def test_move_to2():
+    assert wk1.move_to(4,5, B1) == (5, [wq1, King(4,5,True), wq2, bq1, bk1])
+
+def test_move_to3():
+    assert False
+
+def test_move_to4():
+    assert False
+
+def test_move_to5():
+    assert False
 
 def test_is_check1():
     B2 = (5, [wk1, wq2, bq1, bk1])
