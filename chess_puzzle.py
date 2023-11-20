@@ -557,8 +557,14 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
         if move != None:
             return move
 
-    #finally, select a random move
+    # can we take a piece?
     blackPieces = list([x for x in B[1] if x.side == False])
+    for piece in blackPieces:
+        move = piece.find_piece_to_take(B)
+        if move != None:
+            return (piece, move.pos_x, move.pos_y)
+
+    #finally, select a random move
     piece = random.choice(blackPieces)
     allowedMoves = piece.all_allowed_moves(B)
     move = random.choice(allowedMoves)
