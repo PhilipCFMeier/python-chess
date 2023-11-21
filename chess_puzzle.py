@@ -674,7 +674,17 @@ def main_loop_game_status(B: Board, side: bool) -> bool:
 
 def parse_command_line() -> str:
     '''parses command line arguments'''
+    parser = argparse.ArgumentParser()
+    parser.add_argument("filename", help="file name for initial configuration")
+    parser.add_argument("-v", "--verbose", help="print debug output via logger", action="store_true")
+    args = parser.parse_args()
+
+    fileName = args.filename
+    Config.debug = args.verbose
     
+    if Config.debug:
+        logging.basicConfig(stream=sys.stderr, level=logging.DEBUG)
+        logging.debug("debug output enabled")
 
     return fileName
 
