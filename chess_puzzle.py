@@ -64,7 +64,6 @@ class Piece:
 
     def unicode_representation(self) -> str:
         '''returns unicode representation of piece'''
-        
         if isinstance(self, Queen):
             if self.side:
                 return "\u2655"
@@ -91,7 +90,7 @@ class Piece:
     def is_move_anti_diagonal(self, pos_X, pos_Y) -> bool:
         '''
         determines if the move proposed by pos_X and pos_Y is anti-diagonal
-        
+
         reference: https://www.chessprogramming.org/Anti-Diagonals (Date of visit: 2023-11-13)
         no code was copied from the referenced website, 
         however, the function was modelled after the code on the referenced website
@@ -108,7 +107,6 @@ class Piece:
 
     def remove_piece_at_position(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''removes piece at the given coordinates, if it belongs to the opponent'''
-        
         if Config.debug:
             logging.debug("Piece.remove_piece_at_position:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
         
@@ -120,7 +118,6 @@ class Piece:
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
-       
         if Config.debug:
             logging.debug("Piece.move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
@@ -160,7 +157,6 @@ class Piece:
         calculates if piece can get into a checking position
         returns the first position that can check, selected from all legal positions
         '''
-
         legalMoves = self.all_allowed_moves(B)
         for move in legalMoves:
             newBoard = self.move_to(move[0], move[1], B)
@@ -195,7 +191,6 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     returns the piece at coordinates pox_X, pos_Y of board B 
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
-
     if Config.debug:
             logging.debug("piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
 
