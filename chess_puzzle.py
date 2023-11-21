@@ -6,7 +6,8 @@ from debug_helper import *
 from typing import Self
 import argparse
 
-debug = False
+class Config:
+    debug = False
 
 maxBoardSize = 26
 minBoardSize = 3
@@ -58,7 +59,7 @@ class Piece:
 
     def unicode_representation(self) -> str:
         '''returns unicode representation of piece'''
-
+        
         if isinstance(self, Queen):
             if self.side:
                 return "\u2655"
@@ -108,8 +109,8 @@ class Piece:
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
-
-        if debug:
+       
+        if Config.debug:
             logging.debug("Piece.move_to", pos_X, pos_Y, B)
 
         if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
@@ -273,7 +274,7 @@ class King(Piece):
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 
-        if debug:
+        if Config.debug:
             logging.debug("King.can_reach", pos_X, pos_Y, B)
 
         #is the proposed position within the bounds of the board?
@@ -294,7 +295,7 @@ class King(Piece):
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
         
-        if debug:
+        if Config.debug:
             logging.debug("King.can_move_to", pos_X, pos_Y, B)
 
         if self.can_reach(pos_X, pos_Y, B) == False:
@@ -319,7 +320,7 @@ class King(Piece):
         assumes this move is valid according to chess rules
         '''
 
-        if debug:
+        if Config.debug:
             logging.debug("King.move_to", pos_X, pos_Y, B)
 
         return super().move_to(pos_X, pos_Y, B)
@@ -694,15 +695,15 @@ def main() -> None:
         args = parser.parse_args()
 
         fileName = args.filename
-        debug = args.verbose
-
-        if debug:
+        Config.debug = args.verbose
+        
+        if Config.debug:
             logging.basicConfig(stream=sys.stderr, level=logging.DEBUG)
             logging.debug("debug output enabled")
 
     else:
         fileName = str(input("File name for initial configuration: "))
-
+    print("debug", Config.debug)
     B = None
     while fileName.strip() != "QUIT" and B == None:
         try:
