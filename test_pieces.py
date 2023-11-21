@@ -108,3 +108,11 @@ def test_find_piece_to_take4():
 
 def test_find_piece_to_take5():
     assert False
+
+#king can_move_to tests
+
+class TestKingCanMoveTo (object):
+    def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
+        assert False
+
+    

@@ -10,7 +10,7 @@ minBoardSize = 3
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
-    print(loc)
+    
     if loc[0].isalpha() == False or loc[0].islower() == False or loc[1:].isdigit() == False:
         raise ValueError("Invalid location.")
     
