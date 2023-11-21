@@ -672,6 +672,10 @@ def main_loop_game_status(B: Board, side: bool) -> bool:
         
     return False
 
+def parse_command_line() -> None:
+    '''parses command line arguments'''
+    pass
+
 def main() -> None:
     '''
     runs the play
