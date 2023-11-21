@@ -109,6 +109,9 @@ class Piece:
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''returns new board resulting from move of this piece to given coordinates'''
 
+        if debug:
+            logging.debug("Piece.move_to", pos_X, pos_Y, B)
+
         if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
             raise ValueError("Invalid location. Values out of bounds.")
 
@@ -270,6 +273,9 @@ class King(Piece):
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 
+        if debug:
+            logging.debug("King.can_reach", pos_X, pos_Y, B)
+
         #is the proposed position within the bounds of the board?
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
             return False
@@ -287,7 +293,10 @@ class King(Piece):
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
-        print("King.can_move_to")
+        
+        if debug:
+            logging.debug("King.can_move_to", pos_X, pos_Y, B)
+
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
 
@@ -309,6 +318,10 @@ class King(Piece):
         returns new board resulting from move of this king to coordinates pos_X, pos_Y on board B 
         assumes this move is valid according to chess rules
         '''
+
+        if debug:
+            logging.debug("King.move_to", pos_X, pos_Y, B)
+
         return super().move_to(pos_X, pos_Y, B)
 
 def checked_by(side: bool, B: Board) -> Piece:
