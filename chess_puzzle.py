@@ -1,9 +1,12 @@
 from pathlib import Path
 import copy
 import random
-import sys
+import logging, sys
 from debug_helper import *
 from typing import Self
+import argparse
+
+debug = False
 
 maxBoardSize = 26
 minBoardSize = 3
@@ -284,6 +287,7 @@ class King(Piece):
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
+        print("King.can_move_to")
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
 
@@ -671,7 +675,13 @@ def main() -> None:
     '''
 
     if len(sys.argv) > 1:
-        fileName = sys.argv[1]
+        parser = argparse.ArgumentParser()
+        parser.add_argument("filename", help="File name for initial configuration")
+        parser.add_argument("-v", "--verbose", help="print debug output via logger", action="store_true")
+        args = parser.parse_args()
+
+        fileName = args.filename
+        debug = args.verbose
     else:
         fileName = str(input("File name for initial configuration: "))
 
