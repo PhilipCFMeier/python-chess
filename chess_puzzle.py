@@ -147,6 +147,9 @@ class Piece:
         return allowedMoves
     
     def find_piece_to_take(self, B:tuple[int, list]) -> Self:
+        '''
+        returns the first piece that can be taken by self
+        '''
         for piece in [x for x in B[1] if x.side != self.side]:
             if self.can_move_to(piece.pos_x, piece.pos_y, B):
                 return piece
@@ -275,7 +278,6 @@ class Queen(Piece):
 class King(Piece):
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
-
         if Config.debug:
             logging.debug("King.can_reach:"+ "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
@@ -296,7 +298,6 @@ class King(Piece):
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
-        
         if Config.debug:
             logging.debug("King.can_move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
@@ -315,13 +316,11 @@ class King(Piece):
 
         return True    
 
-
     def move_to(self, pos_X : int, pos_Y : int, B: Board) -> Board:
         '''
         returns new board resulting from move of this king to coordinates pos_X, pos_Y on board B 
         assumes this move is valid according to chess rules
         '''
-
         if Config.debug:
             logging.debug("King.move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
@@ -366,7 +365,6 @@ def is_check(side: bool, B: Board) -> bool:
     checks if configuration of B is check for side
     Hint: use can_reach
     '''
-
     if Config.debug:
             logging.debug("is_check:" + "side:" + str(side) + ",B:" + str(B))
 
@@ -382,7 +380,6 @@ def is_checkmate(side: bool, B: Board) -> bool:
     - use is_check
     - use can_move_to
     '''
-    
     if Config.debug:
             logging.debug("is_checkmate:" + "side:" + str(side) + ",B:" + str(B))
 
@@ -400,7 +397,7 @@ def is_checkmate(side: bool, B: Board) -> bool:
     #3rd check if there is a move that can be made to block the check
     queens = list(filter(lambda x: isinstance(x, Queen) and x.side == side , B[1]))
     if len(queens) == 0:
-        return true
+        return True
 
     checkingPiece = checked_by(side, B)
     checkedKing = checked_king(B)
@@ -455,7 +452,6 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use is_check
     - use can_move_to 
     '''
-
     if Config.debug:
             logging.debug("is_stalemate:" + "side:" + str(side) + ",B:" + str(B))
 
@@ -490,7 +486,6 @@ def parse_and_convert_position(size, fileentry:str) -> tuple[int, int]:
     '''
     Parses file entry into index position
     '''
-
     if ord(fileentry[0:1]) - 96 > size or int(fileentry[1:]) > size:
         raise IOError("Position could not be parsed.")
     
@@ -519,7 +514,6 @@ def is_configuration_position_unique(B: Board) -> bool:
     '''
     validates if the provided positions are unique
     '''
-    
     for rhp in B[1]:
         for lhp in B[1]:
             if rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y and rhp != lhp:
@@ -531,7 +525,6 @@ def read_board(fileName: str) -> Board:
     reads board configuration from file in current directory in plain format
     raises IOError exception if file is not valid (see section Plain board configurations)
     '''
-
     path = Path(fileName)
     
     if path.exists() == False:
@@ -617,7 +610,6 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     - use methods of random library
     - use can_move_to
     '''
-
     if Config.debug:
             logging.debug("find_black_move:" + "B:" + str(B))
 
@@ -749,7 +741,7 @@ def main() -> None:
                             gameRunning = False
                 else:
                     print("\nThis is not a valid move.")
-            except:
+            except (ValueError, IOError):
                 print("\nThis is not a valid move.")
                 
         if currentSide == False:
