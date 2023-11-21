@@ -115,4 +115,15 @@ class TestKingCanMoveTo (object):
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
         assert False
 
-    
+    def test_if_move_to_position_occupied_by_enemy_piece_returns_true(self):
+        assert False
+
+    def test_if_move_to_empty_position_returns_true(self):
+        assert False
+
+    def test_if_oob_move_returns_false(self):
+        assert False
+
+    def test_if_move_resulting_in_check_returns_false(self):
+        assert False
+
