@@ -698,7 +698,8 @@ def main() -> None:
     '''
     if len(sys.argv) > 1:
        fileName = parse_command_line()
-    else:
+
+    if fileName == None or fileName.strip() == "":
         fileName = str(input("File name for initial configuration: "))
     
     B = None
