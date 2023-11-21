@@ -105,6 +105,10 @@ class Piece:
 
     def remove_piece_at_position(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
         '''removes piece at the given coordinates, if it belongs to the opponent'''
+        
+        if Config.debug:
+            logging.debug("Piece.remove_piece_at_position:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
+        
         if is_piece_at(pos_X, pos_Y, B):
             pieceAtPosition = piece_at(pos_X, pos_Y, B)
             if pieceAtPosition.side != self.side:
@@ -171,6 +175,8 @@ from vector import *
 
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
+
+    
 
     if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
         return False
@@ -385,6 +391,9 @@ def is_checkmate(side: bool, B: Board) -> bool:
     - use can_move_to
     '''
     
+    if Config.debug:
+            logging.debug("is_checkmate:" + "side:" + str(side) + ",B:" + str(B))
+
     #1st check if there is a check
     if is_check(side, B) == False:
         return False
