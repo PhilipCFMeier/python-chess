@@ -335,24 +335,20 @@ def checked_by(side: bool, B: Board) -> Piece:
     side is the side that does not have the initiative
     '''
     #todo: what I say here about side makes no sense
-    print("aaa", B)
     try:
         kingList = [x for x in B[1] if x.__class__ == King.__class__ and x.side == side]
     except Exception as e:
         print("error", e)
-    print("aaa")
+    
     if len(kingList) == 0:
-        print("aaa")
         return None
     king = kingList[0]
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
-            print("aaa")
             return piece
         else:
-            print("aaa")
             return None
-    print("aaa")
+    
     return None
     
 def checked_king(B: Board) -> King:
