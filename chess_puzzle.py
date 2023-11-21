@@ -7,6 +7,7 @@ from typing import Self
 import argparse
 
 class Config:
+    '''class used to hold configuration settings'''
     debug = False
 
 maxBoardSize = 26
@@ -75,24 +76,26 @@ class Piece:
             else:
                 return "\u265A"
 
-    '''
-    The function is_move_diagonal was modelled according to https://www.chessprogramming.org/Diagonals 
-    (Date of visit: 2023-11-13)
-    However, no code was copied from the referenced website
-    '''
     def is_move_diagonal(self, pos_X, pos_Y) -> bool:
-        '''determines if the move proposed by pos_X and pos_Y is diagonal'''
+        '''
+        determines if the move proposed by pos_X and pos_Y is diagonal
+        
+        reference: https://www.chessprogramming.org/Diagonals (date of visit: 2023-11-13)
+        no code was copied from the referenced website, 
+        however, the function was modelled after the code on the referenced website
+        '''
         if (self.pos_x - self.pos_y) + 7 == (pos_X - pos_Y) + 7:
             return True
         return False
 
-    '''
-    The function is_move_anti_diagonal was modelled according to https://www.chessprogramming.org/Anti-Diagonals 
-    (Date of visit: 2023-11-13)
-    However, no code was copied from the referenced website
-    '''
     def is_move_anti_diagonal(self, pos_X, pos_Y) -> bool:
-        '''determines if the move proposed by pos_X and pos_Y is anti-diagonal'''
+        '''
+        determines if the move proposed by pos_X and pos_Y is anti-diagonal
+        
+        reference: https://www.chessprogramming.org/Anti-Diagonals (Date of visit: 2023-11-13)
+        no code was copied from the referenced website, 
+        however, the function was modelled after the code on the referenced website
+        '''
         if (self.pos_x - self.pos_y) + (pos_X - pos_Y) == 0:
             return True
         return False
@@ -642,6 +645,10 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     - use methods of random library
     - use can_move_to
     '''
+
+    if Config.debug:
+            logging.debug("find_black_move:" + "B:" + str(B))
+
     #if we are in a check, try to get out
     if is_check(False, B):
         return escape_check(B)
@@ -671,7 +678,6 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     allowedMoves = piece.all_allowed_moves(B)
     move = random.choice(allowedMoves)
     return (piece, move[0], move[1])
-
 
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
@@ -769,26 +775,22 @@ def main() -> None:
                     if playerPiece.can_move_to(end[0], end[1], B):
                         print("BBB")
                         B = playerPiece.move_to(end[0], end[1], B)
-                        if main_loop_game_status(Board, currentSide) == False:
-                            
+                        if main_loop_game_status(B, currentSide) == False:
+                            print("CCC")
                             currentSide = False
                         else:            
                             gameRunning = False
-                    continue
                 else:
                     print("\nThis is not a valid move.")
-                    currentSide = True
-                    continue
             except:
                 print("\nThis is not a valid move.")
-                continue
-        
+                
         if currentSide == False:
             print("\nNext move of Black:")
             move = find_black_move(B)
             B = move[0].move_to(move[1], move[2], B)
             print(conf2unicode(B))
-            if not main_loop_game_status(oldBoard, currentSide):
+            if not main_loop_game_status(B, currentSide):
                 currentSide = True
             else:            
                 gameRunning = False
