@@ -112,16 +112,22 @@ def test_find_piece_to_take5():
 #king can_move_to tests
 class TestKingCanMoveTo (object):
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
-        assert False
+        assert wk8b.can_move_to(4,4, B8) == False
 
     def test_if_move_to_position_occupied_by_enemy_piece_returns_true(self):
-        assert False
+        newKing = copy.deepcopy(wk8b)
+        newKing.pos_x = 5
+        newKing.pos_y = 4
+        newBoard = copy.deepcopy(B8)
+        newBoard[1].remove(wk8b)
+        newBoard[1].append(newKing)
+        assert newKing.can_move_to(5,3, newBoard) == True
 
     def test_if_move_to_empty_position_returns_true(self):
-        assert False
+        assert wk8b.can_move_to(4,5, B8) == True
 
     def test_if_oob_move_returns_false(self):
-        assert False
+         assert wk8b.can_move_to(3,6, B8) == False
 
     def test_if_move_resulting_in_check_returns_false(self):
         newKing = copy.deepcopy(wk8b)
