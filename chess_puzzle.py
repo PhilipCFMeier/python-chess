@@ -708,22 +708,20 @@ def main() -> None:
     gameRunning = True
     
     while gameRunning:
-        print("\n```\nThe configuration is:\n")
+        print("\nThe configuration is:\n")
         print(conf2unicode(B))
-        print("\n```")
-        print("```\nNext move of White:\n```")
-        prompt = str(input()).strip()
+        prompt = str(input("\nNext move of White:")).strip()
     
         if prompt == "QUIT":
-            print("\n```File name to store the configuration:```")
+            print("\nFile name to store the configuration:")
             filename = str(input()).strip()
             try:
                 save_board(filename, B)
             except IOError:
                 #todo: handle errors
-                print("\n```This is not a valid file name.```")
+                print("\nThis is not a valid file name.")
             
-            print("\n```The game configuration saved.```")
+            print("\nThe game configuration saved.")
             gameRunning = False
         else:
             try:
@@ -749,7 +747,6 @@ def main() -> None:
             move = find_black_move(B)
             print("\nNext move of Black:",index2location(move[0].pos_x, move[0].pos_y) + index2location(move[1], move[2]))
             B = move[0].move_to(move[1], move[2], B)
-            print(conf2unicode(B))
             if not main_loop_game_status(B, currentSide):
                 currentSide = True
             else:            
