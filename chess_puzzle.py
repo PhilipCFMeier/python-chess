@@ -9,9 +9,10 @@ import argparse
 class Config:
     '''class used to hold configuration settings'''
     debug = False
+    maxBoardSize = 26
+    minBoardSize = 3
 
-maxBoardSize = 26
-minBoardSize = 3
+
 
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
@@ -19,7 +20,7 @@ def location2index(loc: str) -> tuple[int, int]:
     if loc[0].isalpha() == False or loc[0].islower() == False or loc[1:].isdigit() == False:
         raise ValueError("Invalid location.")
     
-    if ord(loc[0]) - 96 > maxBoardSize or int(loc[1:]) > maxBoardSize:
+    if ord(loc[0]) - 96 > Config.maxBoardSize or int(loc[1:]) > Config.maxBoardSize:
         raise ValueError("Invalid location.")
     
     return (ord(loc[0]) - 96, int(loc[1]))
@@ -27,7 +28,7 @@ def location2index(loc: str) -> tuple[int, int]:
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
 
-    if x < 1 or x > maxBoardSize or y < 1 or y > maxBoardSize:
+    if x < 1 or x > Config.maxBoardSize or y < 1 or y > Config.maxBoardSize:
         raise ValueError("Invalid location. Values out of bounds.")
 
     return chr(x + 96) + str(y)
@@ -266,7 +267,6 @@ class Queen(Piece):
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
         if is_check(self.side, newBoard):
-            print("is_check")
             return False
         
         return True
