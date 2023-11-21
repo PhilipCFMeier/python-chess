@@ -689,12 +689,17 @@ def main() -> None:
 
     if len(sys.argv) > 1:
         parser = argparse.ArgumentParser()
-        parser.add_argument("filename", help="File name for initial configuration")
+        parser.add_argument("filename", help="file name for initial configuration")
         parser.add_argument("-v", "--verbose", help="print debug output via logger", action="store_true")
         args = parser.parse_args()
 
         fileName = args.filename
         debug = args.verbose
+
+        if debug:
+            logging.basicConfig(stream=sys.stderr, level=logging.DEBUG)
+            logging.debug("debug output enabled")
+
     else:
         fileName = str(input("File name for initial configuration: "))
 
@@ -708,7 +713,7 @@ def main() -> None:
     prompt = ""
     currentSide = True
     gameRunning = True
-    print(B)
+    
     while gameRunning:
         print("\n```\nThe configuration is:\n")
         print(conf2unicode(B))
@@ -734,14 +739,14 @@ def main() -> None:
                 start = move[0]
                 end = move[1]
                 playerPiece = piece_at(start[0], start[1], B)
-                print("1")
+                
                 if piece_at(start[0], start[1], B) and playerPiece.side == True:
-                    print("2", start, end)    
+                     
                     if playerPiece.can_move_to(end[0], end[1], B):
-                        print("3", B)
+                        
                         B = playerPiece.move_to(end[0], end[1], B)
                         if main_loop_game_status(Board, currentSide) == False:
-                            print(currentSide)
+                            
                             currentSide = False
                         else:            
                             gameRunning = False
