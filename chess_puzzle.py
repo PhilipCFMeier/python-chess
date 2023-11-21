@@ -271,7 +271,7 @@ class King(Piece):
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
             return False
         
-        #is there a piece at the proposed position, and if so, is it an enemy piece?
+        #is there a piece at the proposed position, and if so, is it not an enemy piece?
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
@@ -279,6 +279,7 @@ class King(Piece):
         #is the proposed position within the allowed range of 1 square?
         if vectorDistance(Vector(self.pos_x, self.pos_y), Vector(pos_X, pos_Y)) != 1:
             return False
+        
         return True
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -286,7 +287,15 @@ class King(Piece):
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
 
-        #todo: check if the king is in check after the move
+        #is in check after the move
+        newBoard = copy.deepcopy(B)
+        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
+        newPiece = copy.deepcopy(self)
+        newPiece.pos_x = pos_X
+        newPiece.pos_y = pos_Y
+        newBoard[1].append(newPiece)
+        if is_check(self.side, newBoard):
+            return False
 
         return True    
 
