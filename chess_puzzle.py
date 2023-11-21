@@ -12,8 +12,6 @@ class Config:
     maxBoardSize = 26
     minBoardSize = 3
 
-
-
 def location2index(loc: str) -> tuple[int, int]:
     '''converts chess location to corresponding x and y coordinates'''
     
@@ -205,10 +203,6 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     return None
 
 class Queen(Piece):
-    def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
-        '''sets initial values by calling the constructor of Piece'''
-        super().__init__(pos_X, pos_Y, side_)
-	
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''
         checks if this queen can move to coordinates pos_X, pos_Y
@@ -279,10 +273,6 @@ class Queen(Piece):
         return super().move_to(pos_X, pos_Y, B)
 
 class King(Piece):
-    def __init__(self, pos_X : int, pos_Y : int, side_ : bool):
-        '''sets initial values by calling the constructor of Piece'''
-        super().__init__(pos_X, pos_Y, side_)
-
     def can_reach(self, pos_X : int, pos_Y : int, B: Board) -> bool:
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 

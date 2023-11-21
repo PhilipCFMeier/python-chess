@@ -67,7 +67,7 @@ def test_is_piece_at1():
     assert is_piece_at(2,2, B1) == False
 
 def test_is_piece_at2():
-    is_piece_at(maxBoardSize+1,2, B1) == False
+    is_piece_at(Config.maxBoardSize+1,2, B1) == False
 
 def test_is_piece_at3():
     is_piece_at(0,0.1, B1) == False
