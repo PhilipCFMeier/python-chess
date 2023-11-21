@@ -343,12 +343,11 @@ def checked_by(side: bool, B: Board) -> Piece:
     
     if len(kingList) == 0:
         return None
+
     king = kingList[0]
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
             return piece
-        else:
-            return None
     
     return None
     
@@ -697,6 +696,7 @@ def main() -> None:
     filename = input("File name for initial configuration: ")
     ...
     '''
+    fileName:str = ""
     if len(sys.argv) > 1:
        fileName = parse_command_line()
 
