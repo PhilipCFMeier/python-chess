@@ -115,7 +115,7 @@ class Piece:
         '''returns new board resulting from move of this piece to given coordinates'''
        
         if Config.debug:
-            logging.debug("Piece.move_to", pos_X, pos_Y, B)
+            logging.debug("Piece.move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
         if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
             raise ValueError("Invalid location. Values out of bounds.")
@@ -279,7 +279,7 @@ class King(Piece):
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to rule [Rule2] and [Rule3]'''
 
         if Config.debug:
-            logging.debug("King.can_reach", pos_X, pos_Y, B)
+            logging.debug("King.can_reach:"+ "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
         #is the proposed position within the bounds of the board?
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
@@ -300,7 +300,7 @@ class King(Piece):
         '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
         
         if Config.debug:
-            logging.debug("King.can_move_to", pos_X, pos_Y, B)
+            logging.debug("King.can_move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
@@ -325,7 +325,7 @@ class King(Piece):
         '''
 
         if Config.debug:
-            logging.debug("King.move_to", pos_X, pos_Y, B)
+            logging.debug("King.move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
         return super().move_to(pos_X, pos_Y, B)
 
@@ -334,6 +334,9 @@ def checked_by(side: bool, B: Board) -> Piece:
     returns the piece that checks the opponent's king on board B
     side is the side that does not have the initiative
     '''
+    if Config.debug:
+            logging.debug("checked_by:" + "side:" + str(side) + ",B:" + str(B))
+
     #todo: what I say here about side makes no sense
     try:
         kingList = [x for x in B[1] if x.__class__ == King.__class__ and x.side == side]
@@ -365,6 +368,10 @@ def is_check(side: bool, B: Board) -> bool:
     checks if configuration of B is check for side
     Hint: use can_reach
     '''
+
+    if Config.debug:
+            logging.debug("is_check:" + "side:" + str(side) + ",B:" + str(B))
+
     if checked_by(side, B) != None:
         return True
     return False
