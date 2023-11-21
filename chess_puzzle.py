@@ -178,7 +178,7 @@ def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
 
     if Config.debug:
-            logging.debug("is_piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
+        logging.debug("is_piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
 
     if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
         return False
@@ -194,7 +194,7 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
     if Config.debug:
-            logging.debug("piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
+        logging.debug("piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
 
     if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
         return None
@@ -263,6 +263,7 @@ class Queen(Piece):
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
+         
         if is_check(self.side, newBoard):
             return False
         
@@ -332,7 +333,7 @@ def checked_by(side: bool, B: Board) -> Piece:
     side is the side that does not have the initiative
     '''
     if Config.debug:
-            logging.debug("checked_by:" + "side:" + str(side) + ",B:" + str(B))
+        logging.debug("checked_by:" + "side:" + str(side) + ",B:" + str(B))
 
     #todo: what I say here about side makes no sense
     try:
@@ -366,7 +367,7 @@ def is_check(side: bool, B: Board) -> bool:
     Hint: use can_reach
     '''
     if Config.debug:
-            logging.debug("is_check:" + "side:" + str(side) + ",B:" + str(B))
+        logging.debug("is_check:" + "side:" + str(side) + ",B:" + str(B))
 
     if checked_by(side, B) != None:
         return True
@@ -453,7 +454,7 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use can_move_to 
     '''
     if Config.debug:
-            logging.debug("is_stalemate:" + "side:" + str(side) + ",B:" + str(B))
+        logging.debug("is_stalemate:" + "side:" + str(side) + ",B:" + str(B))
 
     #is the side in a check?
     if is_check(side, B):
@@ -611,7 +612,7 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     - use can_move_to
     '''
     if Config.debug:
-            logging.debug("find_black_move:" + "B:" + str(B))
+        logging.debug("find_black_move:" + "B:" + str(B))
 
     #if we are in a check, try to get out
     if is_check(False, B):
@@ -713,9 +714,10 @@ def main() -> None:
     currentSide = True
     gameRunning = True
     
+    print("\nThe configuration is:\n")
+    print(conf2unicode(B))
+
     while gameRunning:
-        print("\nThe configuration is:\n")
-        print(conf2unicode(B))
         prompt = str(input("\nNext move of White:")).strip()
     
         if prompt == "QUIT":
@@ -740,10 +742,15 @@ def main() -> None:
                 if piece_at(start[0], start[1], B) and playerPiece.side == True:
                     if playerPiece.can_move_to(end[0], end[1], B):
                         B = playerPiece.move_to(end[0], end[1], B)
+
+                        print("\nThe configuration is:\n")
+                        print(conf2unicode(B))
+
                         if main_loop_game_status(B, currentSide) == False:
                             currentSide = False
                         else:            
                             gameRunning = False
+                            continue
                 else:
                     print("\nThis is not a valid move.")
             except (ValueError, IOError):
@@ -753,6 +760,10 @@ def main() -> None:
             move = find_black_move(B)
             print("\nNext move of Black:",index2location(move[0].pos_x, move[0].pos_y) + index2location(move[1], move[2]))
             B = move[0].move_to(move[1], move[2], B)
+
+            print("\nThe configuration is:\n")
+            print(conf2unicode(B))
+
             if not main_loop_game_status(B, currentSide):
                 currentSide = True
             else:            
