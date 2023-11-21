@@ -604,22 +604,9 @@ def save_board(fileName: str, B: Board) -> None:
     path = Path(fileName)
     
     try:
-        file = open(path, 'w')
-        file.write(str(B[0]) + "\n")
-        
-        for piece in list([x for x in B[1] if x.side == True]):
-            file.write(piece.plain_representation() + index2location(piece.pos_x, piece.pos_y) + ",")
-        file.write("\n")
-
-        for piece in list([x for x in B[1] if x.side == False]):
-            file.write(piece.plain_representation() + index2location(piece.pos_x, piece.pos_y) + ",")
-        file.write("\n")
-
-        file.close()
-
-    except:
-        raise IOError
-    
+        file = open(path, 'w', encoding='utf-8')
+    except Exception as e:
+        raise IOError from e
 
 def find_black_move(B: Board) -> tuple[Piece, int, int]:
     '''
@@ -666,7 +653,6 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
 
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''
-    
     unicodeBoard = ""
     size = B[0]
     for row in range(size, 0, -1):
@@ -680,7 +666,7 @@ def conf2unicode(B: Board) -> str:
     return unicodeBoard
 
 def main_loop_game_status(B: Board, side: bool) -> bool:
-    
+    '''determines status of game after a move'''
     if is_checkmate(side, B):
         if side == True:
             print("```Game over. White wins.```")
@@ -701,7 +687,6 @@ def main() -> None:
     filename = input("File name for initial configuration: ")
     ...
     '''
-
     if len(sys.argv) > 1:
         parser = argparse.ArgumentParser()
         parser.add_argument("filename", help="file name for initial configuration")
@@ -756,12 +741,9 @@ def main() -> None:
                 playerPiece = piece_at(start[0], start[1], B)
                 
                 if piece_at(start[0], start[1], B) and playerPiece.side == True:
-                    print("AAA")
                     if playerPiece.can_move_to(end[0], end[1], B):
-                        print("BBB")
                         B = playerPiece.move_to(end[0], end[1], B)
                         if main_loop_game_status(B, currentSide) == False:
-                            print("CCC")
                             currentSide = False
                         else:            
                             gameRunning = False
