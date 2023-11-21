@@ -640,7 +640,8 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     #finally, select a random move
     piece = random.choice(blackPieces)
     allowedMoves = piece.all_allowed_moves(B)
-    move = random.choice(allowedMoves)
+    move = random.choice(list(allowedMoves))
+    
     return (piece, move[0], move[1])
 
 def conf2unicode(B: Board) -> str: 
@@ -745,15 +746,14 @@ def main() -> None:
                 print("\nThis is not a valid move.")
                 
         if currentSide == False:
-            print("\nNext move of Black:")
             move = find_black_move(B)
+            print("\nNext move of Black:",index2location(move[0].pos_x, move[0].pos_y) + index2location(move[1], move[2]))
             B = move[0].move_to(move[1], move[2], B)
             print(conf2unicode(B))
             if not main_loop_game_status(B, currentSide):
                 currentSide = True
             else:            
                 gameRunning = False
-            
 
 if __name__ == '__main__': #keep this in
    main()
