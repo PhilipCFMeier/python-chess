@@ -50,6 +50,10 @@ class Piece:
             return True
         return False
     
+    def __str__(self) -> str:
+        '''returns string representation of piece'''
+        return self.plain_representation() + ":" + self.unicode_representation()  + ":pos_x=" +  str(self.pos_x)  + ":pos_y=" +  str(self.pos_y) + ":side=" + str(self.side)
+
     def plain_representation(self) -> str:
         '''returns plain representation of piece'''
         if isinstance(self, Queen):
@@ -703,7 +707,7 @@ def main() -> None:
 
     else:
         fileName = str(input("File name for initial configuration: "))
-    print("debug", Config.debug)
+    
     B = None
     while fileName.strip() != "QUIT" and B == None:
         try:
