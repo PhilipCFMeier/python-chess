@@ -176,7 +176,8 @@ from vector import *
 def is_piece_at(pos_X : int, pos_Y : int, B: Board) -> bool:
     '''checks if there is piece at coordinates pox_X, pos_Y of board B'''
 
-    
+    if Config.debug:
+            logging.debug("is_piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
 
     if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
         return False
@@ -191,6 +192,9 @@ def piece_at(pos_X : int, pos_Y : int, B: Board) -> Piece:
     returns the piece at coordinates pox_X, pos_Y of board B 
     assumes some piece at coordinates pox_X, pos_Y of board B is present
     '''
+
+    if Config.debug:
+            logging.debug("piece_at:" + "x:" + str(pos_X) + ",y:" + str(pos_Y) + ",B:" + str(B))
 
     if pos_X < 1 or pos_Y < 1 or pos_X > B[0] or pos_Y > B[0]:
         return None
@@ -464,6 +468,9 @@ def is_stalemate(side: bool, B: Board) -> bool:
     - use can_move_to 
     '''
 
+    if Config.debug:
+            logging.debug("is_stalemate:" + "side:" + str(side) + ",B:" + str(B))
+
     #is the side in a check?
     if is_check(side, B):
         return False
@@ -683,13 +690,13 @@ def conf2unicode(B: Board) -> str:
 
 def main_loop_game_status(B: Board, side: bool) -> bool:
     
-    if is_checkmate(side, Board):
+    if is_checkmate(side, B):
         if side == True:
             print("```Game over. White wins.```")
         else:
             print("```Game over. Black wins.```")
         return True
-    elif is_stalemate(side, Board):
+    elif is_stalemate(side, B):
         print("```Game over. Stalemate.```")
         return True
         
@@ -758,9 +765,9 @@ def main() -> None:
                 playerPiece = piece_at(start[0], start[1], B)
                 
                 if piece_at(start[0], start[1], B) and playerPiece.side == True:
-                     
+                    print("AAA")
                     if playerPiece.can_move_to(end[0], end[1], B):
-                        
+                        print("BBB")
                         B = playerPiece.move_to(end[0], end[1], B)
                         if main_loop_game_status(Board, currentSide) == False:
                             
