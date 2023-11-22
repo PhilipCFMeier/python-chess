@@ -93,21 +93,22 @@ def test_piece_at4():
 def test_piece_at5():
     assert piece_at(0,0, B1) == None
 
-class TestQueenCanReach(object):  
-    def test_can_reach1():
+class TestQueenCanReach:  
+    def test_is_true_if_move_is_allowed(self):
+        print(wq1.pos_x, wq1.pos_y)
         assert wq1.can_reach(5,4, B1) == True
 
-    def test_can_reach2():
+    def test_is_false_if_unit_vector_is_not_int1(self):
         assert wq1.can_reach(1,3, B1) == False
 
-    def test_can_reach3():
-        assert wk1.can_reach(4,4, B1) == False
+    def test_returns_false_if_unit_vector_is_zero(self):
+        assert wq1.can_reach(4,4, B1) == False
 
-    def test_can_reach4():
-        assert wk1.can_reach(1,4, B1) == False
+    def test_is_false_if_unit_vector_is_not_int2(self):
+        assert wq1.can_reach(1,4, B1) == False
 
-    def test_can_reach5():
-        assert bq1.can_reach(2,3, B1) == False
+    def test_is_false_if_friendly_piece_is_at_destination(self):
+        assert wq1.can_reach(3,5, B1) == False
 
 def test_can_move_to1():
     assert wq1.can_move_to(5,4, B1) == False

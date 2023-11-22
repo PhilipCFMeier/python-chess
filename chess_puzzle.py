@@ -224,11 +224,11 @@ class Queen(Piece):
         currentPosition = Vector(self.pos_x, self.pos_y)
         proposedPosition = Vector(pos_X, pos_Y)
         unitVector = makeUnitVector(currentPosition, proposedPosition)
-
+        
         #is the move, in principal, allowed (is it diagonal, anti-diagonal or straight?) ?
-        if (unitVector.x != 1 and unitVector.x != -1) or (unitVector.y != 1 and unitVector.y != -1):
+        if (unitVector.x != 1.0 and unitVector.x != -1.0 and unitVector.x != 0.0) or (unitVector.y != 1.0 and unitVector.y != -1.0 and unitVector.y != 0.0):
             return False
-
+        
         #is there a piece blocking the way?
         while currentPosition != proposedPosition:
             currentPosition += unitVector
