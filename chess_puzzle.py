@@ -757,11 +757,12 @@ def main() -> None:
                             gameRunning = False
                             continue
                     else:
-                        print("\nThis is not a valid move.")
+                        print("\nThis is not a valid move #1.")
                 else:
-                    print("\nThis is not a valid move.")
-            except (ValueError, IOError):
-                print("\nThis is not a valid move.")
+                    print("\nThis is not a valid move #2.")
+            except (ValueError, IOError) as e:
+                print(e)
+                print("\nThis is not a valid move #3.")
                 
         if currentSide == False:
             move = find_black_move(B)
