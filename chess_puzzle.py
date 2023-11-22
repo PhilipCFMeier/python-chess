@@ -112,7 +112,10 @@ class Piece:
         if is_piece_at(pos_X, pos_Y, B):
             pieceAtPosition = piece_at(pos_X, pos_Y, B)
             if pieceAtPosition.side != self.side:
-                B[1].remove(pieceAtPosition)
+                try:
+                     B[1].remove(pieceAtPosition)
+                except:
+                    pass
         return B
 
     def move_to(self, pos_X : int, pos_Y : int, B: tuple[int, list]) -> tuple[int, list]:
@@ -125,7 +128,6 @@ class Piece:
 
         newBoard = copy.deepcopy(B)
         self.remove_piece_at_position(pos_X, pos_Y, newBoard)
-        
         newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
         newPiece = copy.deepcopy(self)
         newPiece.pos_x = pos_X
@@ -260,8 +262,10 @@ class Queen(Piece):
         
         #2. and 3.
         newBoard = copy.deepcopy(B)
-        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
-        newBoard[1].remove(piece_at(pos_X, pos_Y, newBoard))
+        if piece_at(self.pos_x, self.pos_y, newBoard) != None:
+            newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
+        if piece_at(pos_X, pos_Y, newBoard) != None:
+            newBoard[1].remove(piece_at(pos_X, pos_Y, newBoard))
        
         #4.
         newPiece = copy.deepcopy(self)
@@ -315,8 +319,10 @@ class King(Piece):
 
         #would king be in check after the move?
         newBoard = copy.deepcopy(B)
-        newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
-        newBoard[1].remove(piece_at(pos_X, pos_Y, newBoard))
+        if piece_at(self.pos_x, self.pos_y, newBoard) != None:
+            newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
+        if piece_at(pos_X, pos_Y, newBoard) != None:
+            newBoard[1].remove(piece_at(pos_X, pos_Y, newBoard))
         newPiece = copy.deepcopy(self)
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
