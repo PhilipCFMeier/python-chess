@@ -27,7 +27,7 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
     print("distance",distance)
     if distance == 0:
         return Vector(0,0)
-    #print(second.x ,first.x,second.y,first.y)
+        
     return Vector( int(second.x - first.x)/distance, int(second.y - first.y)/distance)
 
 

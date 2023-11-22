@@ -46,8 +46,11 @@ def test_makeUnitVector5():
 
 def test_makeUnitVector6():
     a = makeUnitVector(Vector(5,4), Vector(2,3))
-    print(a.x, a.y)
-    assert makeUnitVector(Vector(5,4), Vector(2,3)) == Vector(-1,-1)
+    assert makeUnitVector(Vector(5,4), Vector(2,3)) == Vector(-1,-0.3333333333333333)
+
+def test_makeUnitVector7():
+    a = makeUnitVector(Vector(5,4), Vector(3,2))
+    assert makeUnitVector(Vector(5,4), Vector(3,2)) == Vector(-1,-1)
 
 #test vector class
 def test_vector_class1():
