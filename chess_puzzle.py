@@ -301,14 +301,17 @@ class King(Piece):
         return True
 
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
-        '''checks if this king can move to coordinates pos_X, pos_Y on board B according to all chess rules'''
+        '''
+        checks if this king can move to coordinates pos_X, pos_Y on board B 
+        according to all chess rules
+        '''
         if Config.debug:
             logging.debug("King.can_move_to:" + "x:" + str(pos_X) + ",y:" + str(pos_Y))
 
         if self.can_reach(pos_X, pos_Y, B) == False:
             return False
 
-        #is in check after the move
+        #would king be in check after the move?
         newBoard = copy.deepcopy(B)
         newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
         newPiece = copy.deepcopy(self)
@@ -338,12 +341,8 @@ def checked_by(side: bool, B: Board) -> Piece:
     if Config.debug:
         logging.debug("checked_by:" + "side:" + str(side) + ",B:" + str(B))
 
-    #todo: what I say here about side makes no sense
-    try:
-        kingList = [x for x in B[1] if x.__class__ == King.__class__ and x.side == side]
-    except Exception as e:
-        print("error", e)
-    
+    kingList = [x for x in B[1] if isinstance(x, King) and x.side == side]
+   
     if len(kingList) == 0:
         return None
 
@@ -754,6 +753,8 @@ def main() -> None:
                         else:            
                             gameRunning = False
                             continue
+                    else:
+                        print("\nThis is not a valid move.")
                 else:
                     print("\nThis is not a valid move.")
             except (ValueError, IOError):
