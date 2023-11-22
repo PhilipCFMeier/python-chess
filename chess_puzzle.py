@@ -327,6 +327,7 @@ class King(Piece):
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
+        
         if is_check(self.side, newBoard):
             return False
 
@@ -669,15 +670,15 @@ def conf2unicode(B: Board) -> str:
         unicodeBoard += "\n"
     return unicodeBoard
 
-def main_loop_game_status(B: Board, side: bool) -> bool:
+def main_loop_game_status(B: Board) -> bool:
     '''determines status of game after a move'''
-    if is_checkmate(side, B):
-        if side == True:
-            print("```Game over. White wins.```")
-        else:
-            print("```Game over. Black wins.```")
+    if is_checkmate(True, B):
+        print("```Game over. Black wins.```")
         return True
-    elif is_stalemate(side, B):
+    elif is_checkmate(False, B): 
+        print("```Game over. White wins.```")
+        return True
+    elif is_stalemate(True, B) or is_stalemate(False, B):
         print("```Game over. Stalemate.```")
         return True
         
@@ -757,7 +758,7 @@ def main() -> None:
                         print("\nThe configuration is:\n")
                         print(conf2unicode(B))
 
-                        if main_loop_game_status(B, currentSide) == False:
+                        if main_loop_game_status(B) == False:
                             currentSide = False
                         else:            
                             gameRunning = False
@@ -778,7 +779,7 @@ def main() -> None:
             print("\nThe configuration is:\n")
             print(conf2unicode(B))
 
-            if not main_loop_game_status(B, currentSide):
+            if not main_loop_game_status(B):
                 currentSide = True
             else:            
                 gameRunning = False
