@@ -239,6 +239,7 @@ class Queen(Piece):
         if is_piece_at(pos_X, pos_Y, B):
             if piece_at(pos_X, pos_Y, B).side == self.side:
                 return False
+        
         return True
     
     def can_move_to(self, pos_X : int, pos_Y : int, B: Board) -> bool:
@@ -260,6 +261,7 @@ class Queen(Piece):
         #2. and 3.
         newBoard = copy.deepcopy(B)
         newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
+        newBoard[1].remove(piece_at(pos_X, pos_Y, newBoard))
        
         #4.
         newPiece = copy.deepcopy(self)
@@ -314,6 +316,7 @@ class King(Piece):
         #would king be in check after the move?
         newBoard = copy.deepcopy(B)
         newBoard[1].remove(piece_at(self.pos_x, self.pos_y, newBoard))
+        newBoard[1].remove(piece_at(pos_X, pos_Y, newBoard))
         newPiece = copy.deepcopy(self)
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
