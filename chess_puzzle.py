@@ -559,15 +559,15 @@ def read_board(fileName: str) -> Board:
 
     #todo: test_read_board1 fails because the configuration file gets rejected as it has 5 positions, but only 4 should be allowed
 
-    '''
+    
     #check if there is more than one position for a King or Queen in the second line
-    if lines[1].count("K") > 1 or lines[1].count("Q") > 1:
-        raise PlainConfigurationError("There is more than one position for a King or Queen in the second line.") 
+    if lines[1].count("K") > 1 :
+        raise IOError("There is more than one position for a King or Queen in the second line.") 
     
      #check if there is more than one position for a King or Queen in the third line
-    if lines[2].count("K") > 1 or lines[1].count("Q") > 1:
-        raise PlainConfigurationError("There is more than one position for a King or Queen in the third line.") 
-    '''
+    if lines[2].count("K") > 1 :
+        raise IOError("There is more than one position for a King or Queen in the third line.") 
+    
     pieces = []
     lineCounter = 1
     for line in lines[1:]:
