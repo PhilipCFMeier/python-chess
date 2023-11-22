@@ -32,7 +32,6 @@ def test_makeUnitVector1():
 
 def test_makeUnitVector2():
     a = makeUnitVector(Vector(2,2), Vector(2,5))
-    print(a.x, a.y)
     assert makeUnitVector(Vector(2,2), Vector(2,5)) == Vector(0,1)
 
 def test_makeUnitVector3():
