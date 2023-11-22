@@ -217,16 +217,19 @@ class Queen(Piece):
         if pos_X > B[0] or pos_Y > B[0] or pos_X < 1 or pos_Y < 1 or (pos_X == self.pos_x and pos_Y == self.pos_y):
             return False
         
-        #is the move, in principle, allowed?
-        if self.pos_x == pos_X or self.pos_y == pos_Y or self.is_move_diagonal(pos_X, pos_Y) or self.is_move_anti_diagonal(pos_X, pos_Y):
-            pass
-        else:
-            return False
-        
-        #is there a piece blocking the way?
+        #references: 
+        # https://www.chessprogramming.org/Sliding_Pieces
+        # https://www.chessprogramming.org/Vector_Attacks
+        # no code was copied from the referenced websites
         currentPosition = Vector(self.pos_x, self.pos_y)
         proposedPosition = Vector(pos_X, pos_Y)
         unitVector = makeUnitVector(currentPosition, proposedPosition)
+
+        #is the move, in principal, allowed (is it diagonal, anti-diagonal or straight?) ?
+        if (unitVector.x != 1 and unitVector.x != -1) or (unitVector.y != 1 and unitVector.y != -1):
+            return False
+
+        #is there a piece blocking the way?
         while currentPosition != proposedPosition:
             currentPosition += unitVector
             #check if a piece is in the way EXCEPT for the last position
