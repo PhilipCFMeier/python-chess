@@ -700,6 +700,24 @@ def parse_command_line() -> str:
 
     return fileName
 
+def PromptForFilename() -> Board:
+    '''
+    prompts the user for a file name
+    '''
+    fileName:str = ""
+    if len(sys.argv) > 1:
+       fileName = parse_command_line()
+
+    if fileName == None or fileName.strip() == "":
+        fileName = str(input("File name for initial configuration: "))
+
+    while fileName.strip() != "QUIT" and B == None:
+        try:
+            B = read_board(fileName)
+        except IOError:
+            fileName = str(input("This is not a valid file. File name for initial configuration: "))
+    
+
 def main() -> None:
     '''
     runs the play
@@ -708,19 +726,7 @@ def main() -> None:
     filename = input("File name for initial configuration: ")
     ...
     '''
-    fileName:str = ""
-    if len(sys.argv) > 1:
-       fileName = parse_command_line()
-
-    if fileName == None or fileName.strip() == "":
-        fileName = str(input("File name for initial configuration: "))
-    
-    B = None
-    while fileName.strip() != "QUIT" and B == None:
-        try:
-            B = read_board(fileName)
-        except IOError:
-            fileName = str(input("This is not a valid file. File name for initial configuration: "))
+    B = PromptForFilename()
     
     prompt = ""
     currentSide = True
