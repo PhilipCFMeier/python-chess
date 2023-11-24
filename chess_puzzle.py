@@ -610,6 +610,9 @@ def save_board(fileName: str, B: Board) -> None:
     
     try:
         file = open(path, 'w', encoding='utf-8')
+        file.write(str(B[0]) + "\n")
+        file.write("".join([x.plain_representation() + index2location(x.pos_x, x.pos_y) + "," for x in B[1] if x.side == True]).rstrip(",") + "\n")
+        file.write("".join([x.plain_representation() + index2location(x.pos_x, x.pos_y) + "," for x in B[1] if x.side == False]).rstrip(",") + "\n")
     except Exception as e:
         raise IOError from e
 
@@ -713,6 +716,22 @@ def prompt_for_filename() -> str:
 
     return fileName
 
+def save_game_and_quit(B: Board) -> None:
+    '''
+    saves the current game and quits
+    '''
+    print("\nFile name to store the configuration:")
+    while True:
+        
+        filename = str(input()).strip()
+        try:
+            save_board(filename, B)
+            break
+        except IOError:
+            print("\nThis is not a valid file name. File name to store the configuration:")
+        
+    print("\nGame configuration saved.")
+
 def main() -> None:
     '''
     runs the play
@@ -745,15 +764,7 @@ def main() -> None:
         prompt = str(input("\nNext move of White:")).strip()
     
         if prompt == "QUIT":
-            print("\nFile name to store the configuration:")
-            filename = str(input()).strip()
-            try:
-                save_board(filename, B)
-            except IOError:
-                #todo: handle errors
-                print("\nThis is not a valid file name.")
-            
-            print("\nThe game configuration saved.")
+            save_game_and_quit(B)
             gameRunning = False
         else:
             try:
