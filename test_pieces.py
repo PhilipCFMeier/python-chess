@@ -23,14 +23,24 @@ class TestPieceClass:
         allowed = bq1.all_allowed_moves(B1)
         assert compareTupleList(allowed, expected) == True
 
-    def test_piece_quality(self):
+    def test_piece_equality_same_piece_is_equal(self):
         assert wq1 == wq1
 
-    def test_piece_inequality(self):
+    def test_piece_different_pieces_are_not_equal(self):
         assert wq1 != wq2
 
-    def test_piece_equality3():
+    def test_piece_equality_king_does_not_equal_queen(self):
+        king = King(1,1,True)
+        queen = Queen(1,1,True)
+        assert king != queen
+
+    def test_piece_equality_does_not_equal_none(self):
         assert not wq1 == None 
+
+    def test_piece_equality_white_does_not_equal_black(self):
+        kw = King(1,1,True)
+        kb = King(1,1,False)
+        assert not kw == kb  
 
     def test_is_move_diagonal1():
         assert False
