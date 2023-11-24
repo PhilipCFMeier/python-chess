@@ -54,23 +54,23 @@ class TestRequiredComponentsExist:
         except NameError:
             pytest.fail("is_piece_at function does not exist")
 
-def test_piece_at_function_exists():
-    try:
-        piece_at(1,1, B1)
-    except NameError:
-        pytest.fail("piece_at function does not exist")
+    def test_piece_at_function_exists(self):
+        try:
+            piece_at(1,1, B1)
+        except NameError:
+            pytest.fail("piece_at function does not exist")
 
-def test_is_check_function_exists():
-    try:
-        is_check(True, B1)
-    except NameError:
-        pytest.fail("is_check function does not exist")
+    def test_is_check_function_exists(self):
+        try:
+            is_check(True, B1)
+        except NameError:
+            pytest.fail("is_check function does not exist")
 
-def test_is_checkmate_function_exists():
-    try:
-        is_checkmate(True, B1)
-    except NameError:
-        pytest.fail("is_checkmate function does not exist")
+    def test_is_checkmate_function_exists(self):
+        try:
+            is_checkmate(True, B1)
+        except NameError:
+            pytest.fail("is_checkmate function does not exist")
 
 def test_is_stalemate_function_exists():
     try:
