@@ -83,29 +83,29 @@ class TestPieceClass:
     def test_remove_piece_at_position2():
         assert False   
 
-def test_remove_piece_at_position3():
-    assert False   
+    def test_remove_piece_at_position3():
+        assert False   
 
-def test_remove_piece_at_position4():
-    assert False   
+    def test_remove_piece_at_position4():
+        assert False   
 
-def test_remove_piece_at_position5():
-    assert False
+    def test_remove_piece_at_position5():
+        assert False
 
-def test_find_piece_to_take1():
-    a = wq2d.find_piece_to_take(B7)
-    assert a == bk1d       
+    def test_find_piece_to_take1():
+        a = wq2d.find_piece_to_take(B7)
+        assert a == bk1d       
 
-def test_find_piece_to_take2():
-    a = wq2d.find_piece_to_take(B7)
-    assert a != wq2d
+    def test_find_piece_to_take2():
+        a = wq2d.find_piece_to_take(B7)
+        assert a != wq2d
 
-def test_find_piece_to_take3():
-    a = wq2d.find_piece_to_take(B7)
-    assert a != wq1
+    def test_find_piece_to_take3():
+        a = wq2d.find_piece_to_take(B7)
+        assert a != wq1
 
-def test_find_piece_to_take4():
-    assert bq1b.find_piece_to_take(B5) != bk1b
+    def test_find_piece_to_take4():
+        assert bq1b.find_piece_to_take(B5) != bk1b
 
 def test_find_piece_to_take5():
     assert False
