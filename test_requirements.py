@@ -92,14 +92,14 @@ class TestRequiredComponentsExist:
         finally:
             cleanup()
 
-def test_conf2unicode_function_exists():
-    try:
-        conf2unicode(B1)
-    except NameError:
-        pytest.fail("conf2unicode function does not exist")
+    def test_conf2unicode_function_exists(self):
+        try:
+            conf2unicode(B1)
+        except NameError:
+            pytest.fail("conf2unicode function does not exist")
 
-def test_board_variable_exists():
-    try:
-        board = Board
-    except NameError:
-        pytest.fail("Board variable does not exist")
+    def test_board_variable_exists(self):
+        try:
+            board = Board
+        except NameError:
+            pytest.fail("Board variable does not exist")
