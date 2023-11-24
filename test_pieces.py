@@ -29,32 +29,32 @@ class TestPieceClass:
     def test_piece_equality2():
         assert wq1 != wq2
 
-def test_piece_equality3():
-    assert not wq1 == None 
+    def test_piece_equality3():
+        assert not wq1 == None 
 
-def test_is_move_diagonal1():
-    assert False
+    def test_is_move_diagonal1():
+        assert False
 
-def test_is_move_diagonal2():
-    assert False
+    def test_is_move_diagonal2():
+        assert False
 
-def test_is_move_diagonal3():
-    assert False
+    def test_is_move_diagonal3():
+        assert False
 
-def test_is_move_diagonal4():
-    assert False
+    def test_is_move_diagonal4():
+        assert False
 
-def test_is_move_diagonal5():
-    assert False
+    def test_is_move_diagonal5():
+        assert False
 
-def test_is_move_anti_diagonal1():
-    assert False
+    def test_is_move_anti_diagonal1():
+        assert False
 
-def test_is_move_anti_diagonal2():
-    assert False
+    def test_is_move_anti_diagonal2():
+        assert False
 
-def test_is_move_anti_diagonal3():
-    assert False
+    def test_is_move_anti_diagonal3():
+        assert False
 
 def test_is_move_anti_diagonal4():
     assert False
