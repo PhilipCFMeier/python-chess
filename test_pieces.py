@@ -102,22 +102,22 @@ class TestPieceClass:
     def test_remove_piece_at_position5(self):
         assert False
 
-    def test_find_piece_to_take1():
+    def test_find_piece_to_take1(self):
         a = wq2d.find_piece_to_take(B7)
         assert a == bk1d       
 
-    def test_find_piece_to_take2():
+    def test_find_piece_to_take2(self):
         a = wq2d.find_piece_to_take(B7)
         assert a != wq2d
 
-    def test_find_piece_to_take3():
+    def test_find_piece_to_take3(self):
         a = wq2d.find_piece_to_take(B7)
         assert a != wq1
 
-    def test_find_piece_to_take4():
+    def test_find_piece_to_take4(self):
         assert bq1b.find_piece_to_take(B5) != bk1b
 
-    def test_find_piece_to_take5():
+    def test_find_piece_to_take5(self):
         assert False
 
 #king can_move_to tests
