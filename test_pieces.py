@@ -42,49 +42,49 @@ class TestPieceClass:
         kb = King(1,1,False)
         assert not kw == kb  
 
-    def test_is_move_diagonal1():
+    def test_is_move_diagonal1(self):
         assert False
 
-    def test_is_move_diagonal2():
+    def test_is_move_diagonal2(self):
         assert False
 
-    def test_is_move_diagonal3():
+    def test_is_move_diagonal3(self):
         assert False
 
-    def test_is_move_diagonal4():
+    def test_is_move_diagonal4(self):
         assert False
 
-    def test_is_move_diagonal5():
+    def test_is_move_diagonal5(self):
         assert False
 
-    def test_is_move_anti_diagonal1():
+    def test_is_move_anti_diagonal1(self):
         assert False
 
-    def test_is_move_anti_diagonal2():
+    def test_is_move_anti_diagonal2(self):
         assert False
 
-    def test_is_move_anti_diagonal3():
+    def test_is_move_anti_diagonal3(self):
         assert False
 
-    def test_is_move_anti_diagonal4():
+    def test_is_move_anti_diagonal4(self):
         assert False
 
-    def test_is_move_anti_diagonal5():
+    def test_is_move_anti_diagonal5(self):
         assert False
 
-    def test_is_move_straight1():
+    def test_is_move_straight1(self):
         assert False    
 
-    def test_is_move_straight2():
+    def test_is_move_straight2(self):
         assert False   
 
-    def test_is_move_straight3():
+    def test_is_move_straight3(self):
         assert False   
 
-    def test_is_move_straight4():
+    def test_is_move_straight4(self):
         assert False   
 
-    def test_is_move_straight5():
+    def test_is_move_straight5(self):
         assert False   
 
     def test_remove_piece_at_position1():
