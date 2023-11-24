@@ -28,29 +28,26 @@ def test_vector_distance5():
     assert vectorDistance(first, second) == 3
 
 class TestUnitVectorFunction:
-    def test_makeUnitVector1():
+    def test_if_diagnoal_move_gives_expected_result():
         assert makeUnitVector(Vector(2,2), Vector(3,3)) == Vector(1,1)
 
-    def test_makeUnitVector2():
+    def test_if_horizontal_move_gives_expected_result():
         a = makeUnitVector(Vector(2,2), Vector(2,5))
         assert makeUnitVector(Vector(2,2), Vector(2,5)) == Vector(0,1)
 
-    def test_makeUnitVector3():
+    def test_if_distance_between_vectors_with_same_values_gives_zero_vector():
         assert makeUnitVector(Vector(2,2), Vector(2,2)) == Vector(0,0)
 
-def test_makeUnitVector4():
-    assert makeUnitVector(Vector(2,2), Vector(4,4)) == Vector(1,1)
+    def test_if_move_to_non_neighoring_fields_gives__vector_with_length_one():
+        assert makeUnitVector(Vector(2,2), Vector(4,4)) == Vector(1,1)
 
-def test_makeUnitVector5():
-    assert makeUnitVector(Vector(2,2), Vector(3,3)) != Vector(0,0)
+    def test_if_non_straight_move_gives_fractional_result():
+        a = makeUnitVector(Vector(5,4), Vector(2,3))
+        assert makeUnitVector(Vector(5,4), Vector(2,3)) == Vector(-1,-0.3333333333333333)
 
-def test_makeUnitVector6():
-    a = makeUnitVector(Vector(5,4), Vector(2,3))
-    assert makeUnitVector(Vector(5,4), Vector(2,3)) == Vector(-1,-0.3333333333333333)
-
-def test_makeUnitVector7():
-    a = makeUnitVector(Vector(5,4), Vector(3,2))
-    assert makeUnitVector(Vector(5,4), Vector(3,2)) == Vector(-1,-1)
+    def test_if_moving_down_gives_negative_result():
+        a = makeUnitVector(Vector(5,4), Vector(3,2))
+        assert makeUnitVector(Vector(5,4), Vector(3,2)) == Vector(-1,-1)
 
 #test vector class
 class TestVectorClass:
