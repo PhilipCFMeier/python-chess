@@ -2,25 +2,26 @@ import pytest
 from  vector import *
 
 #test vector functions
-def test_vector_distance1():
-    first = Vector(2,2)
-    second = Vector(3,3)
-    assert vectorDistance(first, second) == 1
+class TestVectorDistance:
+    def test_vector_distance1():
+        first = Vector(2,2)
+        second = Vector(3,3)
+        assert vectorDistance(first, second) == 1
 
-def test_vector_distance2():
-    first = Vector(2,2)
-    second = Vector(5,5)
-    assert vectorDistance(first, second) != 1
+    def test_vector_distance2():
+        first = Vector(2,2)
+        second = Vector(5,5)
+        assert vectorDistance(first, second) != 1
 
-def test_vector_distance3():
-    first = Vector(2,2)
-    second = Vector(4,4)
-    assert vectorDistance(first, second) == 2
+    def test_vector_distance3():
+        first = Vector(2,2)
+        second = Vector(4,4)
+        assert vectorDistance(first, second) == 2
 
-def test_vector_distance4():
-    first = Vector(2,2)
-    second = Vector(2,2)
-    assert vectorDistance(first, second) == 0
+    def test_vector_distance4():
+        first = Vector(2,2)
+        second = Vector(2,2)
+        assert vectorDistance(first, second) == 0
 
 def test_vector_distance5():
     first = Vector(2,2)
