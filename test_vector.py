@@ -52,26 +52,27 @@ def test_makeUnitVector7():
     assert makeUnitVector(Vector(5,4), Vector(3,2)) == Vector(-1,-1)
 
 #test vector class
-def test_vector_class1():
-    try:
-        vector = Vector(1,1)
-    except NameError:
-        pytest.fail("Vector class does not exist")
+class TestVectorClass:
+    def test_vector_class1():
+        try:
+            vector = Vector(1,1)
+        except NameError:
+            pytest.fail("Vector class does not exist")
 
-def test_vector_class2():
-    vector1 = Vector(1,1)
-    vector2 = Vector(1,1)
-    assert vector1 + vector2 == Vector(2,2)
+    def test_vector_class2():
+        vector1 = Vector(1,1)
+        vector2 = Vector(1,1)
+        assert vector1 + vector2 == Vector(2,2)
 
-def test_vector_class3():
-    vector1 = Vector(2,2)
-    vector2 = Vector(1,1)
-    assert vector1 - vector2 == Vector(1,1)
+    def test_vector_class3():
+        vector1 = Vector(2,2)
+        vector2 = Vector(1,1)
+        assert vector1 - vector2 == Vector(1,1)
 
-def test_vector_class4():
-    vector1 = Vector(1,1)
-    vector2 = Vector(1,1)
-    assert vector1 == vector2
+    def test_vector_class4():
+        vector1 = Vector(1,1)
+        vector2 = Vector(1,1)
+        assert vector1 == vector2
 
 def test_vector_class5():
     vector1 = Vector(1,1)
