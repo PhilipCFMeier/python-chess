@@ -16,23 +16,24 @@ bk1 = King(2,3,False)
 
 B1 = (5, [wq1, wk1, wq2, bq1, bk1])
 
-def test_queen_class_exists():
-    try: 
-        queen = Queen(1,1,True)
-    except NameError:
-        pytest.fail("Queen class does not exist")
+class TestRequiredComponentsExist:
+    def test_queen_class_exists(self):
+        try: 
+            queen = Queen(1,1,True)
+        except NameError:
+            pytest.fail("Queen class does not exist")
 
-def test_king_class_exists():
-    try:
-        king = King(1,1,True)
-    except NameError:
-        pytest.fail("King class does not exist")
+    def test_king_class_exists(self):
+        try:
+            king = King(1,1,True)
+        except NameError:
+            pytest.fail("King class does not exist")
 
-def test_piece_class_exists():
-    try:
-        piece = Piece(1,1,True)
-    except NameError:
-        pytest.fail("Piece class does not exist")
+    def test_piece_class_exists(self):
+        try:
+            piece = Piece(1,1,True)
+        except NameError:
+            pytest.fail("Piece class does not exist")
 
 #test if all required functions exist
 def test_location2index_function_exists():
