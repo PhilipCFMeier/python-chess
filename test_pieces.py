@@ -189,5 +189,15 @@ class TestQueenCanMoveTo:
         newBoard[1].append(newQueen)
         assert newQueen.can_move_to(5,3, newBoard) == True
 
-    
+    def test_if_move_to_empty_position_returns_true(self):
+        assert wq8a.can_move_to(4,5, B8) == True
+
+    def test_if_oob_move_returns_false(self):
+         assert wq8a.can_move_to(3,6, B8) == False
+
+    def test_if_move_resulting_in_check_returns_false(self):
+        newQueen = copy.deepcopy(wq8a)
+        newBoard = newQueen.move_to(4,5, copy.deepcopy(B8))
+        
+        assert newQueen.can_move_to(5,5, newBoard) == False
 
