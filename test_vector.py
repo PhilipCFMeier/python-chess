@@ -74,7 +74,7 @@ class TestVectorClass:
         vector2 = Vector(1,1)
         assert vector1 == vector2
 
-def test_vector_class5():
-    vector1 = Vector(1,1)
-    vector2 = Vector(2,2)
-    assert vector1 - vector2 == Vector(-1,-1)
+    def test_vector_class5():
+        vector1 = Vector(1,1)
+        vector2 = Vector(2,2)
+        assert vector1 - vector2 == Vector(-1,-1)
