@@ -120,6 +120,24 @@ class TestPieceClass:
     def test_find_piece_to_take5(self):
         assert False
 
+    def test_plain_representation_king(self):
+        assert wk1.plain_representation() == "K"
+
+    def test_plain_representation_queen(self):
+        assert wq2d.plain_representation() == "Q"
+
+    def test_str_white_king(self):
+        assert str(wk1) == "K:♔:pos_x=3:pos_y=5:side=True"
+
+    def test_str_white_queen(self):
+        assert str(wq2d) == "Q:♕:pos_x=5:pos_y=5:side=True"
+
+    def test_str_black_king(self):
+        assert str(bk1) == "K:♔:pos_x=2:pos_y=3:side=False"
+
+    def test_str_black_queen(self):
+        assert str(bq1) == "Q:♕:pos_x=5:pos_y=3:side=False"
+
 #king can_move_to tests
 class TestKingCanMoveTo (object):
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
