@@ -87,19 +87,19 @@ class TestPieceClass:
     def test_is_move_straight5(self):
         assert False   
 
-    def test_remove_piece_at_position1():
+    def test_remove_piece_at_position1(self):
         assert False
 
-    def test_remove_piece_at_position2():
+    def test_remove_piece_at_position2(self):
         assert False   
 
-    def test_remove_piece_at_position3():
+    def test_remove_piece_at_position3(self):
         assert False   
 
-    def test_remove_piece_at_position4():
+    def test_remove_piece_at_position4(self):
         assert False   
 
-    def test_remove_piece_at_position5():
+    def test_remove_piece_at_position5(self):
         assert False
 
     def test_find_piece_to_take1():
