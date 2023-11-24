@@ -176,3 +176,18 @@ class TestKingCanMoveTo (object):
         
         assert newKing.can_move_to(5,5, newBoard) == False
 
+class TestQueenCanMoveTo:
+    def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
+        assert wq8a.can_move_to(4,4, B8) == False
+
+    def test_if_move_to_position_occupied_by_enemy_piece_returns_true(self):
+        newQueen = copy.deepcopy(wq8a)
+        newQueen.pos_x = 5
+        newQueen.pos_y = 4
+        newBoard = copy.deepcopy(B8)
+        newBoard[1].remove(wq8a)
+        newBoard[1].append(newQueen)
+        assert newQueen.can_move_to(5,3, newBoard) == True
+
+    
+
