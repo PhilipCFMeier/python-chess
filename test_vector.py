@@ -3,30 +3,30 @@ from  vector import *
 
 #test vector functions
 class TestVectorDistance:
-    def test_vector_distance1():
+    def test_if_diagnoal_move_gives_expected_result():
         first = Vector(2,2)
         second = Vector(3,3)
         assert vectorDistance(first, second) == 1
 
-    def test_vector_distance2():
+    def test_if_move_to_non_neighoring_fields_gives__vector_with_length_greater_one():
         first = Vector(2,2)
         second = Vector(5,5)
         assert vectorDistance(first, second) != 1
 
-    def test_vector_distance3():
+    def test_if_diagnoal_move_over_two_fields_gives_result_two():
         first = Vector(2,2)
         second = Vector(4,4)
         assert vectorDistance(first, second) == 2
 
-    def test_vector_distance4():
+    def test_if_distance_between_vectors_with_same_values_gives_result_zero():
         first = Vector(2,2)
         second = Vector(2,2)
         assert vectorDistance(first, second) == 0
 
-def test_vector_distance5():
-    first = Vector(2,2)
-    second = Vector(2,5)
-    assert vectorDistance(first, second) == 3
+    def test_if_horizontal_move_over_two_fields_gives_expected_result():
+        first = Vector(2,2)
+        second = Vector(2,5)
+        assert vectorDistance(first, second) == 3
 
 class TestUnitVectorFunction:
     def test_if_diagnoal_move_gives_expected_result():
