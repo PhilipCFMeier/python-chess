@@ -741,8 +741,8 @@ def main() -> None:
     ...
     '''
 
+    #prompt for filename and read board
     B = None
-
     fileName:str = ""
     while fileName.strip() != "QUIT" and B == None:
         try:
@@ -753,13 +753,16 @@ def main() -> None:
         except IOError:
             fileName = str(input("This is not a valid file. File name for initial configuration: "))
 
+    #play the game
     prompt = ""
     currentSide = True
     gameRunning = True
     
+    #print initial configuration
     print("\nThe configuration is:\n")
     print(conf2unicode(B))
 
+    #main game loop
     while gameRunning:
         prompt = str(input("\nNext move of White:")).strip()
     
@@ -767,6 +770,7 @@ def main() -> None:
             save_game_and_quit(B)
             gameRunning = False
         else:
+            #white players move
             try:
                 move = parse_player_move(prompt)
                 
@@ -793,7 +797,8 @@ def main() -> None:
             except (ValueError, IOError) as e:
                 print(e)
                 print("\nThis is not a valid move #3.")
-                
+        
+        #determine black players move
         if currentSide == False:
             move = find_black_move(B)
             print("\nNext move of Black:",index2location(move[0].pos_x, move[0].pos_y) + index2location(move[1], move[2]))
