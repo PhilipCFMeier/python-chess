@@ -150,7 +150,6 @@ class TestPieceClass:
     def test_unicode_representation_black_queen(self):
         assert bq1.unicode_representation() == "♛"
 
-#king can_move_to tests
 class TestKingCanMoveTo (object):
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
         assert wk8b.can_move_to(4,4, B8) == False
@@ -200,4 +199,12 @@ class TestQueenCanMoveTo:
         newBoard = newQueen.move_to(4,5, copy.deepcopy(B8))
         
         assert newQueen.can_move_to(5,5, newBoard) == False
+
+class TestKingCanReach:
+    def test_1(self):
+        assert wk1.can_reach(4,5, B1) == True
+
+class TestQueenCanReach:
+    def test_1(self):
+        assert wk1.can_reach(4,5, B1) == True
 
