@@ -6,55 +6,55 @@ from chess_puzzle import *
 from test_reusable_data import *
 
 class TestChessEngine:
-    def test_checked_king1():
+    def test_checked_king1(self):
         assert checked_king(B3) == wk1
 
-    def test_checked_king2():
+    def test_checked_king2(self):
         assert False
 
-    def test_checked_king3():
+    def test_checked_king3(self):
         assert False
 
-    def test_checked_king4():
+    def test_checked_king4(self):
         assert False
 
-    def test_checked_king5():
+    def test_checked_king5(self):
         assert False
 
-    def test_checked_by1():
+    def test_checked_by1(self):
         assert False
 
-    def test_checked_by2():
+    def test_checked_by2(self):
         assert False
 
-    def test_checked_by3():
+    def test_checked_by3(self):
         assert False
 
-    def test_checked_by4():
+    def test_checked_by4(self):
         assert False
 
-    def test_checked_by5():
+    def test_checked_by5(self):
         assert False
 
-    def test_find_checking_position1():
+    def test_find_checking_position1(self):
         assert find_checking_position(B1, wq1) == None
 
-    def test_find_checking_position2():
+    def test_find_checking_position2(self):
         assert find_checking_position(B2, bq1) == (bq1, 2, 4)
 
-    def test_find_checking_position3():
+    def test_find_checking_position3(self):
         assert find_checking_position(B1, wk1) == (wk1, 2 ,4)
 
-    def test_find_checking_position4():
+    def test_find_checking_position4(self):
         assert find_checking_position(B2, bq1) == (bq1, 2, 4)
 
-    def test_find_checking_position5():
+    def test_find_checking_position5(self):
         assert find_checking_position(B1, bk1) == (bk1, 2, 4)
 
-    def test_escape_check1():
+    def test_escape_check1(self):
         assert escape_check(B3) == (wk1, 4, 4)
 
-    def test_escape_check2():
+    def test_escape_check2(selfa):
         assert escape_check(B4) != (bq1a, 1, 3)
 
     def test_escape_check3():
