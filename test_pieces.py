@@ -245,4 +245,18 @@ class TestKingCanReach:
     def test_if_king_cannot_reach_field_blocked_by_own_piece(self):
         assert wq1.can_reach(4,2, B1) == False
 
+class TestQueenMoveTo:
+    def test_if_move_returns_new_board(self):
+        newBoard = wq1.move_to(4,5, B1)
+        assert newBoard != B1
+
+    def test_if_move_returns_new_board_with_piece_moved(self):
+        newBoard = wq1.move_to(4,5, B1)
+        assert wq1 not in newBoard[1]
+
+    def test_if_move_returns_new_board_with_piece_moved_to_new_position(self):
+        newBoard = wq1.move_to(4,5, B1)
+        assert newBoard[4][5] == wq1
+
+    
 
