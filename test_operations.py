@@ -13,6 +13,18 @@ class TestOperations:
             with pytest.raises(IOError):
                 parse_into_plain_position("a0")
 
+        def test_if_can__handle_additional_commas(self):
+            assert parse_into_plain_position("a1,,,") == (1,1)
+
+        def test_if_can__handle_additional_whitespace(self):
+            assert parse_into_plain_position("a1   ") == (1,1)
+
+        def test_if_can__handle_additional_whitespace_and_commas(self):
+            assert parse_into_plain_position("a1   ,,,") == (1,1)
+
+        def test_if_can__handle_additional_whitespace_and_commas_and_newlines(self):
+            assert parse_into_plain_position("a1   ,,,\n") == (1,1)
+
         
 
         
