@@ -224,10 +224,16 @@ class TestQueenCanReach:
         
 
 class TestKingCanReach:
-    def test_1(self):
-        assert wk1.can_reach(4,5, B1) == True
+    def test_if_king_can_reach_diagonal_field(self):
+        assert wq1.can_reach(4,5, B1) == True
 
-class TestQueenCanReach:
-    def test_1(self):
-        assert wk1.can_reach(4,5, B1) == True
+    def test_if_king_can_reach_horizomntal_straight_field(self):
+        assert wq1.can_reach(4,3, B1) == True
+
+    def test_if_king_can_reach_anti_diagonal_field(self):
+        assert wq1.can_reach(3,3, B1) == True
+
+    def test_if_king_can_reach_vertical_straight_field(self):
+        assert wq1.can_reach(5,4, B1) == True
+
 
