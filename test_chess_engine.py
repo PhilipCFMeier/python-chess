@@ -5,8 +5,18 @@ import os
 from chess_puzzle import *
 from test_reusable_data import *
 
-def test_checked_king1():
-    assert checked_king(B3) == wk1
+class TestChessEngine:
+    def test_checked_king1():
+        assert checked_king(B3) == wk1
+
+    def test_checked_king2():
+        assert False
+
+    def test_checked_king3():
+        assert False
+
+    def test_checked_king4():
+        assert False
 
 def test_find_checking_position1():
     assert find_checking_position(B1, wq1) == None

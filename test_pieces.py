@@ -236,7 +236,7 @@ class TestKingCanReach:
     def test_if_king_can_reach_vertical_straight_field(self):
         assert wq1.can_reach(5,4, B1) == True
 
-     def test_if_king_cannot_reach_field_oob_upper(self):
+    def test_if_king_cannot_reach_field_oob_upper(self):
         assert wq1.can_reach(6,4, B1) == False
 
     def test_if_king_cannot_reach_field_oob_lower(self):
