@@ -80,3 +80,18 @@ class TestChessEngine:
 
     def test_find_black_move5():
         assert False
+
+    def test_main_loop_game_status1():
+        assert False
+
+    def test_main_loop_game_status2():
+        assert False
+
+    def test_main_loop_game_status3():
+        assert False
+
+    def test_main_loop_game_status4():
+        assert False
+
+    def test_main_loop_game_status5():
+        assert False
