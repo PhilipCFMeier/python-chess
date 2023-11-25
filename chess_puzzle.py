@@ -485,7 +485,7 @@ def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
     - The first character must be a alphabetical and lowercase
     - The second character(s) must be a digit
     '''
-    cleaned = fileentry.strip().replace(",", "").replace(" ", "")
+    cleaned = fileentry.strip().replace(",", "").replace(" ", "").replace("\n", "")
     column = cleaned[0]
     row = cleaned[1:]
 
@@ -504,7 +504,7 @@ def parse_and_convert_position(size, fileentry:str) -> tuple[int, int]:
     if fileentry[0:1].isalpha() == False or fileentry[0:1].islower == False:
         raise IOError("Position could not be parsed.")
 
-    cleaned = fileentry.strip().replace(",", "").replace(" ", "")
+    cleaned = fileentry.strip().replace(",", "").replace(" ", "").replace("\n", "")
     position = location2index(cleaned)
 
     return position
