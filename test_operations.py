@@ -41,6 +41,20 @@ class TestOperations:
             def test5(self):
                 assert False
         
-        
+        class TestIfPositionIsUnique:
+            def test_is_configuration_position_unique1(self):
+                assert False
+
+            def test2(self):
+                assert False
+            
+            def test3(self):
+                assert False
+
+            def test4(self):
+                assert False
+
+            def test5(self):
+                assert False
 
         
