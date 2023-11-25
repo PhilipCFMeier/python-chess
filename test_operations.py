@@ -25,6 +25,22 @@ class TestOperations:
         def test_if_can__handle_additional_whitespace_and_commas_and_newlines(self):
             assert parse_into_plain_position("a1   ,,,\n") == (1,1)
 
+        class TestParseAndConvertPosition:
+            def test_parse_and_convert_position1(self):
+                assert parse_and_convert_position("a1") == (1,1)
+
+            def test2(self):
+                assert False
+            
+            def test3(self):
+                assert False
+
+            def test4(self):
+                assert False
+
+            def test5(self):
+                assert False
+        
         
 
         
