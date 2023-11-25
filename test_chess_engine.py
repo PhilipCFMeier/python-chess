@@ -51,20 +51,21 @@ class TestChessEngine:
     def test_find_checking_position5(self):
         assert find_checking_position(B1, bk1) == (bk1, 2, 4)
 
-    def test_escape_check1(self):
-        assert escape_check(B3) == (wk1, 4, 4)
+    class TestEscapeCheck:
+        def test_if_valid_move_returns_expected_result(self):
+            assert escape_check(B3) == (wk1, 4, 4)
 
-    def test_escape_check2(self):
-        assert escape_check(B4) != (bq1a, 1, 3)
+        def test_if_no_allowed_moved_returns_none(self):
+            assert escape_check(B4) == None
 
-    def test_escape_check3(self):
-        assert escape_check(B5) != (bq1b, 2, 4)
+        def test_if_king_can_get_safety_returns_expected_result(self):
+            assert escape_check(B5) == (bq1b, 2, 4)
 
-    def test_escape_check4(self):
-        assert escape_check(B6) != None
+        def test_if_opponent_can_be_blocked_move_is_(self):
+            assert escape_check(B6) != None
 
-    def test_escape_check5(self):
-        assert escape_check(B7) == (bk1d, 2, 4)
+        def test_if_out_of_options_returns_none(self):
+            assert escape_check(B7) == None
 
     def test_find_black_move1(self):
         assert False
