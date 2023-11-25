@@ -18,6 +18,24 @@ class TestChessEngine:
     def test_checked_king4():
         assert False
 
+    def test_checked_king5():
+        assert False
+
+    def test_cheked_by1():
+        assert False
+
+    def test_cheked_by2():
+        assert False
+
+    def test_cheked_by3():
+        assert False
+
+    def test_cheked_by4():
+        assert False
+
+    def test_cheked_by5():
+        assert False
+
 def test_find_checking_position1():
     assert find_checking_position(B1, wq1) == None
 
