@@ -21,35 +21,35 @@ class TestChessEngine:
     def test_checked_king5():
         assert False
 
-    def test_cheked_by1():
+    def test_checked_by1():
         assert False
 
-    def test_cheked_by2():
+    def test_checked_by2():
         assert False
 
-    def test_cheked_by3():
+    def test_checked_by3():
         assert False
 
-    def test_cheked_by4():
+    def test_checked_by4():
         assert False
 
-    def test_cheked_by5():
+    def test_checked_by5():
         assert False
 
-def test_find_checking_position1():
-    assert find_checking_position(B1, wq1) == None
+    def test_find_checking_position1():
+        assert find_checking_position(B1, wq1) == None
 
-def test_find_checking_position2():
-    assert find_checking_position(B2, bq1) == (bq1, 2, 4)
+    def test_find_checking_position2():
+        assert find_checking_position(B2, bq1) == (bq1, 2, 4)
 
-def test_find_checking_position3():
-    assert find_checking_position(B1, wk1) == (wk1, 2 ,4)
+    def test_find_checking_position3():
+        assert find_checking_position(B1, wk1) == (wk1, 2 ,4)
 
-def test_find_checking_position4():
-    assert find_checking_position(B2, bq1) == (bq1, 2, 4)
+    def test_find_checking_position4():
+        assert find_checking_position(B2, bq1) == (bq1, 2, 4)
 
-def test_find_checking_position5():
-    assert find_checking_position(B1, bk1) == (bk1, 2, 4)
+    def test_find_checking_position5():
+        assert find_checking_position(B1, bk1) == (bk1, 2, 4)
 
 def test_escape_check1():
     assert escape_check(B3) == (wk1, 4, 4)
