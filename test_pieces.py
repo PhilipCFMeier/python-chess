@@ -210,7 +210,17 @@ class TestQueenCanReach:
     def test_if_queen_can_reach_anti_diagonal_field(self):
         assert wq1.can_reach(3,3, B1) == True
 
-    
+    def test_if_queen_can_reach_vertical_straight_field(self):
+        assert wq1.can_reach(5,4, B1) == True
+
+    def test_if_queen_cannot_reach_field_oob_upper(self):
+        assert wq1.can_reach(6,4, B1) == False
+
+    def test_if_queen_cannot_reach_field_oob_lower(self):
+        assert wq1.can_reach(0,4, B1) == False
+
+    def test_if_queen_cannot_reach_field_blocked_by_own_piece(self):
+        assert wq1.can_reach(4,2, B1) == False
         
 
 class TestKingCanReach:
