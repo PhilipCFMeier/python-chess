@@ -258,5 +258,11 @@ class TestQueenMoveTo:
         newBoard = wq1.move_to(4,5, B1)
         assert newBoard[4][5] == wq1
 
-    
+    def test_if_move_returns_new_board_with_piece_removed_from_old_position(self):
+        newBoard = wq1.move_to(4,5, B1)
+        assert newBoard[4][4] == None
+
+    def test_if_oob_move_raises_exception(self):
+        with pytest.raises(Exception):
+            wq1.move_to(6,4, B1)
 
