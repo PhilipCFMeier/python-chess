@@ -65,3 +65,18 @@ class TestChessEngine:
 
     def test_escape_check5():
         assert escape_check(B7) == (bk1d, 2, 4)
+
+    def test_find_black_move1():
+        assert False
+
+    def test_find_black_move2():
+        assert False
+
+    def test_find_black_move3():
+        assert False
+
+    def test_find_black_move4():
+        assert False
+
+    def test_find_black_move5():
+        assert False
