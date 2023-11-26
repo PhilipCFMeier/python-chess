@@ -133,27 +133,27 @@ class TestPieceClass:
         def test_find_piece_to_take5(self):
             assert bq1b.find_piece_to_take(B5) == None
 
-    
-    def test_plain_representation_king(self):
-        assert wk1.plain_representation() == "K"
+    class TestRepresentation:
+        def test_plain_representation_king(self):
+            assert wk1.plain_representation() == "K"
 
-    def test_plain_representation_queen(self):
-        assert wq2d.plain_representation() == "Q"
+        def test_plain_representation_queen(self):
+            assert wq2d.plain_representation() == "Q"
 
-    def test_str_white_king(self):
-        assert str(wk1) == "K:♔:pos_x=3:pos_y=5:side=True"
+        def test_str_white_king(self):
+            assert str(wk1) == "K:♔:pos_x=3:pos_y=5:side=True"
 
-    def test_str_white_queen(self):
-        assert str(wq2d) == "Q:♕:pos_x=5:pos_y=5:side=True"
+        def test_str_white_queen(self):
+            assert str(wq2d) == "Q:♕:pos_x=5:pos_y=5:side=True"
 
-    def test_str_black_king(self):
-        assert str(bk1) == "K:\u265A:pos_x=2:pos_y=3:side=False"
+        def test_str_black_king(self):
+            assert str(bk1) == "K:\u265A:pos_x=2:pos_y=3:side=False"
 
-    def test_str_black_queen(self):
-        assert str(bq1) == "Q:\u265B:pos_x=5:pos_y=3:side=False"
+        def test_str_black_queen(self):
+            assert str(bq1) == "Q:\u265B:pos_x=5:pos_y=3:side=False"
 
-    def test_unicode_representation_white_king(self):
-        assert wk1.unicode_representation() == "♔"
+        def test_unicode_representation_white_king(self):
+            assert wk1.unicode_representation() == "♔"
 
     def test_unicode_representation_white_queen(self):
         assert wq2d.unicode_representation() == "♕"
