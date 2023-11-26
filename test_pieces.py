@@ -47,20 +47,21 @@ class TestPieceClass:
             kb = King(1,1,False)
             assert not kw == kb  
 
-    def test_is_move_diagonal1(self):
-        assert False
+    class TestVectorMovement:
+        def test_is_move_diagonal1(self):
+            assert wq1.is_move_diagonal(4,5) == True
 
-    def test_is_move_diagonal2(self):
-        assert False
+        def test_is_move_diagonal2(self):
+            assert False
 
-    def test_is_move_diagonal3(self):
-        assert False
+        def test_is_move_diagonal3(self):
+            assert False
 
-    def test_is_move_diagonal4(self):
-        assert False
+        def test_is_move_diagonal4(self):
+            assert False
 
-    def test_is_move_diagonal5(self):
-        assert False
+        def test_is_move_diagonal5(self):
+            assert False
 
     def test_is_move_anti_diagonal1(self):
         assert False
