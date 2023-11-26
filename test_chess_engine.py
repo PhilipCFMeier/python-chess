@@ -10,31 +10,31 @@ class TestChessEngine:
         assert checked_king(B3) == wk1
 
     def test_checked_king2(self):
-        assert False
+        assert checked_king(B1) == None
 
     def test_checked_king3(self):
-        assert False
+        assert checked_king(B2) == wk1
 
     def test_checked_king4(self):
-        assert False
+        assert checked_king(B4) == bk1a
 
     def test_checked_king5(self):
-        assert False
+        assert checked_king(B6) == bk1c
 
     def test_checked_by1(self):
-        assert False
+         assert checked_by(True, B1) == None
 
     def test_checked_by2(self):
-        assert False
+        assert checked_by(False, B1) == None
 
     def test_checked_by3(self):
-        assert False
+        assert checked_by(True, B2) == bq1
 
     def test_checked_by4(self):
-        assert False
+        assert checked_by(False, B6) == wq1c
 
-    def test_checked_by5(self):
-        assert False
+    def test_checked_by_does(self):
+        assert checked_by(True, B4) != bq1a
 
     def test_find_checking_position1(self):
         assert find_checking_position(B1, wq1) == None
