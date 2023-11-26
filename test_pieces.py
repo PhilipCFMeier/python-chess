@@ -93,20 +93,26 @@ class TestPieceClass:
         def test_is_move_straight5(self):
             assert wk8b.is_move_straight(5,3) == False   
 
-    def test_remove_piece_at_position1(self):
-        assert False
+    class TestRemovePieceAtPosition:
+        def test_remove_piece_at_position1(self):
+            newBoard = copy.deepcopy(B7)
+            assert wq1b.remove_piece_at_position(4, 4, newBoard) == (5, [wq1d, wq2d, bk1d])
 
-    def test_remove_piece_at_position2(self):
-        assert False   
+        def test_remove_piece_at_position2(self):
+            newBoard = copy.deepcopy(B7)
+            assert wq1b.remove_piece_at_position(5, 5, newBoard) == (5, [wq1d, wq2d, bk1d])
 
-    def test_remove_piece_at_position3(self):
-        assert False   
+        def test_remove_piece_at_position3(self):
+            newBoard = copy.deepcopy(B7)
+            assert wq1b.remove_piece_at_position(1, 5, newBoard) == (5, [wq1d, wq2d])   
 
-    def test_remove_piece_at_position4(self):
-        assert False   
+        def test_remove_piece_at_position4(self):
+            newBoard = copy.deepcopy(B7)
+            assert False   
 
-    def test_remove_piece_at_position5(self):
-        assert False
+        def test_remove_piece_at_position5(self):
+            newBoard = copy.deepcopy(B7)
+            assert False
 
     def test_find_piece_to_take1(self):
         a = wq2d.find_piece_to_take(B7)
