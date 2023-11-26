@@ -1,3 +1,7 @@
+import pytest
+from chess_puzzle import is_configuration_position_unique, parse_and_convert_position
+from test_reusable_data import B1
+
 class TestOperations:
     class TestParseIntoPlainPosition:
         def test_if_valid_position_returns_expected_result1(self):
@@ -27,10 +31,11 @@ class TestOperations:
 
         class TestParseAndConvertPosition:
             def test_parse_and_convert_position1(self):
-                assert parse_and_convert_position("a1") == (1,1)
+                assert parse_and_convert_position(10, "a1") == (1,1)
 
-            def test2(self):
-                assert False
+            def test_if_raises_exception_on_invalid_position(self):
+                with pytest.raises(IOError):
+                    parse_and_convert_position(10, "a20")
             
             def test3(self):
                 assert False
@@ -42,19 +47,13 @@ class TestOperations:
                 assert False
         
         class TestIfPositionIsUnique:
-            def test_is_configuration_position_unique1(self):
-                assert False
+            def test_if_true_is_configuration_position_unique(self):
+                assert is_configuration_position_unique(B1) == False
 
-            def test2(self):
-                assert False
-            
-            def test3(self):
-                assert False
-
-            def test4(self):
-                assert False
-
-            def test5(self):
-                assert False
+            def test_if_false_if_configuration_position_is_not_unique(self):
+                newBoard = copy.deepcopy(B1)
+                wqNew = Queen(4,4,True)
+                newBoard[1].append(wqNew)
+                assert is_configuration_position_unique(newBoard) == False
 
         
