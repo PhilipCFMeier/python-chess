@@ -120,10 +120,10 @@ def test_can_move_to3():
     assert wq1.can_move_to(4,4, B1) == False
 
 def test_can_move_to4():
-    assert wq1.can_move_to(1,4, B1) == False
+    assert bk1c.can_move_to(1,4, B6) == False
 
 def test_can_move_to5():
-    assert bq1.can_move_to(1,3, B1) == False
+    assert bk1c.can_move_to(2,4, B6) == False
 
 def test_move_to1():
     wk1a = King(4,5, True)

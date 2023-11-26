@@ -77,7 +77,7 @@ B5 = (5, [wq1b, wq2b, bq1b, bk1b])
 """
 
 wq1c = Queen(1,1,True)
-wq2c = Queen(5,5,True)
+wq2c = Queen(2,1,True)
 bk1c = King(1,5,False)
 
 B6 = (5, [wq1c, wq2c, bk1c])
