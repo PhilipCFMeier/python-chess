@@ -133,10 +133,10 @@ class TestPieceClass:
         assert str(wq2d) == "Q:♕:pos_x=5:pos_y=5:side=True"
 
     def test_str_black_king(self):
-        assert str(bk1) == "K:♔:pos_x=2:pos_y=3:side=False"
+        assert str(bk1) == "K:\u265A:pos_x=2:pos_y=3:side=False"
 
     def test_str_black_queen(self):
-        assert str(bq1) == "Q:♕:pos_x=5:pos_y=3:side=False"
+        assert str(bq1) == "Q:\u265B:pos_x=5:pos_y=3:side=False"
 
     def test_unicode_representation_white_king(self):
         assert wk1.unicode_representation() == "♔"
@@ -149,6 +149,21 @@ class TestPieceClass:
 
     def test_unicode_representation_black_queen(self):
         assert bq1.unicode_representation() == "♛"
+
+    def test_find_checking_position1(self):
+        assert wq1.find_checking_position(B1) == None
+
+    def test_find_checking_position2(self):
+        assert bq1.find_checking_position(B2) == (4, 4)
+
+    def test_find_checking_position3(self):
+        assert wk1.find_checking_position(B1) == None
+
+    def test_find_checking_position4(self):
+        assert wq2a.find_checking_position(B4) == None
+
+    def test_find_checking_position5(self):
+        assert bq8d.find_checking_position(B8) == (4, 4)
 
 class TestKingCanMoveTo (object):
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
