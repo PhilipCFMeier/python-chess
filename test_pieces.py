@@ -180,7 +180,7 @@ class TestPieceClass:
         def test_find_checking_position5(self):
             assert bq8d.find_checking_position(B8) == (4, 4)
 
-class TestKingCanMoveTo (object):
+class TestKingCanMoveTo:
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):
         assert wk8b.can_move_to(4,4, B8) == False
 
