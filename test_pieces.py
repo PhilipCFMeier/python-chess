@@ -63,26 +63,26 @@ class TestPieceClass:
         def test_is_move_diagonal5(self):
             assert False
 
-    def test_is_move_anti_diagonal1(self):
-        assert False
+        def test_is_move_anti_diagonal1(self):
+            assert False
 
-    def test_is_move_anti_diagonal2(self):
-        assert False
+        def test_is_move_anti_diagonal2(self):
+            assert False
 
-    def test_is_move_anti_diagonal3(self):
-        assert False
+        def test_is_move_anti_diagonal3(self):
+            assert False
 
-    def test_is_move_anti_diagonal4(self):
-        assert False
+        def test_is_move_anti_diagonal4(self):
+            assert False
 
-    def test_is_move_anti_diagonal5(self):
-        assert False
+        def test_is_move_anti_diagonal5(self):
+            assert False
 
-    def test_is_move_straight1(self):
-        assert False    
+        def test_is_move_straight1(self):
+            assert False    
 
-    def test_is_move_straight2(self):
-        assert False   
+        def test_is_move_straight2(self):
+            assert False   
 
     def test_is_move_straight3(self):
         assert False   
