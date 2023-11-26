@@ -128,11 +128,12 @@ class TestPieceClass:
             assert a != wq1
 
         def test_find_piece_to_take4(self):
-            assert bq1b.find_piece_to_take(B5) != bk1b
+            assert wq1c.find_piece_to_take(B6) == bk1c
 
         def test_find_piece_to_take5(self):
-            assert False
+            assert bq1b.find_piece_to_take(B5) == None
 
+    
     def test_plain_representation_king(self):
         assert wk1.plain_representation() == "K"
 
