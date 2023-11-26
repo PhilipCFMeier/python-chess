@@ -49,49 +49,49 @@ class TestPieceClass:
 
     class TestVectorMovement:
         def test_is_move_diagonal1(self):
-            assert wq1.is_move_diagonal(4,5) == True
+            assert wq1.is_move_diagonal(4,5) == False
 
         def test_is_move_diagonal2(self):
-            assert False
+            assert wq1.is_move_diagonal(5,5) == True
 
         def test_is_move_diagonal3(self):
-            assert False
+            assert wq1.is_move_diagonal(3,3) == True
 
         def test_is_move_diagonal4(self):
-            assert False
+            assert wk8b.is_move_diagonal(3,3) == False
 
         def test_is_move_diagonal5(self):
-            assert False
+            assert wk8b.is_move_diagonal(5,3) == False
 
         def test_is_move_anti_diagonal1(self):
-            assert False
+            assert wq1.is_move_anti_diagonal(4,5) == False
 
         def test_is_move_anti_diagonal2(self):
-            assert False
+            assert wq1.is_move_anti_diagonal(5,5) == True
 
         def test_is_move_anti_diagonal3(self):
-            assert False
+            assert wq1.is_move_anti_diagonal(3,3) == True
 
         def test_is_move_anti_diagonal4(self):
-            assert False
+            assert wq1.is_move_anti_diagonal(3,5) == False
 
         def test_is_move_anti_diagonal5(self):
-            assert False
+            assert wk8b.is_move_anti_diagonal(3,3) == False
 
         def test_is_move_straight1(self):
-            assert False    
+            assert wq1.is_move_straight(4,5) == True    
 
         def test_is_move_straight2(self):
-            assert False   
+            assert wq1.is_move_straight(5,5) == False   
 
         def test_is_move_straight3(self):
-            assert False   
+            assert wq1.is_move_straight(3,3) == False   
 
         def test_is_move_straight4(self):
-            assert False   
+            assert wk8b.is_move_straight(3,3) == True   
 
         def test_is_move_straight5(self):
-            assert False   
+            assert wk8b.is_move_straight(5,3) == False   
 
     def test_remove_piece_at_position1(self):
         assert False
