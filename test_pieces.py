@@ -155,14 +155,14 @@ class TestPieceClass:
         def test_unicode_representation_white_king(self):
             assert wk1.unicode_representation() == "♔"
 
-    def test_unicode_representation_white_queen(self):
-        assert wq2d.unicode_representation() == "♕"
+        def test_unicode_representation_white_queen(self):
+            assert wq2d.unicode_representation() == "♕"
 
-    def test_unicode_representation_black_king(self):
-        assert bk1.unicode_representation() == "♚"
+        def test_unicode_representation_black_king(self):
+            assert bk1.unicode_representation() == "♚"
 
-    def test_unicode_representation_black_queen(self):
-        assert bq1.unicode_representation() == "♛"
+        def test_unicode_representation_black_queen(self):
+            assert bq1.unicode_representation() == "♛"
 
     def test_find_checking_position1(self):
         assert wq1.find_checking_position(B1) == None
