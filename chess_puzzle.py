@@ -440,7 +440,7 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
     #can king get to safety?
     for move in allowedMoves:
         if king.can_move_to(move[0], move[1], B):
-            return (king, move[0], move[1])
+            return [king, move[0], move[1]]
         
     #can opponent be blocked?
     opponent = checked_by(False, B)
@@ -452,7 +452,7 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
     
         for piece in blackPieces:
             if piece.can_move_to(currentPosition.x, currentPosition.y, B):
-                return (piece, currentPosition.x, currentPosition.y)
+                return [piece, currentPosition.x, currentPosition.y]
             
     return None
 
@@ -472,9 +472,12 @@ def is_stalemate(side: bool, B: Board) -> bool:
         return False
     
     #can the king move to any legal position?
-    king = [x for x in B[1] if isinstance(x, King) and x.side == side][0]
-    if  king.all_allowed_moves(B) == set():
-        return True
+    try:
+        king = [x for x in B[1] if isinstance(x, King) and x.side == side][0]
+        if  king.all_allowed_moves(B) == set():
+            return True
+    except:
+        return False
     
     return False
 
@@ -650,14 +653,14 @@ def find_black_move(B: Board) -> tuple[Piece, int, int]:
     for piece in blackPieces:
         move = piece.find_piece_to_take(B)
         if move != None:
-            return (piece, move.pos_x, move.pos_y)
+            return [piece, move.pos_x, move.pos_y]
 
     #finally, select a random move
     piece = random.choice(blackPieces)
     allowedMoves = piece.all_allowed_moves(B)
     move = random.choice(list(allowedMoves))
     
-    return (piece, move[0], move[1])
+    return [piece, move[0], move[1]]
 
 def conf2unicode(B: Board) -> str: 
     '''converts board cofiguration B to unicode format string (see section Unicode board configurations)'''

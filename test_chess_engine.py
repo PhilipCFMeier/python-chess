@@ -53,31 +53,32 @@ class TestChessEngine:
             assert escape_check(B7) == None
 
     def test_find_black_move1(self):
-        assert False
+        print(find_black_move(B1))
+        assert find_black_move(B1) == [bq1, 4, 4]
 
     def test_find_black_move2(self):
-        assert False
+        assert find_black_move(B8) == [bq8d, 4, 4]
 
     def test_find_black_move3(self):
-        assert False
+        assert find_black_move(B3) == [bq1, 4, 4]
 
     def test_find_black_move4(self):
-        assert False
+        assert find_black_move(B4) == [bk1a, 2, 4]
 
     def test_find_black_move5(self):
-        assert False
+        assert find_black_move(B5) == [bk1b, 2, 4]
 
     def test_main_loop_game_status1(self):
-        assert False
+        assert main_loop_game_status(B1) == False
 
     def test_main_loop_game_status2(self):
-        assert False
+        assert main_loop_game_status(B6) == True
 
     def test_main_loop_game_status3(self):
-        assert False
+        assert main_loop_game_status(B7) == False
 
     def test_main_loop_game_status4(self):
-        assert False
+        assert main_loop_game_status(B5) == False
 
     def test_main_loop_game_status5(self):
-        assert False
+        assert main_loop_game_status(B4) == False

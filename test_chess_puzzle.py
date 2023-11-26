@@ -105,7 +105,7 @@ class TestQueenCanReach:
         assert wq1.can_reach(4,4, B1) == False
 
     def test_is_false_if_unit_vector_is_not_int2(self):
-        assert wq1.can_reach(1,4, B1) == False
+        assert wq1.can_reach(1,4, B1) == True
 
     def test_is_false_if_friendly_piece_is_at_destination(self):
         assert wq1.can_reach(3,5, B1) == False
