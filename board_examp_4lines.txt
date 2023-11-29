@@ -1,0 +1,4 @@
+5
+Kc5, Kd4, Qc1
+Kb3, Qe3
+Kb3, Qe3

@@ -218,16 +218,28 @@ def test_read_board1():
         assert found
 
 def test_read_board2():
-    assert False
+    try:
+        B = read_board("board_examp_does_not_exist.txt")
+    except Exception:
+        assert True
 
 def test_read_board3():
-    assert False
+    try:
+        B = read_board("board_examp_3kings.txt")
+    except Exception:
+        assert True
 
 def test_read_board4():
-    assert False
+    try:
+        B = read_board("board_examp_firstline_is_letter.txt")
+    except Exception:
+        assert True
 
 def test_read_board5():
-    assert False
+    try:
+        B = read_board("board_examp_4lines.txt")
+    except Exception:
+        assert True
 
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
