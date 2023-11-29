@@ -202,7 +202,7 @@ def test_is_checkmate5():
 def test_read_board1():
     B = read_board("board_examp.txt")
     assert B[0] == 5
-    printPiece(B[1])
+    
     for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
         found = False
         for piece1 in B1[1]:

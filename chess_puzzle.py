@@ -560,14 +560,11 @@ def read_board(fileName: str) -> Board:
     if int(lines[0].strip()) < 1 or int(lines[0].strip()) > 26:
         raise IOError("The first line is not a number between 1 and 26.")
 
-    #todo: test_read_board1 fails because the configuration file gets rejected as it has 5 positions, but only 4 should be allowed
-
-    
-    #check if there is more than one position for a King or Queen in the second line
+    #check if there is more than one position for a King in the second line
     if lines[1].count("K") > 1 :
         raise IOError("There is more than one position for a King or Queen in the second line.") 
     
-     #check if there is more than one position for a King or Queen in the third line
+     #check if there is more than one position for a King in the third line
     if lines[2].count("K") > 1 :
         raise IOError("There is more than one position for a King or Queen in the third line.") 
     
@@ -733,7 +730,7 @@ def save_game_and_quit(B: Board) -> None:
         except IOError:
             print("\nThis is not a valid file name. File name to store the configuration:")
         
-    print("\nGame configuration saved.")
+    print("\nThe game configuration saved.")
 
 def main() -> None:
     '''
