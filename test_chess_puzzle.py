@@ -149,7 +149,6 @@ def test_move_to1():
                 found = True
         assert found
 
-
 def test_if_piece_is_taken_from_board():
     newPiece = copy.deepcopy(wq8a)
     newBoard = newPiece.move_to(5,3, copy.deepcopy(B8))
@@ -250,6 +249,12 @@ def test_read_board6():
 def test_read_board7():
     try:
         B = read_board("board_examp_wrong_item_type.txt")
+    except Exception:
+        assert True
+
+def test_read_board8():
+    try:
+        B = read_board("board_examp_doublepositions.txt")
     except Exception:
         assert True
 
