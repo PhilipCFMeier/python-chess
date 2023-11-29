@@ -339,7 +339,7 @@ def test_is_stalemate4():
     assert is_stalemate(False, B10) == True and is_stalemate(True, B10) == False
 
 def test_is_stalemate5():
-    assert False
+    assert is_stalemate(False, B11) == True and is_stalemate(True, B11) == False
 
 def test_parse_player_move1():
     assert parse_player_move("d4d5") == ((4,4),(4,5))

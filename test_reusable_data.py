@@ -134,3 +134,9 @@ bk10b = King(8,1,False)
 wk10d = King(1,8,True)
 
 B10 = (8, [wq10a, bk10b, wk10d])
+
+wq11a = Queen(24,2,True)
+bk11b = King(26,1,False)
+wk11d = King(1,26,True)
+
+B11 = (26, [wq11a, bk11b, wk11d])
