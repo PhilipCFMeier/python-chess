@@ -349,10 +349,13 @@ def test_parse_player_move2():
         parse_player_move("ddd5")
 
 def test_parse_player_move3():
-    assert False
+    with pytest.raises(Exception):
+        parse_player_move("a0b0")
 
 def test_parse_player_move4():
-    assert False
+    with pytest.raises(Exception):
+        parse_player_move("D4D5")
 
 def test_parse_player_move5():
-    assert False
+    with pytest.raises(Exception):
+        parse_player_move("44d4")

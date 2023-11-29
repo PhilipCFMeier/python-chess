@@ -18,7 +18,7 @@ def location2index(loc: str) -> tuple[int, int]:
     if loc[0].isalpha() == False or loc[0].islower() == False or loc[1:].isdigit() == False:
         raise ValueError("Invalid location.")
     
-    if ord(loc[0]) - 96 > Config.maxBoardSize or int(loc[1:]) > Config.maxBoardSize:
+    if ord(loc[0]) - 96 > Config.maxBoardSize or int(loc[1:]) > Config.maxBoardSize or int(loc[1:]) < 1:
         raise ValueError("Invalid location.")
     
     return (ord(loc[0]) - 96, int(loc[1]))
