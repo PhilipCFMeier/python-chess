@@ -336,7 +336,7 @@ def test_is_stalemate3():
     assert is_stalemate(True, B1) == False and is_stalemate(False, B1) == False
 
 def test_is_stalemate4():
-    assert False
+    assert is_stalemate(False, B10) == True and is_stalemate(True, B10) == False
 
 def test_is_stalemate5():
     assert False
