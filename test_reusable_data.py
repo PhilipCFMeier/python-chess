@@ -121,3 +121,10 @@ B8 = (5, [wq8a, wk8b, wq8c, bq8d, bk8e])
      
   ♕  
 """
+
+wq9a = Queen(4,4,True)
+bk9b = King(4,5,False)
+wq9c = Queen(4,3,True)
+wk9d = King(1,1,True)
+
+B9 = (5, [wq9a, bk9b, wq9c, wk9d])

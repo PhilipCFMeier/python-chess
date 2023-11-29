@@ -467,19 +467,17 @@ def is_stalemate(side: bool, B: Board) -> bool:
     if Config.debug:
         logging.debug("is_stalemate:" + "side:" + str(side) + ",B:" + str(B))
 
-    #is the side in a check?
-    if is_check(side, B):
-        return False
-    
     #can the king move to any legal position?
     try:
         king = [x for x in B[1] if isinstance(x, King) and x.side == side][0]
-        if  king.all_allowed_moves(B) == set():
-            return True
+        for x in range(1, B[0]+1):
+            for y in range(1, B[0]+1):
+                if king.can_move_to(x, y, B):
+                    return False
     except:
         return False
     
-    return False
+    return True
 
 def parse_into_plain_position(fileentry:str) -> tuple[str, int]:
     '''
