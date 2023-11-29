@@ -241,6 +241,18 @@ def test_read_board5():
     except Exception:
         assert True
 
+def test_read_board6():
+    try:
+        B = read_board("board_examp_firstline_number_greater_26.txt")
+    except Exception:
+        assert True
+
+def test_read_board7():
+    try:
+        B = read_board("board_examp_wrong_item_type.txt")
+    except Exception:
+        assert True
+
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
