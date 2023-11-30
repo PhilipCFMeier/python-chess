@@ -183,20 +183,20 @@ def test_is_check5():
     assert False
 
 class TestIsCheckmate:
-    def test_if_is_not_checkmate():
+    def test_if_is_not_checkmate(self):
         B2 = (5, [wk1, wq2, bq1, bk1])
         assert is_checkmate(True, B2) == False
 
-    def test_if_is_checkmate():
+    def test_if_is_checkmate(self):
         assert is_checkmate(False, B6) == True and is_checkmate(True, B6) == False
 
-    def test_if_queen_can_block_check():
+    def test_if_queen_can_block_check(self):
         assert is_checkmate(False, B4) == False
 
-    def test_if_king_can_escape_check():
+    def test_if_king_can_escape_check(self):
         assert False
 
-    def test_if_king_can_escape_check_by_taking_piece():
+    def test_if_king_can_escape_check_by_taking_piece(self):
         assert False
 
 def test_read_board1():
