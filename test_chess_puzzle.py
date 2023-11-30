@@ -286,9 +286,17 @@ def test_unicode_representation_black_king():
 def test_unicode_representation_black_queen():
     assert bq1.unicode_representation() == "♛"
 
-def test_plain_representation():
+def test_plain_representation_white_queen():
     assert wq1.plain_representation() == "Q"
+
+def test_plain_representation_white_king():
     assert wk1.plain_representation() == "K"
+
+def test_plain_representation_black_queen():
+    assert bq1.plain_representation() == "Q"
+
+def test_plain_representation_black_king():
+    assert bk1.plain_representation() == "K"
 
 #test save_board
 def test_save_board1():
