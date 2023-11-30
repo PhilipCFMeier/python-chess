@@ -29,22 +29,22 @@ class TestOperations:
         def test_if_can__handle_additional_whitespace_and_commas_and_newlines(self):
             assert parse_into_plain_position("a1   ,,,\n") == ("a",1)
 
-        class TestParseAndConvertPosition:
-            def test_parse_and_convert_position1(self):
-                assert parse_and_convert_position(10, "a1") == (1,1)
+    class TestParseAndConvertPosition:
+        def test_parse_and_convert_position1(self):
+            assert parse_and_convert_position(10, "a1") == (1,1)
 
-            def test_if_raises_exception_on_invalid_position(self):
-                with pytest.raises(IOError):
-                    parse_and_convert_position(10, "a20")
-            
-        class TestIfPositionIsUnique:
-            def test_if_true_is_configuration_position_unique(self):
-                assert is_configuration_position_unique(B1) == False
+        def test_if_raises_exception_on_invalid_position(self):
+            with pytest.raises(IOError):
+                parse_and_convert_position(10, "a20")
+        
+    class TestIfPositionIsUnique:
+        def test_if_true_is_configuration_position_unique(self):
+            assert is_configuration_position_unique(B1) == False
 
-            def test_if_false_if_configuration_position_is_not_unique(self):
-                newBoard = copy.deepcopy(B1)
-                wqNew = Queen(4,4,True)
-                newBoard[1].append(wqNew)
-                assert is_configuration_position_unique(newBoard) == False
+        def test_if_false_if_configuration_position_is_not_unique(self):
+            newBoard = copy.deepcopy(B1)
+            wqNew = Queen(4,4,True)
+            newBoard[1].append(wqNew)
+            assert is_configuration_position_unique(newBoard) == False
 
         
