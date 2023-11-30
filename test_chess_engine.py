@@ -34,7 +34,7 @@ class TestChessEngine:
     def test_checked_by4(self):
         assert checked_by(False, B6) == wq1c
 
-    def test_checked_by_does(self):
+    def test_checked_by_5(self):
         assert checked_by(True, B4) != bq1a
 
     class TestEscapeCheck:

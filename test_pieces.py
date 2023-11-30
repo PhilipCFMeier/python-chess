@@ -219,7 +219,7 @@ class TestQueenCanMoveTo:
         assert newQueen.can_move_to(5,3, newBoard) == True
 
     def test_if_move_to_empty_position_returns_true(self):
-        assert wq8a.can_move_to(4,5, B8) == True
+        assert wq1d.can_move_to(1,2, B7) == True
 
     def test_if_oob_move_returns_false(self):
          assert wq8a.can_move_to(3,6, B8) == False
