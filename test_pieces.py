@@ -286,11 +286,15 @@ class TestQueenMoveTo:
 
     def test_if_move_returns_new_board_with_piece_moved_to_new_position(self):
         newBoard = wq1.move_to(4,5, B1)
-        assert newBoard[4][5] == wq1
+        wq1.pos_x = 4
+        wq1.pos_y = 5
+        assert wq1 in newBoard[1]
 
     def test_if_move_returns_new_board_with_piece_removed_from_old_position(self):
-        newBoard = wq1.move_to(4,5, B1)
-        assert newBoard[4][4] == None
+        queen = Queen(4,4,True)
+        queenOld = copy.deepcopy(queen)
+        newBoard = queen.move_to(4,5, B1)
+        assert queenOld not in newBoard[1]
 
     def test_if_oob_move_raises_exception(self):
         with pytest.raises(Exception):
@@ -302,17 +306,20 @@ class TestKingMoveTo:
         assert newBoard != B1
 
     def test_if_move_returns_new_board_with_piece_moved(self):
-        newBoard = wq1.move_to(4,5, B1)
+        newBoard = bk13b.move_to(4,5, B13)
         assert wq1 not in newBoard[1]
 
     def test_if_move_returns_new_board_with_piece_moved_to_new_position(self):
-        newBoard = wq1.move_to(4,5, B1)
-        assert newBoard[4][5] == wq1
+        newBoard = bk13b.move_to(4,5, B13)
+        bk13b.pos_x = 4
+        bk13b.pos_y = 5
+        assert bk13b in newBoard[1]
 
     def test_if_move_returns_new_board_with_piece_removed_from_old_position(self):
-        newBoard = wq1.move_to(4,5, B1)
-        assert newBoard[4][4] == None
+        bk13bOld = copy.deepcopy(bk13b)
+        newBoard = bk13b.move_to(5,2, B13)
+        assert bk13bOld not in newBoard[1] 
 
     def test_if_oob_move_raises_exception(self):
         with pytest.raises(Exception):
-            wq1.move_to(6,4, B1)
+            bk13b.move_to(6,2, B13)

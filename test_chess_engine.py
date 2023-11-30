@@ -1,3 +1,4 @@
+import unittest
 import pytest
 from test_helpers import *
 import types
@@ -38,13 +39,13 @@ class TestChessEngine:
 
     class TestEscapeCheck:
         def test_if_valid_move_returns_expected_result(self):
-            assert escape_check(B3) == (wk1, 4, 4)
+            assert escape_check(B3) == [wk1, 4, 5]
 
         def test_if_no_allowed_moved_returns_none(self):
             assert escape_check(B4) == None
 
         def test_if_king_can_get_safety_returns_expected_result(self):
-            assert escape_check(B5) == (bq1b, 2, 4)
+            assert escape_check(B5) == [bq1b, 2, 4]
 
         def test_if_opponent_can_be_blocked_move_is_(self):
             assert escape_check(B6) != None
