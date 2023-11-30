@@ -284,6 +284,11 @@ class TestKingCanReach:
 
 class TestQueenMoveTo:
 
+    queen = Queen(5,5,True)
+    king = King(5,1,True)
+
+    Board = (5, [queen, king])
+
     def test_if_move_returns_new_board1(self):
         newBoard = self.queen.move_to(4,5, self.Board)
         expectedBoard = (5, [Queen(4,5,True), self.king])
