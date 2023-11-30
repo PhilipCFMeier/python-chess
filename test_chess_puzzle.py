@@ -168,19 +168,19 @@ def test_move_to5():
 
 def test_is_check1():
     B2 = (5, [wk1, wq2, bq1, bk1])
-    assert is_check(True, B2) == True
+    assert is_check(True, B2) == True and is_check(False, B2) == False
 
 def test_is_check2():
-    assert False
+    assert is_check(False, B13) == True and is_check(True, B13) == False
 
 def test_is_check3():
-    assert False
+    assert is_check(False, B12) == True and is_check(True, B12) == False
 
 def test_is_check4():
-    assert False
+    assert is_check(False, B4) == True and is_check(True, B4) == False
 
 def test_is_check5():
-    assert False
+    assert is_check(False, B11) == False and is_check(True, B11) == False
 
 class TestIsCheckmate:
     def test_if_is_not_checkmate(self):
