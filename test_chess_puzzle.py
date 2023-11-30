@@ -274,12 +274,17 @@ def test_conf2unicode4():
 def test_conf2unicode5():
     assert conf2unicode(B6).rstrip("\n") == "♚    \n     \n     \n     \n♕♕   "
 
-def test_unicode_representation():
-    assert wq1.unicode_representation() == "♕"
+def test_unicode_representation_white_queen():
+    assert wq1.unicode_representation() == "♕"  
+    
+def test_unicode_representation_white_king():
     assert wk1.unicode_representation() == "♔"
-    assert wq2.unicode_representation() == "♕"
-    assert bq1.unicode_representation() == "♛"
+
+def test_unicode_representation_black_king():
     assert bk1.unicode_representation() == "♚"
+
+def test_unicode_representation_black_queen():
+    assert bq1.unicode_representation() == "♛"
 
 def test_plain_representation():
     assert wq1.plain_representation() == "Q"
