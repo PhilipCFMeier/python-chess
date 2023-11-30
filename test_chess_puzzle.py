@@ -194,10 +194,10 @@ class TestIsCheckmate:
         assert is_checkmate(False, B4) == False
 
     def test_if_king_can_escape_check(self):
-        assert False
+        assert is_checkmate(False, B13) == False
 
     def test_if_king_can_escape_check_by_taking_piece(self):
-        assert False
+        assert is_checkmate(False, B12) == False
 
 def test_read_board1():
     B = read_board("board_examp.txt")
