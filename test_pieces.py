@@ -321,24 +321,25 @@ class TestKingMoveTo:
     Board = (5, [queen, king])
 
     def test_if_move_returns_new_board1(self):
-        newBoard = wq1.move_to(4,5, B1)
-        assert newBoard != B1
+        newBoard = self.king.move_to(1,1, self.Board)
+        expectedBoard = (5, [self.queen, King(1,1,True)])
+        assert compare_boards(newBoard, expectedBoard) == True
 
     def test_if_move_returns_new_board2(self):
-        newBoard = bk13b.move_to(4,5, B13)
-        assert wq1 not in newBoard[1]
+        newBoard = self.king.move_to(2,2, self.Board)
+        expectedBoard = (5, [self.queen, King(2,2,True)])
+        assert compare_boards(newBoard, expectedBoard) == True
 
     def test_if_move_returns_new_board3(self):
-        newBoard = bk13b.move_to(4,5, B13)
-        bk13b.pos_x = 4
-        bk13b.pos_y = 5
-        assert bk13b in newBoard[1]
+        newBoard = self.king.move_to(4,4, self.Board)
+        expectedBoard = (5, [self.queen, King(4,4,True)])
+        assert compare_boards(newBoard, expectedBoard) == True
 
     def test_if_move_returns_new_board4(self):
-        bk13bOld = copy.deepcopy(bk13b)
-        newBoard = bk13b.move_to(5,2, B13)
-        assert bk13bOld not in newBoard[1] 
+        newBoard = self.king.move_to(1,4, self.Board)
+        expectedBoard = (5, [self.queen, King(1,4,True)])
+        assert compare_boards(newBoard, expectedBoard) == True
 
     def test_if_oob_move_raises_exception(self):
         with pytest.raises(Exception):
-            bk13b.move_to(6,2, B13)
+            bk13b.move_to(6,2, self.Board)
