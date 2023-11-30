@@ -250,7 +250,7 @@ class TestQueenCanReach:
         assert wq1.can_reach(0,4, B1) == False
 
     def test_if_queen_cannot_reach_field_blocked_by_own_piece(self):
-        assert wq1.can_reach(4,2, B1) == False
+        assert wq1.can_reach(3,5, B1) == False
         
 
 class TestKingCanReach:
