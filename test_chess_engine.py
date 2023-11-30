@@ -37,22 +37,6 @@ class TestChessEngine:
     def test_checked_by_5(self):
         assert checked_by(True, B4) != bq1a
 
-    class TestEscapeCheck:
-        def test_if_valid_move_returns_expected_result(self):
-            assert escape_check(B3) == [wk1, 4, 5]
-
-        def test_if_no_allowed_moved_returns_none(self):
-            assert escape_check(B4) == None
-
-        def test_if_king_can_get_safety_returns_expected_result(self):
-            assert escape_check(B5) == [bq1b, 2, 4]
-
-        def test_if_opponent_can_be_blocked_move_is_(self):
-            assert escape_check(B6) != None
-
-        def test_if_out_of_options_returns_none(self):
-            assert escape_check(B7) == None
-
     def test_find_black_move1(self):
         print(find_black_move(B1))
         assert find_black_move(B1) == [bq1, 4, 4]
@@ -83,3 +67,19 @@ class TestChessEngine:
 
     def test_main_loop_game_status5(self):
         assert main_loop_game_status(B4) == False
+
+class TestEscapeCheck:
+    def test_if_valid_move_returns_expected_result(self):
+        assert escape_check(B3) == [wk1, 4, 5]
+
+    def test_if_no_allowed_moved_returns_none(self):
+        assert escape_check(B4) == None
+
+    def test_if_king_can_get_safety_returns_expected_result(self):
+        assert escape_check(B5) == [bq1b, 2, 4]
+
+    def test_if_opponent_can_be_blocked_move_is_(self):
+        assert escape_check(B6) != None
+
+    def test_if_out_of_options_returns_none(self):
+        assert escape_check(B7) == None
