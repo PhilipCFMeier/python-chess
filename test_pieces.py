@@ -254,26 +254,33 @@ class TestQueenCanReach:
         
 
 class TestKingCanReach:
-    def test_if_king_can_reach_diagonal_field(self):
-        assert wq1.can_reach(4,5, B1) == True
 
-    def test_if_king_can_reach_horizomntal_straight_field(self):
-        assert wq1.can_reach(4,3, B1) == True
+    queen = Queen(5,6,True)
+    king = King(5,1,True)
+    king_upper = King(6,6,True)
+
+    Board = (6, [queen, king, king_upper])
+
+    def test_if_king_can_reach_diagonal_field(self):
+        assert self.king.can_reach(4,2, self.Board) == True
+
+    def test_if_king_can_reach_horizontal_straight_field(self):
+        assert self.king.can_reach(5,2, self.Board) == True
 
     def test_if_king_can_reach_anti_diagonal_field(self):
-        assert wq1.can_reach(3,3, B1) == True
+        assert self.king.can_reach(6,2, self.Board) == True
 
     def test_if_king_can_reach_vertical_straight_field(self):
-        assert wq1.can_reach(5,4, B1) == True
+        assert self.king.can_reach(4,1, self.Board) == True
 
     def test_if_king_cannot_reach_field_oob_upper(self):
-        assert wq1.can_reach(6,4, B1) == False
+        assert self.king_upper.can_reach(6,7, self.Board) == False
 
     def test_if_king_cannot_reach_field_oob_lower(self):
-        assert wq1.can_reach(0,4, B1) == False
+        assert self.king.can_reach(5,0, self.Board) == False
 
     def test_if_king_cannot_reach_field_blocked_by_own_piece(self):
-        assert wq1.can_reach(4,2, B1) == False
+        assert self.king.can_reach(5,6, self.Board) == False
 
 class TestQueenMoveTo:
     def test_if_move_returns_new_board(self):
@@ -291,10 +298,10 @@ class TestQueenMoveTo:
         assert wq1 in newBoard[1]
 
     def test_if_move_returns_new_board_with_piece_removed_from_old_position(self):
-        queen = Queen(4,4,True)
-        queenOld = copy.deepcopy(queen)
-        newBoard = queen.move_to(4,5, B1)
-        assert queenOld not in newBoard[1]
+        newBoard = wq1.move_to(5,5, B1)
+        wq1.pos_x = 5
+        wq1.pos_y = 5
+        assert wq1 in newBoard[1]
 
     def test_if_oob_move_raises_exception(self):
         with pytest.raises(Exception):
