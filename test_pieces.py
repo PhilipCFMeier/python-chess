@@ -283,29 +283,30 @@ class TestKingCanReach:
         assert self.king.can_reach(5,6, self.Board) == False
 
 class TestQueenMoveTo:
-    def test_if_move_returns_new_board(self):
-        newBoard = wq1.move_to(4,5, B1)
-        assert newBoard != B1
 
-    def test_if_move_returns_new_board_with_piece_moved(self):
-        newBoard = wq1.move_to(4,5, B1)
-        assert wq1 not in newBoard[1]
+    def test_if_move_returns_new_board1(self):
+        newBoard = self.queen.move_to(4,5, self.Board)
+        expectedBoard = (5, [Queen(4,5,True), self.king])
+        assert compare_boards(newBoard, expectedBoard) == True
 
-    def test_if_move_returns_new_board_with_piece_moved_to_new_position(self):
-        newBoard = wq1.move_to(4,5, B1)
-        wq1.pos_x = 4
-        wq1.pos_y = 5
-        assert wq1 in newBoard[1]
+    def test_if_move_returns_new_board2(self):
+        newBoard = self.queen.move_to(5,1, self.Board)
+        expectedBoard = (5, [Queen(5,1,True), self.king])
+        assert compare_boards(newBoard, expectedBoard) == True
 
-    def test_if_move_returns_new_board_with_piece_removed_from_old_position(self):
-        newBoard = wq1.move_to(5,5, B1)
-        wq1.pos_x = 5
-        wq1.pos_y = 5
-        assert wq1 in newBoard[1]
+    def test_if_move_returns_new_board3(self):
+        newBoard = self.queen.move_to(1,5, self.Board)
+        expectedBoard = (5, [Queen(1,5,True), self.king])
+        assert compare_boards(newBoard, expectedBoard) == True
+
+    def test_if_move_returns_new_board4(self):
+        newBoard = self.queen.move_to(1,1, self.Board)
+        expectedBoard = (5, [Queen(1,1,True), self.king])
+        assert compare_boards(newBoard, expectedBoard) == True
 
     def test_if_oob_move_raises_exception(self):
         with pytest.raises(Exception):
-            wq1.move_to(6,4, B1)
+            self.queen.move_to(6,4, self.Board)
 
 class TestKingMoveTo:
     def test_if_move_returns_new_board(self):
