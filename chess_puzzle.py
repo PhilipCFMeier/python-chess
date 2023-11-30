@@ -529,7 +529,7 @@ def is_configuration_position_unique(B: Board) -> bool:
     '''
     for rhp in B[1]:
         for lhp in B[1]:
-            if rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y and rhp != lhp:
+            if rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y:
                 return False
     return True
 

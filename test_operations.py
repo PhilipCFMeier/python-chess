@@ -1,5 +1,6 @@
+import copy
 import pytest
-from chess_puzzle import is_configuration_position_unique, parse_and_convert_position, parse_into_plain_position
+from chess_puzzle import Queen, is_configuration_position_unique, parse_and_convert_position, parse_into_plain_position
 from test_reusable_data import B1
 
 class TestOperations:
@@ -39,11 +40,11 @@ class TestOperations:
         
     class TestIfPositionIsUnique:
         def test_if_true_is_configuration_position_unique(self):
-            assert is_configuration_position_unique(B1) == False
+            assert is_configuration_position_unique(B1) == True
 
         def test_if_false_if_configuration_position_is_not_unique(self):
             newBoard = copy.deepcopy(B1)
-            wqNew = Queen(4,4,True)
+            wqNew = Queen(3,1,True)
             newBoard[1].append(wqNew)
             assert is_configuration_position_unique(newBoard) == False
 
