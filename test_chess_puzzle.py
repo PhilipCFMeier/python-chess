@@ -182,21 +182,22 @@ def test_is_check4():
 def test_is_check5():
     assert False
 
-def test_is_checkmate1():
-    B2 = (5, [wk1, wq2, bq1, bk1])
-    assert is_checkmate(True, B2) == False
+class TestIsCheckmate:
+    def test_if_is_not_checkmate():
+        B2 = (5, [wk1, wq2, bq1, bk1])
+        assert is_checkmate(True, B2) == False
 
-def test_is_checkmate2():
-    assert False
+    def test_if_is_checkmate():
+        assert is_checkmate(False, B6) == True and is_checkmate(True, B6) == False
 
-def test_is_checkmate3():
-    assert False
+    def test_if_queen_can_block_check():
+        assert is_checkmate(False, B4) == False
 
-def test_is_checkmate4():
-    assert False
+    def test_if_king_can_escape_check():
+        assert False
 
-def test_is_checkmate5():
-    assert False
+    def test_if_king_can_escape_check_by_taking_piece():
+        assert False
 
 def test_read_board1():
     B = read_board("board_examp.txt")
