@@ -527,9 +527,10 @@ def is_configuration_position_unique(B: Board) -> bool:
     '''
     validates if the provided positions are unique
     '''
+    
     for rhp in B[1]:
         for lhp in B[1]:
-            if rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y:
+            if rhp.pos_x == lhp.pos_x and rhp.pos_y == lhp.pos_y and id(rhp) != id(lhp):
                 return False
     return True
 
