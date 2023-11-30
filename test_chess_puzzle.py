@@ -262,16 +262,17 @@ def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
 def test_conf2unicode2():
-    assert False
+    assert conf2unicode(B4).rstrip("\n") == "♚    \n     \n   ♛ \n♕    \n♕    "
 
 def test_conf2unicode3():
-    assert False
+    assert conf2unicode(B9).rstrip("\n") == "   ♚ \n   ♕ \n   ♕ \n     \n♔    "
 
 def test_conf2unicode4():
-    assert False
+    print(conf2unicode(B10))
+    assert conf2unicode(B10).rstrip("\n") == "♔       \n        \n        \n        \n        \n        \n     ♕  \n       ♚"
 
 def test_conf2unicode5():
-    assert False
+    assert conf2unicode(B6).rstrip("\n") == "♚    \n     \n     \n     \n♕♕   "
 
 def test_unicode_representation():
     assert wq1.unicode_representation() == "♕"
