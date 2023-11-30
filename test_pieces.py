@@ -314,21 +314,27 @@ class TestQueenMoveTo:
             self.queen.move_to(6,4, self.Board)
 
 class TestKingMoveTo:
-    def test_if_move_returns_new_board(self):
+
+    queen = Queen(5,5,True)
+    king = King(5,1,True)
+
+    Board = (5, [queen, king])
+
+    def test_if_move_returns_new_board1(self):
         newBoard = wq1.move_to(4,5, B1)
         assert newBoard != B1
 
-    def test_if_move_returns_new_board_with_piece_moved(self):
+    def test_if_move_returns_new_board2(self):
         newBoard = bk13b.move_to(4,5, B13)
         assert wq1 not in newBoard[1]
 
-    def test_if_move_returns_new_board_with_piece_moved_to_new_position(self):
+    def test_if_move_returns_new_board3(self):
         newBoard = bk13b.move_to(4,5, B13)
         bk13b.pos_x = 4
         bk13b.pos_y = 5
         assert bk13b in newBoard[1]
 
-    def test_if_move_returns_new_board_with_piece_removed_from_old_position(self):
+    def test_if_move_returns_new_board4(self):
         bk13bOld = copy.deepcopy(bk13b)
         newBoard = bk13b.move_to(5,2, B13)
         assert bk13bOld not in newBoard[1] 
