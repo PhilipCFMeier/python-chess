@@ -65,20 +65,21 @@ B1 = (5, [wq1, wk1, wq2, bq1, bk1])
   ♕  
 """
 
-def test_is_piece_at1():
-    assert is_piece_at(2,2, B1) == False
+class TestIsPieceAt:
+    def test_is_piece_at1(self):
+        assert is_piece_at(2,2, B1) == False
 
-def test_is_piece_at2():
-    is_piece_at(Config.maxBoardSize+1,2, B1) == False
+    def test_is_piece_at2(self):
+        is_piece_at(Config.maxBoardSize+1,2, B1) == False
 
-def test_is_piece_at3():
-    is_piece_at(0,0.1, B1) == False
+    def test_is_piece_at3(self):
+        is_piece_at(0,0.1, B1) == False
 
-def test_is_piece_at4():
-    is_piece_at(2,2, B1) == False
+    def test_is_piece_at4(self):
+        is_piece_at(2,2, B1) == False
 
-def test_is_piece_at5():
-    assert is_piece_at(4,4, B1) == True
+    def test_is_piece_at5(self):
+        assert is_piece_at(4,4, B1) == True
 
 def test_piece_at1():
     assert type(piece_at(4,4, B1)) == wq1.__class__
