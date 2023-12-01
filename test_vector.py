@@ -118,6 +118,21 @@ class TestVectorClass:
         vector2 = Vector(1,1)
         assert vector1 == vector2
 
+    def test_if_vector_equality_gives_expected_result3(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(1,1)
+        assert vector1 == vector2
+
+    def test_if_vector_equality_gives_expected_result4(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(1,1)
+        assert vector1 == vector2
+
+    def test_if_vector_equality_gives_expected_result5(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(1,1)
+        assert vector1 == vector2
+
     def test_if_vector_substraction_results_can_be_negative(self):
         vector1 = Vector(1,1)
         vector2 = Vector(2,2)
