@@ -434,8 +434,6 @@ def escape_check(B:Board) -> tuple[Piece, int, int]:
 
     king = checked_king(B)
     allowedMoves = king.all_allowed_moves(B)
-    if len(allowedMoves) == 0:
-        return None
 
     #can king get to safety?
     for move in allowedMoves:

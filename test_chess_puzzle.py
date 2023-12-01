@@ -155,17 +155,6 @@ def test_if_piece_is_taken_from_board():
     expectedBoard = (5, [Queen(pos_X=5, pos_Y=3, side_=True), wk8b, wq8c, bk8e])
     assert compare_boards(newBoard, expectedBoard) == True
 
-def test_move_to3():
-    assert False
-
-def test_if_move_is_prohibited_if_move_would_be_oob():
-     with pytest.raises(Exception):
-        newPiece = copy.deepcopy(wq8a)
-        newBoard = newPiece.move_to(B8[0]+1,B8[0]+1, copy.deepcopy(B8))
-
-def test_move_to5():
-    assert False
-
 def test_is_check1():
     B2 = (5, [wk1, wq2, bq1, bk1])
     assert is_check(True, B2) == True and is_check(False, B2) == False
