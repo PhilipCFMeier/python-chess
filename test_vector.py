@@ -133,7 +133,27 @@ class TestVectorClass:
         vector2 = Vector(1,1)
         assert vector1 == vector2
 
-    def test_if_vector_substraction_results_can_be_negative(self):
+    def test_if_vector_substraction_results_can_be_negative1(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(2,2)
+        assert vector1 - vector2 == Vector(-1,-1)
+
+    def test_if_vector_substraction_results_can_be_negative2(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(2,2)
+        assert vector1 - vector2 == Vector(-1,-1)
+
+    def test_if_vector_substraction_results_can_be_negative3(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(2,2)
+        assert vector1 - vector2 == Vector(-1,-1)
+
+    def test_if_vector_substraction_results_can_be_negative4(self):
+        vector1 = Vector(1,1)
+        vector2 = Vector(2,2)
+        assert vector1 - vector2 == Vector(-1,-1)
+
+    def test_if_vector_substraction_results_can_be_negative5(self):
         vector1 = Vector(1,1)
         vector2 = Vector(2,2)
         assert vector1 - vector2 == Vector(-1,-1)
