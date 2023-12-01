@@ -149,23 +149,23 @@ class TestReadBoard:
         B = read_board("board_examp.txt")
         assert B[0] == 5 and compare_boards(B1, B) == True
     
-def test_read_board2():
-    try:
-        B = read_board("board_examp_does_not_exist.txt")
-    except Exception:
-        assert True
+    def test_read_board2(self):
+        try:
+            B = read_board("board_examp_does_not_exist.txt")
+        except Exception:
+            assert True
 
-def test_read_board3():
-    try:
-        B = read_board("board_examp_3kings.txt")
-    except Exception:
-        assert True
+    def test_read_board3(self):
+        try:
+            B = read_board("board_examp_3kings.txt")
+        except Exception:
+            assert True
 
-def test_read_board4():
-    try:
-        B = read_board("board_examp_firstline_is_letter.txt")
-    except Exception:
-        assert True
+    def test_read_board4(self):
+        try:
+            B = read_board("board_examp_firstline_is_letter.txt")
+        except Exception:
+            assert True
 
 def test_read_board5():
     try:
