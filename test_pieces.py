@@ -204,6 +204,12 @@ class TestKingCanMoveTo:
         newBoard = newKing.move_to(4,5, copy.deepcopy(B8))
         
         assert newKing.can_move_to(5,5, newBoard) == False
+    
+    def test_can_move_to4():
+        assert bk1c.can_move_to(1,4, B6) == False
+
+    def test_can_move_to5():
+        assert bk1c.can_move_to(2,4, B6) == False
 
 class TestQueenCanMoveTo:
     def test_if_move_to_position_occupied_by_own_piece_returns_false(self):

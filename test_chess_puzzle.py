@@ -119,11 +119,7 @@ def test_can_move_to2():
 def test_can_move_to3():
     assert wq1.can_move_to(4,4, B1) == False
 
-def test_can_move_to4():
-    assert bk1c.can_move_to(1,4, B6) == False
 
-def test_can_move_to5():
-    assert bk1c.can_move_to(2,4, B6) == False
 
 def test_is_check1():
     B2 = (5, [wk1, wq2, bq1, bk1])
