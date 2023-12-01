@@ -144,24 +144,11 @@ class TestIsCheckmate:
     def test_if_king_can_escape_check_by_taking_piece(self):
         assert is_checkmate(False, B12) == False and is_checkmate(True, B12) == False
 
-def test_read_board1():
-    B = read_board("board_examp.txt")
-    assert B[0] == 5
+class TestReadBoard:
+    def test_read_board1(self):
+        B = read_board("board_examp.txt")
+        assert B[0] == 5 and compare_boards(B1, B) == True
     
-    for piece in B[1]:  #we check if every piece in B is also present in B1; if not, the test will fail
-        found = False
-        for piece1 in B1[1]:
-            if piece.pos_x == piece1.pos_x and piece.pos_y == piece1.pos_y and piece.side == piece1.side and type(piece) == type(piece1):
-                found = True
-        assert found
-
-    for piece1 in B1[1]: #we check if every piece in B1 is also present in B; if not, the test will fail
-        found = False
-        for piece in B[1]:
-            if piece.pos_x == piece1.pos_x and piece.pos_y == piece1.pos_y and piece.side == piece1.side and type(piece) == type(piece1):
-                found = True
-        assert found
-
 def test_read_board2():
     try:
         B = read_board("board_examp_does_not_exist.txt")
