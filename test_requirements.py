@@ -60,6 +60,24 @@ class TestRequiredComponentsExist:
         except NameError:
             pytest.fail("Piece class does not exist")
 
+    def test_piecepos_x_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
+        assert getattr(Piece(1,1,True), 'pos_x', None) == True
+
+    def test_piecepos_y_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
+        assert getattr(Piece(1,1,True), 'pos_y', None) == True
+
+    def test_side_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
+        assert getattr(Piece(1,1,True), 'side', None) == True
+
     #test if all required functions exist
     def test_location2index_function_exists(self):
         try:
