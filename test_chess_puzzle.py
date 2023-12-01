@@ -303,21 +303,22 @@ class TestIsStalemate:
     def test_is_stalemate5():
         assert is_stalemate(False, B11) == True and is_stalemate(True, B11) == False
 
-def test_parse_player_move1():
-    assert parse_player_move("d4d5") == ((4,4),(4,5))
+class TestParsePlayerMove:
+    def test_parse_player_move1():
+        assert parse_player_move("d4d5") == ((4,4),(4,5))
 
-def test_parse_player_move2():
-    with pytest.raises(Exception):
-        parse_player_move("ddd5")
+    def test_parse_player_move2():
+        with pytest.raises(Exception):
+            parse_player_move("ddd5")
 
-def test_parse_player_move3():
-    with pytest.raises(Exception):
-        parse_player_move("a0b0")
+    def test_parse_player_move3():
+        with pytest.raises(Exception):
+            parse_player_move("a0b0")
 
-def test_parse_player_move4():
-    with pytest.raises(Exception):
-        parse_player_move("D4D5")
+    def test_parse_player_move4():
+        with pytest.raises(Exception):
+            parse_player_move("D4D5")
 
-def test_parse_player_move5():
-    with pytest.raises(Exception):
-        parse_player_move("44d4")
+    def test_parse_player_move5():
+        with pytest.raises(Exception):
+            parse_player_move("44d4")
