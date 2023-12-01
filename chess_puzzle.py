@@ -795,7 +795,7 @@ def main() -> None:
                 print(e)
                 print("\nThis is not a valid move #3.")
         
-        #determine black players move
+        #black players move
         if currentSide == False:
             move = find_black_move(B)
             print("\nNext move of Black:",index2location(move[0].pos_x, move[0].pos_y) + index2location(move[1], move[2]))
