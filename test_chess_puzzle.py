@@ -222,26 +222,27 @@ class TestPlainRepresentation:
         assert bk1.plain_representation() == "K"
 
 class TestSaveBoard:
+
+    def teardown_method(self):
+        cleanup()
+
     def test_if_board_is_saved_and_path_exists(self):
         path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         assert path.is_file() == True
-        cleanup()
-
+        
     def test_if_saved_board_can_be_read(self):
         path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         board = read_board(save_board_test_filename)
         assert compare_boards(B1, board) == True
-        cleanup()
-
+       
     def test_if_saved_board_can_be_modified(self):
         path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         board = read_board(save_board_test_filename)
         board[1].append(Queen(1,1,True))
-        assert compare_boards(B1, board) == False
-        cleanup()
+        assert compare_boards(B1, board) == False  
 
     def test_if_corrupted_board_throws_exception(self):
         try:
@@ -250,7 +251,6 @@ class TestSaveBoard:
             boardCorrupted[1].append(["randombitsofnonsense"])
             save_board(save_board_test_filename, boardCorrupted)
         except Exception:
-            cleanup()
             assert True
             
     def test_if_exception_is_raised_on_invalid_filename(self):

@@ -5,7 +5,10 @@ delete_test_file = True
 
 def cleanup():
     if delete_test_file:
-        os.remove(save_board_test_filename)
+        try:
+            os.remove(save_board_test_filename)
+        except:
+            pass
 
 #Reference: this function uses code found in test_read_board1. Modifications were done by me. 
 def compare_boards(B: tuple, B1: tuple) -> bool:
