@@ -3,7 +3,6 @@ import pytest
 from test_helpers import *
 from chess_puzzle import *
 from test_reusable_data import *
-import os
 
 class TestRequiredComponentsExist:
     def test_queen_class_exists(self):
