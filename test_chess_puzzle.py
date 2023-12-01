@@ -10,22 +10,22 @@ from test_requirements import *
 from test_vector import *
 
 class TestLocation2Index:
-    def test_location2index1(self):
+    def test_location2index1_provides_expected_result(self):
         assert location2index("e2") == (5,2)
 
-    def test_location2index2(self):
+    def test_location2index2_raises_exception_if_location_is_invalid1(self):
         with pytest.raises(ValueError):
             location2index("pr2")
 
-    def test_location2index3(self):
+    def test_location2index3_raises_exception_if_location_is_invalid2(self):
         with pytest.raises(ValueError):
             location2index("Z90")
 
-    def test_location2index4(self):
+    def test_location2index4_raises_exception_if_location_is_uppercase(self):
         with pytest.raises(ValueError):
             location2index("A1")
 
-    def test_location2index5(self):
+    def test_location2index5_resturns_correct_type(self):
         a = location2index("a1")
         assert type(a) == tuple and type(a[0]) == int and type(a[1]) == int
 
