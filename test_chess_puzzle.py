@@ -220,17 +220,18 @@ class TestUnicodeRepresentation:
     def test_unicode_representation_black_queen(self):
         assert bq1.unicode_representation() == "♛"
 
-def test_plain_representation_white_queen():
-    assert wq1.plain_representation() == "Q"
+class TestPlainRepresentation:
+    def test_plain_representation_white_queen(self):
+        assert wq1.plain_representation() == "Q"
 
-def test_plain_representation_white_king():
-    assert wk1.plain_representation() == "K"
+    def test_plain_representation_white_king(self):
+        assert wk1.plain_representation() == "K"
 
-def test_plain_representation_black_queen():
-    assert bq1.plain_representation() == "Q"
+    def test_plain_representation_black_queen(self):
+        assert bq1.plain_representation() == "Q"
 
-def test_plain_representation_black_king():
-    assert bk1.plain_representation() == "K"
+    def test_plain_representation_black_king(self):
+        assert bk1.plain_representation() == "K"
 
 class TestSaveBoard:
     def test_if_board_is_saved_and_path_exists(self):
