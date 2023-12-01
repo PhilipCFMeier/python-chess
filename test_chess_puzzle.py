@@ -2,9 +2,14 @@ import pytest
 from test_helpers import *
 import types
 import os
-from  vector import *
+from vector import *
 from chess_puzzle import *
 from test_reusable_data import *
+from test_pieces import *
+from test_chess_engine import *
+from test_operations import *
+from test_requirements import *
+from test_vector import *
 
 class TestLocation2Index:
     def test_location2index1(self):
