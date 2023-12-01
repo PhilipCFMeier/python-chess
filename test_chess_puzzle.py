@@ -111,20 +111,20 @@ class TestQueenCanReach:
         assert wq1.can_reach(3,5, B1) == False
 
 class TestIsCheck:
-    def test_is_check1():
+    def test_is_check1(self):
         B2 = (5, [wk1, wq2, bq1, bk1])
         assert is_check(True, B2) == True and is_check(False, B2) == False
 
-    def test_is_check2():
+    def test_is_check2(self):
         assert is_check(False, B13) == True and is_check(True, B13) == False
 
-    def test_is_check3():
+    def test_is_check3(self):
         assert is_check(False, B12) == True and is_check(True, B12) == False
 
-    def test_is_check4():
+    def test_is_check4(self):
         assert is_check(False, B4) == True and is_check(True, B4) == False
 
-    def test_is_check5():
+    def test_is_check5(self):
         assert is_check(False, B11) == False and is_check(True, B11) == False
 
 class TestIsCheckmate:
