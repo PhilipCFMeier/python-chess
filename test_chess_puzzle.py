@@ -81,20 +81,21 @@ class TestIsPieceAt:
     def test_is_piece_at5(self):
         assert is_piece_at(4,4, B1) == True
 
-def test_piece_at1():
-    assert type(piece_at(4,4, B1)) == wq1.__class__
+class TestPieceAt:
+    def test_piece_at1(self):
+        assert type(piece_at(4,4, B1)) == wq1.__class__
 
-def test_piece_at2():
-    assert piece_at(9,9, B1) == None
+    def test_piece_at2(self):
+        assert piece_at(9,9, B1) == None
 
-def test_piece_at3():
-    piece_at(3,2, B1) == False
+    def test_piece_at3(self):
+        piece_at(3,2, B1) == False
 
-def test_piece_at4():
-    assert piece_at(5,3, B1) == bq1
+    def test_piece_at4(self):
+        assert piece_at(5,3, B1) == bq1
 
-def test_piece_at5():
-    assert piece_at(0,0, B1) == None
+    def test_piece_at5(self):
+        assert piece_at(0,0, B1) == None
 
 class TestQueenCanReach:  
     def test_is_true_if_move_is_allowed(self):
