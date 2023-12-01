@@ -191,21 +191,21 @@ class TestReadBoard:
         except Exception:
             assert True
 
-def test_conf2unicode1():
-    assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
+class TestConf2Unicode:
+    def test_conf2unicode1(self):
+        assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
-def test_conf2unicode2():
-    assert conf2unicode(B4).rstrip("\n") == "♚    \n     \n   ♛ \n♕    \n♕    "
+    def test_conf2unicode2(self):
+        assert conf2unicode(B4).rstrip("\n") == "♚    \n     \n   ♛ \n♕    \n♕    "
 
-def test_conf2unicode3():
-    assert conf2unicode(B9).rstrip("\n") == "   ♚ \n   ♕ \n   ♕ \n     \n♔    "
+    def test_conf2unicode3(self):
+        assert conf2unicode(B9).rstrip("\n") == "   ♚ \n   ♕ \n   ♕ \n     \n♔    "
 
-def test_conf2unicode4():
-    print(conf2unicode(B10))
-    assert conf2unicode(B10).rstrip("\n") == "♔       \n        \n        \n        \n        \n        \n     ♕  \n       ♚"
+    def test_conf2unicode4(self):
+        assert conf2unicode(B10).rstrip("\n") == "♔       \n        \n        \n        \n        \n        \n     ♕  \n       ♚"
 
-def test_conf2unicode5():
-    assert conf2unicode(B6).rstrip("\n") == "♚    \n     \n     \n     \n♕♕   "
+    def test_conf2unicode5(self):
+        assert conf2unicode(B6).rstrip("\n") == "♚    \n     \n     \n     \n♕♕   "
 
 def test_unicode_representation_white_queen():
     assert wq1.unicode_representation() == "♕"  
