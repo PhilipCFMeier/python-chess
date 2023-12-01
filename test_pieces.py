@@ -236,6 +236,15 @@ class TestQueenCanMoveTo:
         
         assert newQueen.can_move_to(5,5, newBoard) == False
 
+    def test_can_move_to1():
+        assert wq1.can_move_to(5,4, B1) == False
+
+    def test_can_move_to2():
+        assert wq1.can_move_to(1,3, B1) == False
+
+    def test_can_move_to3():
+        assert wq1.can_move_to(4,4, B1) == False
+
 class TestQueenCanReach:
     def test_if_queen_can_reach_diagonal_field(self):
         assert wq1.can_reach(4,5, B1) == True

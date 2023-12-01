@@ -110,17 +110,6 @@ class TestQueenCanReach:
     def test_is_false_if_friendly_piece_is_at_destination(self):
         assert wq1.can_reach(3,5, B1) == False
 
-def test_can_move_to1():
-    assert wq1.can_move_to(5,4, B1) == False
-
-def test_can_move_to2():
-    assert wq1.can_move_to(1,3, B1) == False
-
-def test_can_move_to3():
-    assert wq1.can_move_to(4,4, B1) == False
-
-
-
 def test_is_check1():
     B2 = (5, [wk1, wq2, bq1, bk1])
     assert is_check(True, B2) == True and is_check(False, B2) == False
