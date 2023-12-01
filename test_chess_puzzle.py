@@ -26,24 +26,25 @@ class TestLocation2Index:
         a = location2index("a1")
         assert type(a) == tuple and type(a[0]) == int and type(a[1]) == int
 
-def test_index2location1():
-    assert index2location(5,2) == "e2"
+class TestIndex2Location:
+    def test_index2location1(self):
+        assert index2location(5,2) == "e2"
 
-def test_index2location2():
-    with pytest.raises(ValueError):
-        index2location(1235,125)
+    def test_index2location2(self):
+        with pytest.raises(ValueError):
+            index2location(1235,125)
 
-def test_index2location3():
-    a = index2location(1,1)
-    assert type(a) == str
+    def test_index2location3(self):
+        a = index2location(1,1)
+        assert type(a) == str
 
-def test_index2location4():
-    with pytest.raises(TypeError):
-        assert index2location(5.1,2)
+    def test_index2location4(self):
+        with pytest.raises(TypeError):
+            assert index2location(5.1,2)
 
-def test_index2location5():
-    with pytest.raises(ValueError):
-        index2location(0,0)
+    def test_index2location5(self):
+        with pytest.raises(ValueError):
+            index2location(0,0)
 
 
 wq1 = Queen(4,4,True)
