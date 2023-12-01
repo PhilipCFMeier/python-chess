@@ -185,11 +185,11 @@ class TestReadBoard:
         except Exception:
             assert True
 
-def test_read_board8(self):
-    try:
-        B = read_board("board_examp_doublepositions.txt")
-    except Exception:
-        assert True
+    def test_read_board8(self):
+        try:
+            B = read_board("board_examp_doublepositions.txt")
+        except Exception:
+            assert True
 
 def test_conf2unicode1():
     assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
