@@ -286,6 +286,12 @@ class TestSaveBoard:
         if not exceptionRaised:
             pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
+    def test_if_huge_board_is_saved(self):
+        path = Path(save_board_test_filename)
+        save_board(path, B14)
+        board = read_board(save_board_test_filename)
+        assert compare_boards(B14, board) == True
+
 class TestIsStalemate:
     def test_is_stalemate1(self):
         assert is_stalemate(False, B9) == True
