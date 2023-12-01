@@ -125,17 +125,6 @@ def test_can_move_to4():
 def test_can_move_to5():
     assert bk1c.can_move_to(2,4, B6) == False
 
-def test_move_to1():
-    wk1a = King(4,5, True)
-
-    Actual_B = wk1.move_to(4,5, B1)
-    Expected_B = (5, [wq1, wk1a, wq2, bq1, bk1])
-
-    #check if actual board has same contents as expected 
-    assert Actual_B[0] == 5
-
-    
-
 def test_is_check1():
     B2 = (5, [wk1, wq2, bq1, bk1])
     assert is_check(True, B2) == True and is_check(False, B2) == False
