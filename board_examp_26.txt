@@ -1,0 +1,3 @@
+26
+Ka1, Qb1, Qc1, Qd1, Qe1, Qf1, Qg1, Qh1, Qi1, Qj1, Qk1, Ql1, Qm1, Qn1, Qo1, Qp1, Qq1, Qr1, Qs1, Qt1,  Qu1,  Qv1,  Qw1,  Qx1,  Qy1,  Qz1 
+Ka26, Qb26, Qc26, Qd26, Qe26, Qf26, Qg26, Qh26, Qi26, Qj26, Qk26, Ql26, Qm26, Qn26, Qo26, Qp26, Qq26, Qr26, Qs26, Qt26,  Qu26,  Qv26,  Qw26,  Qx26,  Qy26,  Qz26 

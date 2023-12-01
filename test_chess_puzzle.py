@@ -13,6 +13,9 @@ class TestLocation2Index:
     def test_location2index1_provides_expected_result(self):
         assert location2index("e2") == (5,2)
 
+    def test_location2index1_provides_expected_result_with_large_numbers(self):
+        assert location2index("e26") == (5,26)
+
     def test_location2index2_raises_exception_if_location_is_invalid1(self):
         with pytest.raises(ValueError):
             location2index("pr2")
@@ -136,6 +139,8 @@ class TestReadBoard:
     def test_if_read_board_returns_expected_result(self):
         B = read_board("board_examp.txt")
         assert B[0] == 5 and compare_boards(B1, B) == True
+
+    
     
     def test_if_read_board_raises_exception_if_file_does_not_exist(self):
         try:

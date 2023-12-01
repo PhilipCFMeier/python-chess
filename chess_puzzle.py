@@ -21,7 +21,7 @@ def location2index(loc: str) -> tuple[int, int]:
     if ord(loc[0]) - 96 > Config.maxBoardSize or int(loc[1:]) > Config.maxBoardSize or int(loc[1:]) < 1:
         raise ValueError("Invalid location.")
     
-    return (ord(loc[0]) - 96, int(loc[1]))
+    return (ord(loc[0]) - 96, int(loc[1:]))
     
 def index2location(x: int, y: int) -> str:
     '''converts pair of coordinates to corresponding chess location'''
