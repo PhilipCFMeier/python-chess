@@ -244,27 +244,27 @@ def test_plain_representation_black_queen():
 def test_plain_representation_black_king():
     assert bk1.plain_representation() == "K"
 
-#test save_board
-def test_save_board1():
-    path = Path(save_board_test_filename)
-    save_board(save_board_test_filename, B1)
-    assert path.is_file() == True
-    cleanup()
+class TestSaveBoard:
+    def test_save_board1():
+        path = Path(save_board_test_filename)
+        save_board(save_board_test_filename, B1)
+        assert path.is_file() == True
+        cleanup()
 
-def test_save_board2():
-    path = Path(save_board_test_filename)
-    save_board(save_board_test_filename, B1)
-    board = read_board(save_board_test_filename)
-    assert compare_boards(B1, board) == True
-    cleanup()
+    def test_save_board2():
+        path = Path(save_board_test_filename)
+        save_board(save_board_test_filename, B1)
+        board = read_board(save_board_test_filename)
+        assert compare_boards(B1, board) == True
+        cleanup()
 
-def test_save_board3():
-    path = Path(save_board_test_filename)
-    save_board(save_board_test_filename, B1)
-    board = read_board(save_board_test_filename)
-    board[1].append(Queen(1,1,True))
-    assert compare_boards(B1, board) == False
-    cleanup()
+    def test_save_board3():
+        path = Path(save_board_test_filename)
+        save_board(save_board_test_filename, B1)
+        board = read_board(save_board_test_filename)
+        board[1].append(Queen(1,1,True))
+        assert compare_boards(B1, board) == False
+        cleanup()
 
 def test_save_board4():
     path = Path(save_board_test_filename)
