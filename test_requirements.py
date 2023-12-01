@@ -1,9 +1,9 @@
+from unittest import mock
 import pytest
-import types
 from test_helpers import *
-import os
 from chess_puzzle import *
 from test_reusable_data import *
+import os
 
 class TestRequiredComponentsExist:
     def test_queen_class_exists(self):
@@ -11,6 +11,15 @@ class TestRequiredComponentsExist:
             queen = Queen(1,1,True)
         except NameError:
             pytest.fail("Queen class does not exist")
+
+    def test_queen_can_reach_function_exists(self):
+        assert callable(getattr(Queen(1,1,True), 'can_reach', None)) == True
+
+    def test_queen_can_move_to_function_exists(self):
+        assert callable(getattr(Queen(1,1,True), 'can_move_to', None)) == True
+
+    def test_queen_move_to_function_exists(self):
+        assert callable(getattr(Queen(1,1,True), 'move_to', None)) == True
 
     def test_king_class_exists(self):
         try:
