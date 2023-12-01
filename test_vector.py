@@ -99,14 +99,14 @@ class TestVectorClass:
         assert vector1 - vector2 == Vector(-2,-3)
 
     def test_if_vector_substraction_gives_excpected_result4(self):
-        vector1 = Vector(2,2)
+        vector1 = Vector(15,14)
         vector2 = Vector(1,1)
-        assert vector1 - vector2 == Vector(1,1)
+        assert vector1 - vector2 == Vector(14,13)
 
     def test_if_vector_substraction_gives_excpected_result5(self):
-        vector1 = Vector(2,2)
-        vector2 = Vector(1,1)
-        assert vector1 - vector2 == Vector(1,1)
+        vector1 = Vector(0,0)
+        vector2 = Vector(0,0)
+        assert vector1 - vector2 == Vector(0,0)
 
     def test_if_vector_equality_gives_expected_result1(self):
         vector1 = Vector(1,1)
@@ -115,21 +115,21 @@ class TestVectorClass:
 
     def test_if_vector_equality_gives_expected_result2(self):
         vector1 = Vector(1,1)
-        vector2 = Vector(1,1)
-        assert vector1 == vector2
+        vector2 = Vector(2,1)
+        assert vector1 != vector2
 
     def test_if_vector_equality_gives_expected_result3(self):
         vector1 = Vector(1,1)
-        vector2 = Vector(1,1)
-        assert vector1 == vector2
+        vector2 = Vector(-1,-1)
+        assert vector1 != vector2
 
     def test_if_vector_equality_gives_expected_result4(self):
-        vector1 = Vector(1,1)
-        vector2 = Vector(1,1)
-        assert vector1 == vector2
+        vector1 = Vector(0,1)
+        vector2 = Vector(1,0)
+        assert vector1 != vector2
 
     def test_if_vector_equality_gives_expected_result5(self):
-        vector1 = Vector(1,1)
+        vector1 = Vector(1.0,1)
         vector2 = Vector(1,1)
         assert vector1 == vector2
 
