@@ -287,20 +287,21 @@ class TestSaveBoard:
         if not exceptionRaised:
             pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
-def test_is_stalemate1():
-    assert is_stalemate(False, B9) == True
+class TestIsStalemate:
+    def test_is_stalemate1():
+        assert is_stalemate(False, B9) == True
 
-def test_is_stalemate2():
-    assert is_stalemate(True, B9) == False
+    def test_is_stalemate2():
+        assert is_stalemate(True, B9) == False
 
-def test_is_stalemate3():
-    assert is_stalemate(True, B1) == False and is_stalemate(False, B1) == False
+    def test_is_stalemate3():
+        assert is_stalemate(True, B1) == False and is_stalemate(False, B1) == False
 
-def test_is_stalemate4():
-    assert is_stalemate(False, B10) == True and is_stalemate(True, B10) == False
+    def test_is_stalemate4():
+        assert is_stalemate(False, B10) == True and is_stalemate(True, B10) == False
 
-def test_is_stalemate5():
-    assert is_stalemate(False, B11) == True and is_stalemate(True, B11) == False
+    def test_is_stalemate5():
+        assert is_stalemate(False, B11) == True and is_stalemate(True, B11) == False
 
 def test_parse_player_move1():
     assert parse_player_move("d4d5") == ((4,4),(4,5))
