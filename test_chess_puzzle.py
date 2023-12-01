@@ -266,25 +266,25 @@ class TestSaveBoard:
         assert compare_boards(B1, board) == False
         cleanup()
 
-def test_save_board4():
-    path = Path(save_board_test_filename)
-    save_board(save_board_test_filename, B1)
-    board = read_board(save_board_test_filename)
-    board2 = copy.deepcopy(board)
-    board2[1].append(Queen(1,1,True))
-    assert compare_boards(B1, board2) == False
-    cleanup()
+    def test_save_board4():
+        path = Path(save_board_test_filename)
+        save_board(save_board_test_filename, B1)
+        board = read_board(save_board_test_filename)
+        board2 = copy.deepcopy(board)
+        board2[1].append(Queen(1,1,True))
+        assert compare_boards(B1, board2) == False
+        cleanup()
 
-def test_save_board5():
-    exceptionRaised = False
-    try:
-        save_board("/fakefolderthatdoesn'texistand noneofthisisposixcompatible/save_board_test_filename[]!!@", B1)
-    except OSError:
-        exceptionRaised = True
-        assert True
+    def test_save_board5():
+        exceptionRaised = False
+        try:
+            save_board("/fakefolderthatdoesn'texistand noneofthisisposixcompatible/save_board_test_filename[]!!@", B1)
+        except OSError:
+            exceptionRaised = True
+            assert True
 
-    if not exceptionRaised:
-        pytest.fail("save_board should have raised an OSError exception due to invalid filename")
+        if not exceptionRaised:
+            pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
 def test_is_stalemate1():
     assert is_stalemate(False, B9) == True
