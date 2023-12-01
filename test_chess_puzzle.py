@@ -1,7 +1,5 @@
 import pytest
 from test_helpers import *
-import types
-import os
 from vector import *
 from chess_puzzle import *
 from test_reusable_data import *
