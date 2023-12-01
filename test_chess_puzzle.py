@@ -154,47 +154,47 @@ class TestIsCheckmate:
         assert is_checkmate(False, B12) == False and is_checkmate(True, B12) == False
 
 class TestReadBoard:
-    def test_read_board1(self):
+    def test_if_read_board_returns_expected_result(self):
         B = read_board("board_examp.txt")
         assert B[0] == 5 and compare_boards(B1, B) == True
     
-    def test_read_board2(self):
+    def test_if_read_board_raises_exception_if_file_does_not_exist(self):
         try:
             B = read_board("board_examp_does_not_exist.txt")
         except Exception:
             assert True
 
-    def test_read_board3(self):
+    def test_if_read_board_raises_exception_if_file_contains_more_than_two_kings(self):
         try:
             B = read_board("board_examp_3kings.txt")
         except Exception:
             assert True
 
-    def test_read_board4(self):
+    def test_if_read_board_raises_exception_if_first_line_contains_letter(self):
         try:
             B = read_board("board_examp_firstline_is_letter.txt")
         except Exception:
             assert True
 
-    def test_read_board5(self):
+    def test_if_read_board_raises_exception_if_file_has_more_than_three_lines(self):
         try:
             B = read_board("board_examp_4lines.txt")
         except Exception:
             assert True
 
-    def test_read_board6(self):
+    def test_if_read_board_raises_exception_if_board_size_greater_26(self):
         try:
             B = read_board("board_examp_firstline_number_greater_26.txt")
         except Exception:
             assert True
 
-    def test_read_board7(self):
+    def test_if_read_board_raises_exception_if_pieces_are_corrupted(self):
         try:
             B = read_board("board_examp_wrong_item_type.txt")
         except Exception:
             assert True
 
-    def test_read_board8(self):
+    def test_if_read_board_raises_exception_if_positions_occupied_twice(self):
         try:
             B = read_board("board_examp_doublepositions.txt")
         except Exception:
