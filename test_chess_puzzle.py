@@ -140,7 +140,24 @@ class TestReadBoard:
         B = read_board("board_examp.txt")
         assert B[0] == 5 and compare_boards(B1, B) == True
 
-    
+    def test_if_read_board_with_26_fields_1_king_and_25_queens_returns_expected_result(self):
+        B = read_board("board_examp_26.txt")
+        valid = True
+
+        if len(B[1]) != 52 or B[0] != 26:
+            valid = False
+
+        for piece in [x for x in B[1] if x.side == True]:
+            for i in range(1, 26):
+                if is_piece_at(i, 1, B) == False:
+                    valid = False
+        
+        for piece in [x for x in B[1] if x.side == False]:
+            for i in range(1, 26):
+                if is_piece_at(i, 26, B) == False:
+                    valid = False
+
+        assert valid
     
     def test_if_read_board_raises_exception_if_file_does_not_exist(self):
         try:
