@@ -30,22 +30,22 @@ class TestLocation2Index:
         assert type(a) == tuple and type(a[0]) == int and type(a[1]) == int
 
 class TestIndex2Location:
-    def test_index2location1(self):
+    def test_index2location_provides_expected_result(self):
         assert index2location(5,2) == "e2"
 
-    def test_index2location2(self):
+    def test_index2location_raises_exception_if_location_oob(self):
         with pytest.raises(ValueError):
             index2location(1235,125)
 
-    def test_index2location3(self):
+    def test_index2location_returns_string(self):
         a = index2location(1,1)
         assert type(a) == str
 
-    def test_index2location4(self):
+    def test_index2location_raises_exception_if_argument_not_int(self):
         with pytest.raises(TypeError):
             assert index2location(5.1,2)
 
-    def test_index2location5(self):
+    def test_index2location_raises_exception_if_location_zero(self):
         with pytest.raises(ValueError):
             index2location(0,0)
 
