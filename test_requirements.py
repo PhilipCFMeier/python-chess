@@ -13,12 +13,21 @@ class TestRequiredComponentsExist:
             pytest.fail("Queen class does not exist")
 
     def test_queen_can_reach_function_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
         assert callable(getattr(Queen(1,1,True), 'can_reach', None)) == True
 
     def test_queen_can_move_to_function_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
         assert callable(getattr(Queen(1,1,True), 'can_move_to', None)) == True
 
     def test_queen_move_to_function_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
         assert callable(getattr(Queen(1,1,True), 'move_to', None)) == True
 
     def test_king_class_exists(self):
@@ -28,12 +37,21 @@ class TestRequiredComponentsExist:
             pytest.fail("King class does not exist")
 
     def test_king_can_reach_function_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
         assert callable(getattr(King(1,1,True), 'can_reach', None)) == True
 
     def test_king_can_move_to_function_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
         assert callable(getattr(King(1,1,True), 'can_move_to', None)) == True
 
     def test_king_move_to_function_exists(self):
+        '''
+        Refernce: https://bobbyhadz.com/blog/python-check-if-object-has-method
+        '''
         assert callable(getattr(King(1,1,True), 'move_to', None)) == True
 
     def test_piece_class_exists(self):
