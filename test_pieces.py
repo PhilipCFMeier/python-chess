@@ -13,10 +13,10 @@ class TestPieceClass:
         def test_king_can_only_move_one_field2(self):
             assert wk1.all_allowed_moves(B1) != {(5, 4), (2, 5), (2, 4), (4, 5)}
 
-        def test_test_queen_cannot_jump_over_other_piece(self):
+        def test_queen_cannot_jump_over_other_piece(self):
             assert (2,1) not in wq1c.all_allowed_moves(B6) 
 
-        def test_test_king_cannot_occupy_position_already_occupied_by_other_own_piece(self):
+        def test_king_cannot_occupy_position_already_occupied_by_other_own_piece(self):
             assert (4,4) not in wk8b.all_allowed_moves(B8) 
 
         def test_only_one_pseudo_legal_move_left(self):
