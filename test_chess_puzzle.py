@@ -110,21 +110,22 @@ class TestQueenCanReach:
     def test_is_false_if_friendly_piece_is_at_destination(self):
         assert wq1.can_reach(3,5, B1) == False
 
-def test_is_check1():
-    B2 = (5, [wk1, wq2, bq1, bk1])
-    assert is_check(True, B2) == True and is_check(False, B2) == False
+class TestIsCheck:
+    def test_is_check1():
+        B2 = (5, [wk1, wq2, bq1, bk1])
+        assert is_check(True, B2) == True and is_check(False, B2) == False
 
-def test_is_check2():
-    assert is_check(False, B13) == True and is_check(True, B13) == False
+    def test_is_check2():
+        assert is_check(False, B13) == True and is_check(True, B13) == False
 
-def test_is_check3():
-    assert is_check(False, B12) == True and is_check(True, B12) == False
+    def test_is_check3():
+        assert is_check(False, B12) == True and is_check(True, B12) == False
 
-def test_is_check4():
-    assert is_check(False, B4) == True and is_check(True, B4) == False
+    def test_is_check4():
+        assert is_check(False, B4) == True and is_check(True, B4) == False
 
-def test_is_check5():
-    assert is_check(False, B11) == False and is_check(True, B11) == False
+    def test_is_check5():
+        assert is_check(False, B11) == False and is_check(True, B11) == False
 
 class TestIsCheckmate:
     def test_if_is_not_checkmate(self):
