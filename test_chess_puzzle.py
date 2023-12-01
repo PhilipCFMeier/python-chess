@@ -288,37 +288,37 @@ class TestSaveBoard:
             pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
 class TestIsStalemate:
-    def test_is_stalemate1():
+    def test_is_stalemate1(self):
         assert is_stalemate(False, B9) == True
 
-    def test_is_stalemate2():
+    def test_is_stalemate2(self):
         assert is_stalemate(True, B9) == False
 
-    def test_is_stalemate3():
+    def test_is_stalemate3(self):
         assert is_stalemate(True, B1) == False and is_stalemate(False, B1) == False
 
-    def test_is_stalemate4():
+    def test_is_stalemate4(self):
         assert is_stalemate(False, B10) == True and is_stalemate(True, B10) == False
 
-    def test_is_stalemate5():
+    def test_is_stalemate5(self):
         assert is_stalemate(False, B11) == True and is_stalemate(True, B11) == False
 
 class TestParsePlayerMove:
-    def test_parse_player_move1():
+    def test_parse_player_move1(self):
         assert parse_player_move("d4d5") == ((4,4),(4,5))
 
-    def test_parse_player_move2():
+    def test_parse_player_move2(self):
         with pytest.raises(Exception):
             parse_player_move("ddd5")
 
-    def test_parse_player_move3():
+    def test_parse_player_move3(self):
         with pytest.raises(Exception):
             parse_player_move("a0b0")
 
-    def test_parse_player_move4():
+    def test_parse_player_move4(self):
         with pytest.raises(Exception):
             parse_player_move("D4D5")
 
-    def test_parse_player_move5():
+    def test_parse_player_move5(self):
         with pytest.raises(Exception):
             parse_player_move("44d4")
