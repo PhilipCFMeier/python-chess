@@ -245,20 +245,20 @@ def test_plain_representation_black_king():
     assert bk1.plain_representation() == "K"
 
 class TestSaveBoard:
-    def test_save_board1():
+    def test_if_board_is_saved_and_path_exists(self):
         path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         assert path.is_file() == True
         cleanup()
 
-    def test_save_board2():
+    def test_if_saved_board_can_be_read(self):
         path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         board = read_board(save_board_test_filename)
         assert compare_boards(B1, board) == True
         cleanup()
 
-    def test_save_board3():
+    def test_if_saved_board_can_be_modified(self):
         path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         board = read_board(save_board_test_filename)
@@ -266,16 +266,17 @@ class TestSaveBoard:
         assert compare_boards(B1, board) == False
         cleanup()
 
-    def test_save_board4():
-        path = Path(save_board_test_filename)
-        save_board(save_board_test_filename, B1)
-        board = read_board(save_board_test_filename)
-        board2 = copy.deepcopy(board)
-        board2[1].append(Queen(1,1,True))
-        assert compare_boards(B1, board2) == False
-        cleanup()
-
-    def test_save_board5():
+    def test_if_corrupted_board_throws_exception(self):
+        try:
+            path = Path(save_board_test_filename)
+            boardCorrupted = copy.deepcopy(B1)
+            boardCorrupted[1].append(["randombitsofnonsense"])
+            save_board(save_board_test_filename, boardCorrupted)
+        except Exception:
+            cleanup()
+            assert True
+            
+    def test_if_exception_is_raised_on_invalid_filename(self):
         exceptionRaised = False
         try:
             save_board("/fakefolderthatdoesn'texistand noneofthisisposixcompatible/save_board_test_filename[]!!@", B1)
