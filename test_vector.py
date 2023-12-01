@@ -69,34 +69,34 @@ class TestVectorClass:
         assert vector1 + vector2 == Vector(4,5)
 
     def test_if_vector_addition_gives_expected_result3(self):
-        vector1 = Vector(3,1)
-        vector2 = Vector(1,4)
-        assert vector1 + vector2 == Vector(4,5)
+        vector1 = Vector(9,2)
+        vector2 = Vector(5,7)
+        assert vector1 + vector2 == Vector(14,9)
 
     def test_if_vector_addition_gives_expected_result4(self):
-        vector1 = Vector(3,1)
-        vector2 = Vector(1,4)
-        assert vector1 + vector2 == Vector(4,5)
+        vector1 = Vector(11,11)
+        vector2 = Vector(10,6)
+        assert vector1 + vector2 == Vector(21,17)
 
     def test_if_vector_addition_gives_expected_result5(self):
-        vector1 = Vector(3,1)
-        vector2 = Vector(1,4)
-        assert vector1 + vector2 == Vector(4,5)
+        vector1 = Vector(7,8)
+        vector2 = Vector(7,8)
+        assert vector1 + vector2 == Vector(14,16)
 
     def test_if_vector_substraction_gives_excpected_result1(self):
-        vector1 = Vector(2,2)
-        vector2 = Vector(1,1)
-        assert vector1 - vector2 == Vector(1,1)
+        vector1 = Vector(31,2)
+        vector2 = Vector(2,1)
+        assert vector1 - vector2 == Vector(29,1)
 
     def test_if_vector_substraction_gives_excpected_result2(self):
-        vector1 = Vector(2,2)
-        vector2 = Vector(1,1)
-        assert vector1 - vector2 == Vector(1,1)
+        vector1 = Vector(4,7)
+        vector2 = Vector(2,3)
+        assert vector1 - vector2 == Vector(2,4)
 
     def test_if_vector_substraction_gives_excpected_result3(self):
-        vector1 = Vector(2,2)
-        vector2 = Vector(1,1)
-        assert vector1 - vector2 == Vector(1,1)
+        vector1 = Vector(2,5)
+        vector2 = Vector(4,8)
+        assert vector1 - vector2 == Vector(-2,-3)
 
     def test_if_vector_substraction_gives_excpected_result4(self):
         vector1 = Vector(2,2)
