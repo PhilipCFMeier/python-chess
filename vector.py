@@ -1,5 +1,3 @@
-import math
-
 class Vector:
     x : int
     y : int
