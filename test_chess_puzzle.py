@@ -6,24 +6,25 @@ from  vector import *
 from chess_puzzle import *
 from test_reusable_data import *
 
-def test_location2index1():
-    assert location2index("e2") == (5,2)
+class TestLocation2Index:
+    def test_location2index1(self):
+        assert location2index("e2") == (5,2)
 
-def test_location2index2():
-    with pytest.raises(ValueError):
-        location2index("pr2")
+    def test_location2index2(self):
+        with pytest.raises(ValueError):
+            location2index("pr2")
 
-def test_location2index3():
-    with pytest.raises(ValueError):
-        location2index("Z90")
+    def test_location2index3(self):
+        with pytest.raises(ValueError):
+            location2index("Z90")
 
-def test_location2index4():
-    with pytest.raises(ValueError):
-        location2index("A1")
+    def test_location2index4(self):
+        with pytest.raises(ValueError):
+            location2index("A1")
 
-def test_location2index5():
-    a = location2index("a1")
-    assert type(a) == tuple and type(a[0]) == int and type(a[1]) == int
+    def test_location2index5(self):
+        a = location2index("a1")
+        assert type(a) == tuple and type(a[0]) == int and type(a[1]) == int
 
 def test_index2location1():
     assert index2location(5,2) == "e2"
