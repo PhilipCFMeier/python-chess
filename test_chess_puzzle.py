@@ -207,17 +207,18 @@ class TestConf2Unicode:
     def test_conf2unicode5(self):
         assert conf2unicode(B6).rstrip("\n") == "♚    \n     \n     \n     \n♕♕   "
 
-def test_unicode_representation_white_queen():
-    assert wq1.unicode_representation() == "♕"  
+class TestUnicodeRepresentation:
+    def test_unicode_representation_white_queen(self):
+        assert wq1.unicode_representation() == "♕"  
     
-def test_unicode_representation_white_king():
-    assert wk1.unicode_representation() == "♔"
+    def test_unicode_representation_white_king(self):
+        assert wk1.unicode_representation() == "♔"
 
-def test_unicode_representation_black_king():
-    assert bk1.unicode_representation() == "♚"
+    def test_unicode_representation_black_king(self):
+        assert bk1.unicode_representation() == "♚"
 
-def test_unicode_representation_black_queen():
-    assert bq1.unicode_representation() == "♛"
+    def test_unicode_representation_black_queen(self):
+        assert bq1.unicode_representation() == "♛"
 
 def test_plain_representation_white_queen():
     assert wq1.plain_representation() == "Q"
