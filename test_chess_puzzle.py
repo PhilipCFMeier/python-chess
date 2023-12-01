@@ -167,25 +167,25 @@ class TestReadBoard:
         except Exception:
             assert True
 
-def test_read_board5():
-    try:
-        B = read_board("board_examp_4lines.txt")
-    except Exception:
-        assert True
+    def test_read_board5(self):
+        try:
+            B = read_board("board_examp_4lines.txt")
+        except Exception:
+            assert True
 
-def test_read_board6():
-    try:
-        B = read_board("board_examp_firstline_number_greater_26.txt")
-    except Exception:
-        assert True
+    def test_read_board6(self):
+        try:
+            B = read_board("board_examp_firstline_number_greater_26.txt")
+        except Exception:
+            assert True
 
-def test_read_board7():
-    try:
-        B = read_board("board_examp_wrong_item_type.txt")
-    except Exception:
-        assert True
+    def test_read_board7(self):
+        try:
+            B = read_board("board_examp_wrong_item_type.txt")
+        except Exception:
+            assert True
 
-def test_read_board8():
+def test_read_board8(self):
     try:
         B = read_board("board_examp_doublepositions.txt")
     except Exception:
