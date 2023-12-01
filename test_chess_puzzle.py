@@ -254,13 +254,11 @@ class TestSaveBoard:
         assert path.is_file() == True
         
     def test_if_saved_board_can_be_read(self):
-        path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         board = read_board(save_board_test_filename)
         assert compare_boards(B1, board) == True
        
     def test_if_saved_board_can_be_modified(self):
-        path = Path(save_board_test_filename)
         save_board(save_board_test_filename, B1)
         board = read_board(save_board_test_filename)
         board[1].append(Queen(1,1,True))
@@ -268,7 +266,6 @@ class TestSaveBoard:
 
     def test_if_corrupted_board_throws_exception(self):
         try:
-            path = Path(save_board_test_filename)
             boardCorrupted = copy.deepcopy(B1)
             boardCorrupted[1].append(["randombitsofnonsense"])
             save_board(save_board_test_filename, boardCorrupted)
@@ -287,8 +284,7 @@ class TestSaveBoard:
             pytest.fail("save_board should have raised an OSError exception due to invalid filename")
 
     def test_if_huge_board_is_saved(self):
-        path = Path(save_board_test_filename)
-        save_board(path, B14)
+        save_board(save_board_test_filename, B14)
         board = read_board(save_board_test_filename)
         assert compare_boards(B14, board) == True
 
