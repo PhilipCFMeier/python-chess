@@ -20,6 +20,10 @@ def makeUnitVector(first:Vector, second: Vector) -> Vector:
     '''
     returns the unit vector of the vector defined by the two points
     returns a zero vector if the distance between the two points is zero
+    
+    vector components are NOT rounded or type casted to int to allow for downstream
+    checking of move legality: in Chebyshev distance, the components of a vector 
+    must always be integers
     '''
     distance = vectorDistance(first, second)
     
