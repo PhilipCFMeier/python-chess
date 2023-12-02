@@ -229,6 +229,9 @@ class TestConf2Unicode:
     def test_conf2unicode5(self):
         assert conf2unicode(B6).rstrip("\n") == "♚    \n     \n     \n     \n♕♕   "
 
+    def test_if_function_produces_expected_result_with_very_large_board(self):
+        assert conf2unicode(B14).rstrip("\n") == "♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♕                        ♛\n♔                        ♚"
+        
 class TestUnicodeRepresentation:
     def test_unicode_representation_white_queen(self):
         assert wq1.unicode_representation() == "♕"  
