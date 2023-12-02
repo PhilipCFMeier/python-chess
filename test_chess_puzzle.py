@@ -44,9 +44,8 @@ class TestIndex2Location:
         a = index2location(1,1)
         assert type(a) == str
 
-    def test_index2location_raises_exception_if_argument_not_int(self):
-        with pytest.raises(TypeError):
-            assert index2location(5.1,2)
+    def test_index2location_works_with_floats(self):
+        assert index2location(5.1,2) == "e2"
 
     def test_index2location_raises_exception_if_location_zero(self):
         with pytest.raises(ValueError):

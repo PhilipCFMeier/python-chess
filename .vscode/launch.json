@@ -12,6 +12,15 @@
             "console": "integratedTerminal",
             "justMyCode": true,
             "args":["board_examp_valid.txt"]
+        },
+        {
+            "name": "Python: Current File with large board",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args":["board_examp_26.txt"]
         }
     ]
 }

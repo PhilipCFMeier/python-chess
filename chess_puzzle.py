@@ -28,8 +28,8 @@ def index2location(x: int, y: int) -> str:
 
     if x < 1 or x > Config.maxBoardSize or y < 1 or y > Config.maxBoardSize:
         raise ValueError("Invalid location. Values out of bounds.")
-
-    return chr(x + 96) + str(y)
+    
+    return chr(int(x) + 96) + str(y)
 
 class Piece:
     pos_x : int	
@@ -230,7 +230,9 @@ class Queen(Piece):
         #is the move, in principal, allowed (is it diagonal, anti-diagonal or straight?) ?
         if (unitVector.x != 1.0 and unitVector.x != -1.0 and unitVector.x != 0.0) or (unitVector.y != 1.0 and unitVector.y != -1.0 and unitVector.y != 0.0):
             return False
-        
+
+        unitVector = Vector(int(unitVector.x), int(unitVector.y))
+
         #is there a piece blocking the way?
         while currentPosition != proposedPosition:
             currentPosition += unitVector
