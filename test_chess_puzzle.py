@@ -348,3 +348,6 @@ class TestParsePlayerMove:
 
     def test_if_parser_can_handle_numbers_with_variable_digits2(self):
         assert parse_player_move("d26d1") == ((4,26),(4,1))
+
+    def test_if_parser_can_handle_maximum_values(self):
+        assert parse_player_move("z26z26") == ((26,26),(26,26))
