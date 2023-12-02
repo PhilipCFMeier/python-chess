@@ -38,7 +38,6 @@ class TestChessEngine:
         assert checked_by(True, B4) != bq1a
 
     def test_find_black_move1(self):
-        print(find_black_move(B1))
         assert find_black_move(B1) == [bq1, 4, 4]
 
     def test_find_black_move2(self):
