@@ -334,3 +334,17 @@ class TestParsePlayerMove:
     def test_parse_player_move4(self):
         with pytest.raises(Exception):
             parse_player_move("D4D5")
+
+    def test_if_parsers_raises_exception_when_there_is_no_second_alphanumeric_letter(self):
+        with pytest.raises(Exception):
+            parse_player_move("d444")
+
+    def test_if_parsers_raises_exception_when_there_is_no_first_alphanumeric_letter(self):
+        with pytest.raises(Exception):
+            parse_player_move("44d4")
+
+    def test_if_parser_can_handle_numbers_with_variable_digits1(self):
+        assert parse_player_move("d1d26") == ((4,1),(4,26))
+
+    def test_if_parser_can_handle_numbers_with_variable_digits2(self):
+        assert parse_player_move("d26d1") == ((4,26),(4,1))
