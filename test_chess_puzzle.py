@@ -218,7 +218,7 @@ class TestConf2Unicode:
         assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
 
     def test_conf2unicode2(self):
-        assert conf2unicode(B4).rstrip("\n") == "♚    \n     \n   ♛ \n♕    \n♕    "
+        assert conf2unicode(B4).rstrip("\n") == "♚    \n     \n   ♛ \n     \n♕♕   "
 
     def test_conf2unicode3(self):
         assert conf2unicode(B9).rstrip("\n") == "   ♚ \n   ♕ \n   ♕ \n     \n♔    "
