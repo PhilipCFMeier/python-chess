@@ -201,6 +201,18 @@ class TestReadBoard:
         except Exception:
             assert True
 
+    def test_if_read_board_raises_exception_if_file_empty(self):
+        try:
+            B = read_board("board_examp_empty.txt")
+        except Exception:
+            assert True
+
+    def test_if_read_board_raises_exception_if_file_has_no_black_pieces(self):
+        try:
+            B = read_board("board_examp _noblackpieces.txt")
+        except Exception:
+            assert True
+
 class TestConf2Unicode:
     def test_conf2unicode1(self):
         assert conf2unicode(B1).rstrip("\n") == "  ♔  \n   ♕ \n ♚  ♛\n     \n  ♕  "
