@@ -28,6 +28,18 @@ class TestVectorDistance:
         second = Vector(2,5)
         assert vectorDistance(first, second) == 3
 
+    def test_if_horizontal_move_over_maximum_fields_gives_expected_result(self):
+        first = Vector(1,1)
+        second = Vector(1,26)
+        assert vectorDistance(first, second) == 25
+
+    def test_if_vertical_move_over_maximum_fields_gives_expected_result(self):
+        first = Vector(1,1)
+        second = Vector(26,1)
+        assert vectorDistance(first, second) == 25
+
+    
+
 class TestUnitVectorFunction:
     def test_if_diagnoal_move_gives_expected_result(self):
         assert makeUnitVector(Vector(2,2), Vector(3,3)) == Vector(1,1)
