@@ -327,7 +327,6 @@ class King(Piece):
         newPiece.pos_x = pos_X
         newPiece.pos_y = pos_Y
         newBoard[1].append(newPiece)
-        
         if is_check(self.side, newBoard):
             return False
 
@@ -346,21 +345,19 @@ class King(Piece):
 def checked_by(side: bool, B: Board) -> Piece:
     '''
     returns the piece that checks the opponent's king on board B
-    side is the side that does not have the initiative
     '''
     if Config.debug:
         logging.debug("checked_by:" + "side:" + str(side) + ",B:" + str(B))
 
     kingList = [x for x in B[1] if isinstance(x, King) and x.side == side]
-   
+
     if len(kingList) == 0:
         return None
-
+    
     king = kingList[0]
     for piece in filter(lambda x: x.side != side , B[1]):
         if piece.can_reach(king.pos_x, king.pos_y, B):
             return piece
-    
     return None
     
 def checked_king(B: Board) -> King:
@@ -394,7 +391,7 @@ def is_checkmate(side: bool, B: Board) -> bool:
     '''
     if Config.debug:
             logging.debug("is_checkmate:" + "side:" + str(side) + ",B:" + str(B))
-
+    
     #1st check if there is a check
     if is_check(side, B) == False:
         return False
@@ -405,15 +402,15 @@ def is_checkmate(side: bool, B: Board) -> bool:
         for y in range(1, B[0]+1):
             if king.can_move_to(x, y, B):
                 return False
-    
+
     #3rd check if there is a move that can be made to block the check
     queens = list(filter(lambda x: isinstance(x, Queen) and x.side == side , B[1]))
     if len(queens) == 0:
         return True
-
+    
     checkingPiece = checked_by(side, B)
     checkedKing = checked_king(B)
-
+    
     checkingPiecePosition = Vector(checkingPiece.pos_x, checkingPiece.pos_y)
     kingsPosition = Vector(checkedKing.pos_x, checkedKing.pos_y)
     unitVector = makeUnitVector(checkingPiecePosition, kingsPosition)
@@ -464,6 +461,11 @@ def is_stalemate(side: bool, B: Board) -> bool:
     '''
     if Config.debug:
         logging.debug("is_stalemate:" + "side:" + str(side) + ",B:" + str(B))
+
+    #is there a check and can it be broken?
+    if is_check(side, B):
+        if escape_check(B) != None:
+            return False
 
     #can the king move to any legal position?
     try:
@@ -680,7 +682,10 @@ def conf2unicode(B: Board) -> str:
     return unicodeBoard
 
 def main_loop_game_status(B: Board) -> bool:
-    '''determines status of game after a move'''
+    '''
+    determines status of game after a move
+    returns True if game is over, False otherwise
+    '''
     if is_checkmate(True, B):
         print("```Game over. Black wins.```")
         return True
@@ -694,7 +699,10 @@ def main_loop_game_status(B: Board) -> bool:
     return False
 
 def parse_command_line() -> str:
-    '''parses command line arguments'''
+    '''
+    parses command line arguments
+    returns filename for plain config file
+    '''
     parser = argparse.ArgumentParser()
     parser.add_argument("filename", help="file name for initial configuration")
     parser.add_argument("-v", "--verbose", help="print debug output via logger", action="store_true")
@@ -711,7 +719,8 @@ def parse_command_line() -> str:
 
 def prompt_for_filename() -> str:
     '''
-    prompts the user for a file name
+    prompts the user for a file name or takes filename from command line positional argument
+    returns filename as string
     '''
     fileName:str = ""
     if len(sys.argv) > 1:

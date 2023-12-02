@@ -45,7 +45,7 @@ B3 = (5, [wk1, wq2, bq1, bk1])
 """
 
 wq1a = Queen(1,1,True)
-wq2a = Queen(1,2,True)
+wq2a = Queen(2,1,True)
 
 bq1a = Queen(4,3,False)
 bk1a = King(1,5,False)

@@ -48,7 +48,7 @@ class TestChessEngine:
         assert find_black_move(B3) == [bq1, 4, 4]
 
     def test_find_black_move4(self):
-        assert find_black_move(B4) == [bk1a, 2, 4]
+        assert find_black_move(B4) == [bq1a, 1, 3]
 
     def test_find_black_move5(self):
         assert find_black_move(B5) == [bk1b, 2, 4]
