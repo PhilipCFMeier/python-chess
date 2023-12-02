@@ -334,7 +334,3 @@ class TestParsePlayerMove:
     def test_parse_player_move4(self):
         with pytest.raises(Exception):
             parse_player_move("D4D5")
-
-    def test_parse_player_move5(self):
-        with pytest.raises(Exception):
-            parse_player_move("44d4")

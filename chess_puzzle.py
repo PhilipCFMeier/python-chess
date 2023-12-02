@@ -513,9 +513,18 @@ def parse_player_move(position:str) -> list(tuple[int, int]):
     Parses player input into index position
     '''
     cleaned = position.strip()
+    
+    split = 0
+    for i in range(1, len(cleaned)):
+        if cleaned[i].isalpha() == True:
+            split = i
+    
+    if split == 0:
+        raise IOError("Position could not be parsed.")
+
     try:
-        startingPosition = location2index(cleaned[0:2])
-        endingPosition = location2index(cleaned[2:4])
+        startingPosition = location2index(cleaned[0:split])
+        endingPosition = location2index(cleaned[split:])
     except:
         raise IOError("Position could not be parsed.")
 
