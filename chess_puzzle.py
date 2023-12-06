@@ -775,7 +775,7 @@ def main() -> None:
     currentSide = True
     gameRunning = True
     
-    #print initial configuration
+    #print configuration
     print("\nThe configuration is:\n")
     print(conf2unicode(B))
 
@@ -799,7 +799,7 @@ def main() -> None:
                     if playerPiece.can_move_to(end[0], end[1], B):
                         B = playerPiece.move_to(end[0], end[1], B)
 
-                        print("\nThe configuration is:\n")
+                        print("\nThe configuration after White's move is:\n")
                         print(conf2unicode(B))
 
                         if main_loop_game_status(B) == False:
@@ -821,7 +821,7 @@ def main() -> None:
             print("\nNext move of Black:",index2location(move[0].pos_x, move[0].pos_y) + index2location(move[1], move[2]))
             B = move[0].move_to(move[1], move[2], B)
 
-            print("\nThe configuration is:\n")
+            print("\nThe configuration after Black's move is:\n")
             print(conf2unicode(B))
 
             if not main_loop_game_status(B):
