@@ -586,7 +586,7 @@ def read_board(fileName: str) -> Board:
             item = item.strip()
             #check if second line items start with Q or K
             if item[0] != "K" and item[0] != "Q":
-                raise IOError(f"The items in line {lineCounter} do not start with either a K or Q.")
+                raise IOError(f"The items in line {lineCounter} do not start with either a (uppercase) K or Q.")
             else:
                 try:
                     position = parse_and_convert_position(boardSize, item[1:])
@@ -689,13 +689,13 @@ def main_loop_game_status(B: Board) -> bool:
     returns True if game is over, False otherwise
     '''
     if is_checkmate(True, B):
-        print("```Game over. Black wins.```")
+        print("\nGame over. Black wins.")
         return True
     elif is_checkmate(False, B): 
-        print("```Game over. White wins.```")
+        print("\nGame over. White wins.")
         return True
     elif is_stalemate(True, B) or is_stalemate(False, B):
-        print("```Game over. Stalemate.```")
+        print("\nGame over. Stalemate.")
         return True
         
     return False
