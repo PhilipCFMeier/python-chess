@@ -208,7 +208,13 @@ class TestReadBoard:
 
     def test_if_read_board_raises_exception_if_file_has_no_black_pieces(self):
         try:
-            B = read_board("board_examp _noblackpieces.txt")
+            B = read_board("board_examp_noblackpieces.txt")
+        except Exception:
+            assert True
+
+    def test_if_read_board_raises_exception_if_pieces_oob(self):
+        try:
+            B = read_board("board_examp_pieces_oob.txt")
         except Exception:
             assert True
 
