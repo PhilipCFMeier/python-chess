@@ -3,7 +3,7 @@ import copy
 import random
 import logging, sys
 from debug_helper import *
-from typing import Self
+from typing_extensions import Self
 import argparse
 
 class Config:
@@ -512,7 +512,7 @@ def parse_and_convert_position(size, fileentry:str) -> tuple[int, int]:
 
     return position
 
-def parse_player_move(position:str) -> list(tuple[int, int]):
+def parse_player_move(position:str) -> list[tuple[int, int]]:
     '''
     Parses player input into index position
     '''
