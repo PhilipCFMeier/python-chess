@@ -808,12 +808,12 @@ def main() -> None:
                             gameRunning = False
                             continue
                     else:
-                        print("\nThis is not a valid move #1.")
+                        print("\nThis is not a valid move")
                 else:
-                    print("\nThis is not a valid move #2.")
+                    print("\nThis is not a valid move")
             except (ValueError, IOError) as e:
                 print(e)
-                print("\nThis is not a valid move #3.")
+                print("\nThis is not a valid move")
         
         #black players move
         if currentSide == False:
